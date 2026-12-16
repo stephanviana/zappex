@@ -75,6 +75,7 @@ export async function executeRpcInPage({
     );
     if (!response.ok) return fail('flow_http_error');
     const body = await response.text();
+    if (!inProject()) return fail('flow_project_changed');
     if (body.length > 32000000) return fail('flow_response_large');
     if (body.includes(metadata.SNlM0e)) return fail('flow_response_sensitive');
     return { ok: true, body };

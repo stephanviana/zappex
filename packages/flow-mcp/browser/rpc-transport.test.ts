@@ -93,3 +93,21 @@ test('cancelling a read aborts the pending request and preserves a reusable page
   await assert.rejects(pending, { name: 'AbortError' });
   assert.equal(await f.page.evaluate(() => 1), 1);
 });
+
+test('read transport discards a response if the project changes during the request', async (t) => {
+  const f = await rpcFixture(t);
+  await f.page.route('**/batchexecute?*', async (route) => {
+    await f.page.evaluate(() =>
+      history.pushState(
+        {},
+        '',
+        '/project/22222222-2222-4222-8222-222222222222',
+      ),
+    );
+    await route.fulfill({ body: '[]' });
+  });
+  await assert.rejects(
+    readBrowserRpc(f.page, imageRequest, AbortSignal.timeout(5000)),
+    { code: 'flow_project_changed' },
+  );
+});

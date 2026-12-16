@@ -15,7 +15,7 @@ function matches(image: ImageIdentity, id: unknown): boolean {
   );
 }
 
-function imageAsset(record: unknown[]): ImageIdentity | undefined {
+export function imageAsset(record: unknown[]): ImageIdentity | undefined {
   const container: unknown = record[6];
   if (!Array.isArray(container) || videoRecord(record)) return;
   const dimensions: unknown = container[2];

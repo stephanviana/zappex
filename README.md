@@ -391,6 +391,13 @@ de projeto passam pela interface. A verificação do Flow acontece no próprio f
 da página. O adaptador distingue o ID da mídia do ID do item da biblioteca e
 consulta o endereço atual do vídeo para o download.
 
+Para criar o projeto de um lote autorizado, o executor aceita o botão direto
+**New project** ou abre a aba **Projects** quando a página inicial mostra
+**Quick Flows**. O executor pode pular o tour introdutório da home. Antes do
+clique de criação, verifica se o botão está disponível e se o compositor está
+vazio. Uma criação sem confirmação continua exigindo revisão. Projetos já
+vinculados abrem diretamente pelo UUID na mesma aba.
+
 A pausa entre etapas de preparação é de 10 segundos e o intervalo após cada
 MP4 confirmado é de 45 segundos. Controles aguardam até 30 segundos, o upload
 até 60 segundos e o recibo de rede até 180 segundos. A conferência do prompt
@@ -429,17 +436,24 @@ O comando não modifica configurações dos clientes automaticamente.
 | `flow_browser_login`           | Abre ou reutiliza o Chrome dedicado para o usuário fazer login manualmente.                                        |
 | `flow_browser_connect`         | Após o login e o fechamento da janela manual, reabre o mesmo perfil e conecta o controle.                          |
 | `flow_browser_open_project`    | Abre um projeto existente por UUID na mesma aba; preserva textos no compositor e recusa navegação durante geração. |
-| `flow_browser_assets`          | Percorre a grade da visualização atual e lista imagens/vídeos com IDs estáveis, dentro dos limites informados.     |
-| `flow_browser_find_image`      | Confirma uma imagem por ID no projeto informado.                                                                   |
+| `flow_browser_models`          | Lê o catálogo de modelos por RPC na home ou no projeto aberto.                                                     |
+| `flow_browser_assets`          | Lista imagens e vídeos por RPC no projeto aberto. Aceita `scope: "current-view"` para consultar a grade filtrada.  |
+| `flow_browser_find_image`      | Confirma a imagem por ID na listagem e na leitura individual por RPC, ou na grade com `scope: "current-view"`.     |
 | `flow_browser_pair`            | Solicita a conexão local e retorna código e URL para confirmação em `/connect`.                                    |
 | `flow_browser_executor_status` | Consulta autorização, conexão e `clientId` do executor.                                                            |
 | `flow_browser_start_worker`    | Inicia o executor já autorizado para receber os pedidos destinados a ele.                                          |
 | `flow_browser_pause_worker`    | Pausa o início dos próximos takes.                                                                                 |
 
-As consultas respeitam a visualização e os filtros existentes. A listagem informa
-se atingiu o fim da rolagem e se encontrou mídias sem ID estável; isso não prova
-que todas as mídias do projeto foram consultadas. Títulos repetidos permanecem
-separados pelos IDs. URLs assinadas não servem como identidade nem são retornadas.
+Por padrão, as consultas de mídia usam a listagem RPC do projeto, sem depender
+dos filtros, da rolagem ou das miniaturas visíveis. A resposta indica o escopo
+usado. `limit` restringe a lista consultada (100 por padrão, até 200). Em
+`project`, `reachedEnd: false` indica que uma resposta RPC não garante cobertura
+total. `unidentifiedTilesSeen` sinaliza registros que não puderam ser confirmados.
+O escopo explícito `current-view` preserva os filtros e a rolagem da grade e
+aceita `maxScrolls`. Sem escopo explícito, apenas a ausência de metadados RPC
+permite usar a grade antiga. Respostas inválidas ou conflitantes interrompem a
+consulta. Títulos repetidos permanecem separados pelos IDs. URLs assinadas não
+são retornadas.
 Uma imagem não confirmada encerra a consulta, sem gerar uma substituta.
 
 ### Consultar, atualizar e parar

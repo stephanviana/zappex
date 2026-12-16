@@ -14,7 +14,8 @@ import {
   inspectSession,
   openExistingProject,
 } from './session.js';
-import { findExistingImage, listProjectAssets } from './media.js';
+import { inspectAssets } from './asset-inspection.js';
+import { findExistingImage } from './media.js';
 import { manualLoginStatus } from './manual-login.js';
 import { readModelCatalog } from './executor/model-catalog.js';
 import type { FlowModelCatalog } from '@flow-batch/protocol';
@@ -93,7 +94,7 @@ export class FlowBrowserService {
   assets(input: unknown): Promise<AssetListing> {
     const validated = assetInputSchema.parse(input);
     return this.exclusive(async () =>
-      listProjectAssets(await this.requirePage(validated.projectId), validated),
+      inspectAssets(await this.requirePage(validated.projectId), validated),
     );
   }
 
@@ -112,9 +113,10 @@ export class FlowBrowserService {
   findImage(input: unknown): Promise<{ projectId: string; image: FlowAsset }> {
     const validated = findImageInputSchema.parse(input);
     return this.exclusive(async () => {
-      const listing = await listProjectAssets(
+      const listing = await inspectAssets(
         await this.requirePage(validated.projectId),
         validated,
+        validated.mediaId,
       );
       return {
         projectId: validated.projectId,

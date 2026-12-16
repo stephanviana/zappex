@@ -12,6 +12,7 @@ import { projectFromUrl } from '../contracts.js';
 import type { ExecutorApi } from './api.js';
 import { hasPromptDraft } from '../composer.js';
 import { ExecutionError } from './errors.js';
+import { prepareProjectCreation } from './project-home.js';
 import { ensureBrowserRendering } from './browser-visibility.js';
 
 const receiptSchema = z.strictObject({
@@ -132,14 +133,7 @@ async function prepareReservedBatch(
     );
   let sent = false;
   try {
-    signal.throwIfAborted();
-    if (new URL(page.url()).pathname !== '/')
-      await page.goto('https://flow.google.com/?hl=en', {
-        waitUntil: 'domcontentloaded',
-        timeout: 20000,
-      });
-    const create = page.getByRole('button', { name: /new project/i });
-    await create.waitFor({ state: 'visible', timeout: 15000 });
+    const create = await prepareProjectCreation(page, signal);
     signal.throwIfAborted();
     sent = true;
     await create.click({ timeout: 10000 });
@@ -176,7 +170,7 @@ async function prepareReservedBatch(
         outcome: 'ready',
       })
     ).batch;
-  } catch {
+  } catch (error) {
     await action(api, {
       action: 'settle',
       id,
@@ -187,7 +181,9 @@ async function prepareReservedBatch(
       sent ? 'project_creation_unknown' : 'project_creation_not_sent',
       sent
         ? 'A criação foi enviada, mas a conclusão não foi confirmada. Revise o projeto antes de repetir.'
-        : 'A criação não chegou a ser enviada. Confira a janela do Flow e solicite revisão.',
+        : error instanceof ExecutionError
+          ? `A criação não chegou a ser enviada. ${error.message}`
+          : 'A criação não chegou a ser enviada. Confira a janela do Flow e solicite revisão.',
       !sent,
     );
   }

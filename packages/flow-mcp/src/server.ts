@@ -101,7 +101,7 @@ export function createBrowserMcpServer(
     'flow_browser_models',
     {
       description:
-        'Consulta o catálogo de modelos de imagem e vídeo por RPC somente leitura no projeto aberto, sem abrir seletores, gerar mídia ou alterar modelos registrados.',
+        'Consulta o catálogo de modelos de imagem e vídeo por RPC somente leitura na página inicial ou no projeto aberto, sem abrir seletores, gerar mídia ou alterar modelos registrados.',
       inputSchema: z.strictObject({
         projectId: projectInputSchema.shape.projectId.optional(),
       }),
@@ -113,7 +113,7 @@ export function createBrowserMcpServer(
     'flow_browser_assets',
     {
       description:
-        'Lista mídias com ID estável na visualização atual do projeto. Percorre a grade virtual dentro dos limites, informa cobertura e preserva a posição de rolagem. Não gera nem baixa arquivos.',
+        'Lista mídias por RPC no projeto aberto, sem rolar a grade. Use scope=current-view para respeitar filtros e maxScrolls. Sem metadados RPC, a consulta automática usa a grade.',
       inputSchema: assetInputSchema,
       annotations: { readOnlyHint: true },
     },
@@ -123,7 +123,7 @@ export function createBrowserMcpServer(
     'flow_browser_find_image',
     {
       description:
-        'Confirma uma imagem existente pelo ID e projeto, com consulta limitada à visualização atual. Nunca usa título, URL assinada ou geração de fallback como identidade.',
+        'Confirma uma imagem existente por ID no projeto via RPC de listagem e leitura individual. Use scope=current-view para consultar apenas a grade filtrada. Não gera mídia.',
       inputSchema: findImageInputSchema,
       annotations: { readOnlyHint: true },
     },

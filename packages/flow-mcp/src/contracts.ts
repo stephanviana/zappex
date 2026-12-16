@@ -6,6 +6,7 @@ export const projectInputSchema = z.strictObject({
   projectId: projectIdSchema,
 });
 export const assetInputSchema = projectInputSchema.extend({
+  scope: z.enum(['project', 'current-view']).optional(),
   limit: z.number().int().min(1).max(200).default(100),
   maxScrolls: z.number().int().min(0).max(40).default(20),
 });
@@ -36,7 +37,7 @@ export interface FlowAsset {
 }
 export interface AssetListing {
   projectId: string;
-  scope: 'current-view';
+  scope: 'current-view' | 'project';
   assets: FlowAsset[];
   reachedEnd: boolean;
   unidentifiedTilesSeen: boolean;

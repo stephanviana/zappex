@@ -210,6 +210,9 @@ Qualquer geração paga exige autorização específica no chat.
   Dados, seeds e recibos históricos são preservados; transportes retirados exigem
   substituição autorizada por novos registros antes da execução. RPCs diretas
   aceitam somente catálogo de modelos (`HTrJv`), status, listagem e consulta de mídia.
+  A listagem e a busca de imagens pelo MCP priorizam RPC no projeto aberto.
+  O escopo `current-view` consulta a grade filtrada. Na home, a criação aceita
+  o botão direto ou a aba Projects e o tour introdutório de Quick Flows.
   O catálogo usa IDs de uso exatos e nunca escolhe um substituto automaticamente.
   A preparação aguarda 10 s
   entre etapas e a fila aguarda 45 s após cada download confirmado. A conferência

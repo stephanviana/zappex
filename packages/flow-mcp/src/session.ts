@@ -105,10 +105,14 @@ export async function inspectSession(page: Page): Promise<BrowserStatus> {
 export async function requireIdleProject(
   page: Page,
   projectId: string,
+  access: 'ui' | 'rpc' = 'ui',
 ): Promise<void> {
   requireProject(page.url(), projectId);
   const status = await inspectSession(page);
-  if (status.phase !== 'ready')
+  if (
+    status.phase !== 'ready' &&
+    !(access === 'rpc' && status.phase === 'not-ready')
+  )
     throw new FlowBrowserError(status.phase, status.message);
   const pathname = new URL(page.url()).pathname;
   if (pathname.replace(/\/$/, '') !== `/project/${projectId}`)

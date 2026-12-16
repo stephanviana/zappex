@@ -55,6 +55,18 @@ export function envelope(rpcId: string): string {
   return `)]}'\n${JSON.stringify([['wrb.fr', rpcId, JSON.stringify(payload)]])}`;
 }
 
+export function projectHomeHtml(): string {
+  return `<!doctype html><html lang="en">
+  <div role="textbox" contenteditable="true"></div>
+  <button onclick="throw Error('unexpected generation')">Start generation</button>
+  <button role="tab" aria-selected="true">Quick Flows</button>
+  <button role="tab" aria-selected="false" onclick="this.ariaSelected='true';document.querySelector('section').hidden=false">Projects</button>
+  <section hidden><button onclick="location.href='/project/${PROJECT}'">New project</button></section>
+  <flow-home-walkthrough-card style="position:fixed;inset:0;background:white">
+    <button onclick="this.parentElement.remove()">Skip</button>
+  </flow-home-walkthrough-card></html>`;
+}
+
 export function generationHtml(
   credits = 12,
   imageModelAvailable = true,

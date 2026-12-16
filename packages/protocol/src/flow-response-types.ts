@@ -1,3 +1,4 @@
+import type { ProjectAssets } from './flow-response-assets.js';
 import type { FlowModelCatalog } from './flow-model-catalog.js';
 
 export interface FlowRpcRequest {
@@ -16,9 +17,10 @@ export interface FlowRpcRequest {
   mediaId?: string;
   sourceMediaId?: string;
   timeoutMs?: number;
-  mediaKind?: 'image' | 'video';
+  mediaKind?: 'image' | 'video' | 'assets';
 }
 export interface FlowRpcValue {
+  projectAssets?: ProjectAssets;
   modelCatalog?: FlowModelCatalog;
   projectId?: string;
   projectTitle?: string;

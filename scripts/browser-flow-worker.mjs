@@ -18,6 +18,7 @@ import {
   PNG,
   MP4,
   generationHtml,
+  projectHomeHtml,
   envelope,
 } from '../packages/flow-mcp/.cache/test/browser/generation-fixture.js';
 import { FLOW_STAGE_SETTLE_MS } from '../packages/flow-mcp/dist/executor/timing.js';
@@ -74,7 +75,7 @@ try {
           }
         : {
             contentType: 'text/html',
-            body: generationHtml(),
+            body: url.pathname === '/' ? projectHomeHtml() : generationHtml(),
           },
     );
   });

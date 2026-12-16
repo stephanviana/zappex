@@ -275,3 +275,81 @@ test('real CDP attachment uses only its dedicated profile and disconnect leaves 
   await attached.disconnect();
   assert.equal(await context.pages()[0]!.evaluate(() => 6 * 7), 42);
 });
+
+test('RPC inspection works without any grid or composer and rejects mismatched reads', async (t) => {
+  const { page, service } = await fixture(t);
+  await page.evaluate(() => {
+    document.body.replaceChildren();
+    Object.assign(window, { WIZ_global_data: { SNlM0e: 'PRIVATE_FIXTURE' } });
+  });
+  const requests: string[] = [];
+  let mismatch = false;
+  const asset = (id: string): unknown[] => [
+    id,
+    firstProject,
+    'op',
+    null,
+    null,
+    [],
+    [
+      null,
+      [
+        null,
+        null,
+        null,
+        'https://flow-content.google/image/file?token=SECRET',
+        0,
+      ],
+      [10, 10],
+    ],
+  ];
+  await page.route('**/batchexecute?*', (route) => {
+    const rpc = new URL(route.request().url()).searchParams.get('rpcids')!;
+    requests.push(rpc);
+    const payload =
+      rpc === 'Zzl0ze'
+        ? [null, [], [asset('image-a'), asset('image-b')]]
+        : [asset(mismatch ? 'image-b' : 'image-a')];
+    return route.fulfill({
+      body: JSON.stringify([['wrb.fr', rpc, JSON.stringify(payload)]]),
+    });
+  });
+  const result = await service.assets({ projectId: firstProject, limit: 1 });
+  assert.equal(result.scope, 'project');
+  assert.equal(result.reachedEnd, false);
+  assert.deepEqual(result.assets, [
+    { mediaId: 'image-a', kind: 'image', title: '' },
+  ]);
+  const input = { projectId: firstProject, mediaId: 'image-a' };
+  const confirmed = await service.findImage(input);
+  assert.equal(confirmed.image.mediaId, input.mediaId);
+  assert.doesNotMatch(JSON.stringify(confirmed), /SECRET|PRIVATE|https:/);
+  assert.deepEqual(requests, ['Zzl0ze', 'Zzl0ze', 'as29s']);
+  mismatch = true;
+  await assert.rejects(service.findImage(input), /não foi confirmada/);
+});
+
+test('RPC inspection never masks incompatible data with a grid match and allows explicit filtered inspection', async (t) => {
+  const { page, service } = await fixture(t);
+  const input = { projectId: firstProject, mediaId: 'image-a' };
+  await assert.rejects(service.findImage({ ...input, scope: 'project' }), {
+    code: 'flow_session_missing',
+  });
+  await page.evaluate(
+    () =>
+      Object.assign(window, {
+        WIZ_global_data: { SNlM0e: 'PRIVATE_FIXTURE' },
+      }) && true,
+  );
+  await page.route('**/batchexecute?*', (route) =>
+    route.fulfill({ body: JSON.stringify([['wrb.fr', 'Zzl0ze', '[]']]) }),
+  );
+  await assert.rejects(service.findImage(input), {
+    code: 'flow_listing_invalid',
+  });
+  assert.equal(
+    (await service.findImage({ ...input, scope: 'current-view' })).image
+      .mediaId,
+    input.mediaId,
+  );
+});

@@ -33,13 +33,31 @@ export async function readRpcImage(
     !found.operationId
   )
     return;
+  return readListedImage(
+    page,
+    projectId,
+    mediaId,
+    found.operationId,
+    signal,
+    found.imageUrl,
+  );
+}
+
+export async function readListedImage(
+  page: Page,
+  projectId: string,
+  mediaId: string,
+  operationId: string,
+  signal: AbortSignal,
+  thumbnail?: string,
+): Promise<RpcImage | undefined> {
   const image = await readBrowserRpc(
     page,
     {
       rpcId: 'as29s',
       projectId,
       mediaId,
-      operationId: found.operationId,
+      operationId,
       mediaKind: 'image',
       payload: [mediaId],
     },
@@ -47,7 +65,7 @@ export async function readRpcImage(
   );
   // The listing supplies the selector's proxy thumbnail. The media read can
   // supply a different original-file URL for this same confirmed image.
-  const imageUrl = found.imageUrl ?? image.imageUrl;
+  const imageUrl = thumbnail ?? image.imageUrl;
   if (
     image.imageAvailable === true &&
     image.mediaId?.toLowerCase() === mediaId.toLowerCase()

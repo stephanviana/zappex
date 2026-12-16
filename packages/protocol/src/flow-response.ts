@@ -5,6 +5,7 @@ import type {
 } from './flow-response-types.js';
 
 import { cdnUrl, sameId, validId } from './flow-response-id.js';
+import { projectAssets } from './flow-response-assets.js';
 import { parseFlowModelCatalog } from './flow-model-catalog.js';
 import {
   complaint,
@@ -166,6 +167,17 @@ export function readFlowPayload(
   request: FlowRpcRequest,
   payload: unknown[],
 ): FlowRpcReply {
+  if (request.rpcId === 'Zzl0ze' && request.mediaKind === 'assets') {
+    const listing = projectAssets(payload, request.projectId);
+    return listing
+      ? { ok: true, value: { projectAssets: listing } }
+      : {
+          ok: false,
+          code: 'flow_listing_invalid',
+          message: 'Listagem de mídias incompatível ou ambígua.',
+          sent: true,
+        };
+  }
   const records = arrays(payload);
   let value: FlowRpcValue | undefined;
   if (request.rpcId === 'HTrJv') {
