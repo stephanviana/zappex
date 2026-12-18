@@ -1,5 +1,12 @@
 # Flow Batch Automator
 
+O substituto independente [FlashFlow](next/README.md) usa Wails 3, Go, React,
+Tailwind CSS e shadcn/ui. Já inclui pedidos, materiais, biblioteca, HTTP/WS,
+pareamento, fila persistente, MCP único e executor Chrome por CDP em Go.
+Os testes sintéticos e a compilação Windows são independentes deste workspace.
+A validação integrada real no Windows permanece necessária antes da substituição
+operacional do aplicativo legado.
+
 Aplicação local para organizar e automatizar a produção de vídeos verticais.
 Reúne materiais de referência, instruções criativas, preparação de falas e prompts,
 geração de imagens e vídeos e download dos arquivos finais.

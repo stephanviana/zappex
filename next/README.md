@@ -1,0 +1,131 @@
+# FlashFlow
+
+Aplicativo Wails independente em `next/`, com backend Go, React, Tailwind CSS e
+componentes shadcn/ui. Módulo Go, workspace pnpm, dependências e testes próprios.
+O aplicativo e o MCP distribuídos executam sem Node ou Playwright instalados.
+O servidor integrado oferece 46 ferramentas, incluindo contexto criativo,
+importação de materiais, produção por cenas e consulta dos vídeos confirmados.
+
+O motor recebe planos de cenas e prompts finais pelo MCP. A aba Vídeos mostra
+cards com dados e acesso à pasta. A Creative Rules é distribuída separadamente
+em `../creative-rules` e instalada opcionalmente, sem textos embutidos.
+
+O fluxo disponível e seus limites estão em
+[Motor de produção](docs/production-engine.md). A auditoria histórica está em
+[AUDIT.md](AUDIT.md).
+
+Versões fixadas — Go 1.27.4, Wails 3.1.0, React 19.3.1, Tailwind CSS 4.3.5,
+Vite 8.4.4 e pnpm 12.15.0. Nenhuma CLI Wails global é necessária.
+
+## Desenvolvimento e validação
+
+Execute dentro de `next/`.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm build:ui
+pnpm lint
+pnpm test
+pnpm test:browser
+pnpm test:executor
+pnpm format:check
+```
+
+No Linux, `pnpm test` usa GTK 3/WebKitGTK 4.1. Os testes da interface usam o
+modo servidor Wails com `go run`, bancos e materiais temporários. O teste do
+executor inicia Chromium dedicado e intercepta todas as requisições. Valida
+imagem nova, reutilização, modelos exatos, prompts, recibos RPC, checkpoints,
+download com GUID e as variantes da home. Nunca acessa gerações reais.
+Configure `PLAYWRIGHT_BROWSERS_PATH` caso o Chromium de testes esteja em cache
+próprio. Para instalar o navegador de desenvolvimento, use
+`pnpm exec playwright install chromium` mediante necessidade.
+
+## Execução e dados
+
+O painel oferece pedidos, materiais, biblioteca criativa e conexões. O backend
+Go possui SQLite v19, compilador de preparações, pareamento P-256, HTTP/WS local,
+fila persistente, revisão de takes e recuperação autorizada de downloads.
+
+O armazenamento padrão é `~/.flashflow/`, com banco em
+`data/flashflow.sqlite`, materiais em `data/materials`, biblioteca em
+`biblioteca` e perfil Chrome em `browser`. O aplicativo não importa dados da
+instalação antiga automaticamente. Caminhos configuráveis pelo ambiente nativo
+incluem `FLASHFLOW_HOME`, `DATABASE_PATH`, `MATERIALS_DIR`,
+`FLASHFLOW_LIBRARY_DIR`, `LIBRARY_DIR`, `FLASHFLOW_DOWNLOADS_DIR`,
+`FLASHFLOW_BROWSER_HOME`, `FLASHFLOW_BROWSER_CHROME` e
+`FLASHFLOW_BROWSER_PROFILE`. Não há leitura automática de `.env`.
+
+A API escuta somente em `127.0.0.1:4319`. `FLASHFLOW_API_ADDR` permite outra
+porta de loopback. Fechar o aplicativo encerra seu servidor e worker.
+
+Em Conexões, use Abrir login para entrar no Chrome comum e feche a janela ao
+terminar. Solicite o pareamento e confira o código no painel. Conectar Flow
+conecta o perfil dedicado e o executor autorizado, preservando a pausa. Falhas
+e interrupções exigem ação explícita, sem reconexão ou reenvio automático.
+
+Atualizar modelos consulta o catálogo RPC da sessão sem modificar o rascunho.
+Um modelo retirado permanece identificado no rascunho; nenhum substituto é
+escolhido automaticamente. Atualizar formatos relê a biblioteca local.
+
+## MCP único embutido em Go
+
+O próprio aplicativo (`flashflow.exe --mcp`) fornece o servidor MCP `flashflow`,
+com ferramentas `flashflow_*` para pedidos, preparação, fila, diagnósticos e
+navegador, sem precisar instalar um segundo executável. Use
+`flashflow_browser_pair`, confirme no painel, conecte o Chrome e inicie o worker
+quando necessário. O desktop também pode manter o worker conectado. Locks
+impedem dois workers e operações concorrentes no mesmo navegador.
+
+A listagem, busca de imagens, catálogo e acompanhamento usam RPC de leitura.
+Criação de projeto, configuração de geração, upload, seleção de frame e envio
+usam controles da interface. Download usa o Chrome e só conclui após confirmar
+GUID, bytes e cabeçalho MP4. RPC de geração direta não é utilizada.
+
+As ferramentas de pedido incluem `flashflow_list_orders`, `flashflow_checkout`,
+`flashflow_publish`, `flashflow_approve` e `flashflow_wait_order`. Execução exige
+autorização específica no chat. Uma revisão ou recuperação não repete gerações
+anteriores. `flashflow_browser_recover_download` consome uma autorização de
+recuperação existente e baixa somente o vídeo já registrado.
+
+O painel registra o próprio executável do FlashFlow (`--mcp`) no Antigravity ou
+Codex somente quando o usuário aciona a instalação e o aplicativo compilado
+está disponível. Preserva os demais servidores e não cria backups por padrão.
+O cliente inicia um processo do mesmo programa com `--mcp` e conversa por
+stdio. Mantenha o app aberto para a API de pedidos e fila. O processo MCP
+não abre outra janela, banco de pedidos ou servidor HTTP. Os conectores
+legados continuam cadastrados até uma troca explícita.
+
+Use um caminho permanente para o app. A ponte de desenvolvimento recompila
+em caminhos temporários e o instalador recusa registrá-los. O Codex usa
+`--codex-home`, `CODEX_HOME` ou a pasta padrão, nessa ordem. A CLI também
+aceita `flashflow --install codex`, `--server`, `--workspace` e `--config`.
+Os modos `--mcp`, `--install` e `--seed` são exclusivos.
+
+## Ponte WSL para Windows
+
+Gerar executáveis exige pedido explícito. Quando autorizado, execute
+`pnpm dev:win` para iniciar Vite em `127.0.0.1:5177`, compilar com Go nativo
+(`GOOS=windows`, `GOARCH=amd64`, `CGO_ENABLED=0`) e abrir o app no Windows.
+WebView2 deve estar instalado. Não exige Docker nem Go no Windows.
+
+React/CSS atualizam por HMR. Mudanças Go recompilam e reiniciam somente a
+instância da ponte. Uma falha de build preserva a instância anterior. Cada sessão
+mantém executáveis, logs e `session.json` em `.cache/dev-<UUID>/`, com perfil
+WebView2 temporário próprio. CDP fica no loopback, porta 9338. Fechar a janela
+ou pressionar Ctrl+C encerra a sessão e o Vite.
+
+`FLASHFLOW_NEXT_VITE_PORT` e `FLASHFLOW_NEXT_DEBUG_PORT` configuram as portas.
+A ponte não altera firewall ou rede do sistema. `pnpm check:win` consulta a
+janela real; `pnpm test:win:hmr` e `pnpm test:win:reload` conferem atualizações
+em uma sessão ativa. Essas ferramentas de teste exigem Node no Windows e
+restauram as alterações temporárias em memória.
+
+`pnpm build:win` gera o executável único `bin/flashflow.exe` para Windows amd64,
+sem criar instalador. `pnpm dev` abre a aplicação no Linux.
+
+## Limite da validação
+
+Os testes sintéticos verificam os contratos implementados. A aceitação do login,
+a interface real do Google Flow e a qualidade das gerações exigem validação
+correspondente no Windows. Cross compilation confirma compatibilidade de
+compilação e não substitui executar essa versão na máquina de destino.

@@ -498,3 +498,11 @@ Use Conventional Commits com mensagens em inglês:
 - `test:` alterações de testes.
 - `docs:` documentação.
 - `chore:` manutenção e configuração.
+
+## Migração Wails independente
+
+O substituto do aplicativo é desenvolvido em `next/`, fora do workspace pnpm
+atual, com seus próprios manifests, lockfiles, scripts e testes. A estrutura
+`packages/` continua pertencendo ao aplicativo atual. Não acoplar a compilação
+ou execução do substituto aos pacotes legados. As instruções de stack e operação
+do substituto estão em `next/AGENTS.md` e `next/README.md`.
