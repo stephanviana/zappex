@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { callService } from '../lib/backend';
 import { Button } from './ui/button';
+import { BrowserProfiles } from './BrowserProfiles';
 import { Card } from './ui/card';
 
 interface Overview {
@@ -49,9 +50,10 @@ export function BrowserPanel({
     <Card className="mb-6 p-5">
       <h2 className="text-lg font-semibold">Google Flow</h2>
       <p className="my-3 text-sm text-muted-foreground">
-        Chrome dedicado e executor Go. O pareamento exige confirmação e a
+        Chrome dedicado e executor local. O pareamento exige confirmação e a
         conexão preserva a pausa da fila.
       </p>
+      <BrowserProfiles onError={onError} onNotice={onNotice} />
       <div className="flex flex-wrap gap-2">
         <Button
           disabled={busy}

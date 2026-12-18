@@ -131,7 +131,10 @@ func SaveBrowserExecutable(cfg Config, executable string) (Config, error) {
 		return Config{}, err
 	}
 	next.Executable = resolved
-	existing, _ := readSettings(cfg.Home)
+	existing, readErr := readSettings(cfg.Home)
+	if readErr != nil && !os.IsNotExist(readErr) {
+		return Config{}, Errorf("browser_config_invalid", "A configuração existente foi preservada: %v", readErr)
+	}
 	if existing == nil {
 		existing = &Settings{Version: 1}
 	}
@@ -159,7 +162,10 @@ func SaveBrowserProfile(cfg Config, name string) (Config, error) {
 	if active == "" {
 		active = DefaultProfileName
 	}
-	existing, _ := readSettings(cfg.Home)
+	existing, readErr := readSettings(cfg.Home)
+	if readErr != nil && !os.IsNotExist(readErr) {
+		return Config{}, Errorf("browser_config_invalid", "A configuração existente foi preservada: %v", readErr)
+	}
 	if existing == nil {
 		existing = &Settings{Version: 1, Platform: runtime.GOOS}
 	}

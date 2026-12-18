@@ -197,10 +197,22 @@ CREATE TABLE production_orders(number INTEGER PRIMARY KEY,id TEXT,public_number 
       .waitFor({ timeout: 15000 });
 
     await page.getByLabel('Nome do pedido').fill('Rascunho preservado');
-    await page.getByRole('button', { name: 'Biblioteca', exact: true }).click();
+    await page.getByRole('button', { name: 'Conexões', exact: true }).click();
+    await page.getByLabel('Nome do novo perfil').fill('fixture-profile');
     await page
-      .getByRole('heading', { name: 'Creative Rules independente' })
-      .waitFor();
+      .getByRole('button', { name: 'Criar perfil', exact: true })
+      .click();
+    await page.waitForFunction(
+      () =>
+        document.querySelector('[aria-label="Perfil ativo"]')?.value ===
+        'fixture-profile',
+    );
+    await page.getByLabel('Perfil ativo').selectOption('chrome-profile');
+    await page.waitForFunction(
+      () =>
+        document.querySelector('[aria-label="Perfil ativo"]')?.value ===
+        'chrome-profile',
+    );
     await page.getByRole('button', { name: 'Pedidos', exact: true }).click();
     assert.equal(
       await page.getByLabel('Nome do pedido').inputValue(),
