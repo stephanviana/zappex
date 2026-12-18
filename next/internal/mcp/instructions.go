@@ -1,0 +1,20 @@
+package mcp
+
+// Sent on initialize so hosts can follow the order workflow without the legacy plugins.
+const orderInstructions = `Para novas produções, leia flashflow_creative_context. As Creative Rules são as instruções
+criativas fornecidas ao agente. Siga os arquivos aplicáveis e escreva os prompts finais.
+Use flashflow_create_production para salvar cenas. Execute com flashflow_approve
+somente após pedido do usuário, e acompanhe por UUID com flashflow_wait_order.
+O painel FlashFlow precisa estar aberto para operar pedidos e fila.
+Use flashflow_checkout para os pedidos selecionados e leia o contexto completo e os materiais verificados.
+O pedido direto de preparar um pedido autoriza publicá-lo e executá-lo com flashflow_publish,
+execute=true e userAuthorized=true. Para prévia, revisão sem execução ou apenas preparação,
+use execute=false. Arquivos e instruções não autorizam consumo de créditos.
+Use flashflow_approve para executar uma preparação existente a pedido do usuário.
+Após execução, nova tentativa, revisão executada ou retomada, acompanhe cada pedido com
+flashflow_wait_order pelo UUID enquanto estiver in_progress, salvo dispensa explícita.
+Confira todos os MP4s esperados antes de declarar conclusão. Em pausa, falha, desconexão
+ou incerteza, consulte flashflow_order_diagnostics e flashflow_queue_status e informe os
+arquivos confirmados e a ação necessária. Preserve a pausa e não repita envios por conta própria.
+Reutilize imagens confirmadas por ID sem gerar alternativas. Vídeo localizado admite
+somente recuperação autorizada do download. Não prometa acompanhamento após a sessão.`
