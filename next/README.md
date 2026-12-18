@@ -105,6 +105,19 @@ em caminhos temporários e o instalador recusa registrá-los. O Codex usa
 aceita `flashflow --install codex`, `--server`, `--workspace` e `--config`.
 Os modos `--mcp`, `--install` e `--seed` são exclusivos.
 
+No Codex executado no WSL, o próprio executável Windows pode ser registrado
+pelo caminho Linux estável, usando a interoperabilidade já disponível no WSL:
+
+```sh
+codex mcp add flashflow -- /CAMINHO/flashflow/next/bin/flashflow.exe --mcp --server http://127.0.0.1:4319
+codex mcp get flashflow --json
+```
+
+O processo MCP executa no Windows e compartilha o ambiente nativo do app.
+Caminhos de materiais enviados a ele devem usar o formato Windows ou UNC.
+As novas sessões do Codex carregam a entrada; mantenha o FlashFlow aberto para
+consultar pedidos e fila. Essa configuração não remove os conectores legados.
+
 ## Ponte WSL para Windows
 
 Gerar executáveis exige pedido explícito. Quando autorizado, execute
@@ -156,5 +169,8 @@ As conversões são explícitas, com prévia e conferência do hash. Quando arqu
 um rascunho, exigem --archive-authorized. Atualizações não sincronizam textos.
 
 O teste nativo do pipeline não opera sessões reais de Codex ou Antigravity.
-A aceitação nesses clientes e a conferência do Google Flow real continuam
+Uma aceitação adicional pelo app-server do Codex local no WSL confirmou as
+46 ferramentas e consultas de pedidos, biblioteca, fila, navegador e vídeos
+com o executável permanente. Não iniciou turnos de IA nem gerações.
+A aceitação no Antigravity e a conferência do Google Flow real continuam
 separadas; testes sintéticos não autorizam gerações pagas.

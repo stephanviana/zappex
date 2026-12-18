@@ -44,11 +44,20 @@ remoto e clientes Web estão fora do escopo e não são bloqueios da migração.
   temporárias de Codex e Antigravity. Preservação de entradas, caminho estável
   e recusa de executáveis temporários verificados, sem reconfigurar clientes reais.
 - Suíte Go com detecção de condições de corrida passou nos 18 pacotes.
+- Executável permanente bin/flashflow.exe compilado e registrado como flashflow
+  no Codex local do WSL. A configuração anterior foi preservada sem backups.
+- O app-server do próprio Codex descobriu as 46 ferramentas e executou consultas
+  de pedidos, biblioteca, fila, navegador e vídeos em thread efêmera, sem turnos
+  de IA. Essa validação usou a API da janela Windows já aberta.
+- O ambiente consultado informou biblioteca modular incompleta e Chrome fechado.
+  As instruções locais permaneceram intactas. Login, catálogo da sessão real
+  e gerações continuam dependendo da configuração e da autorização correspondentes.
 
 A criação pela home e os recibos do executor continuam com testes de navegador
 separados. O teste integrado usa um projeto sintético previamente confirmado.
-Não houve login real no Google nem geração paga. Somente executáveis temporários
-de desenvolvimento foram compilados para testes no Windows, sem pacote de distribuição.
+Não houve login real no Google nem geração paga. A validação sintética usou
+executáveis temporários. A etapa seguinte produziu o executável permanente
+para registro local no Codex, sem criar instalador.
 
 A validação cobre MCP por stdio com 46 ferramentas, preparação direta e aprovação
 sintéticas, leitura do contexto e importação de materiais, recusa de manifesto
@@ -79,9 +88,11 @@ A comparação entre o resultado real de `tools/list` e os conectores da sessão
 encontrou os 30 nomes de operação e os 12 de navegador após trocar o prefixo
 `flow_` por `flashflow_`. Scripts e skills que chamam os nomes antigos precisam
 ser adaptados. Na leitura local das configurações do Codex e do Antigravity
-no WSL, os dois servidores legados ainda estavam registrados. Nenhum cliente
-foi reconfigurado nesta auditoria. Os contratos de instalação foram testados em
-arquivos temporários no Windows; a aceitação em sessões reais dos clientes é pendente.
+no WSL, os dois servidores legados ainda estavam registrados. A etapa de
+aceitação acrescentou flashflow ao Codex do WSL, preservando essas entradas.
+Os contratos de instalação foram testados em arquivos temporários no Windows.
+A descoberta e as consultas pelo Codex real foram validadas; a aceitação no
+Antigravity e a operação criativa completa continuam pendentes.
 
 ## Bloqueios para substituir o legado
 

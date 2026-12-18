@@ -151,3 +151,10 @@ Após reiniciar somente a instância da sessão, compara entradas, tentativas,
 checkpoints, arquivos e pausa persistida e recusa reconexão da identidade revogada.
 A criação do projeto usa um vínculo sintético previamente confirmado.
 Sessões reais do Codex e do Antigravity não são controladas por esse teste.
+
+Uma etapa separada registrou o executável permanente no Codex do WSL e usou
+seu app-server local para descobrir as 46 ferramentas e consultar pedidos,
+biblioteca, fila, navegador e vídeos. A thread foi efêmera, sem iniciar turnos
+de IA. A biblioteca incompleta e o Chrome fechado foram reportados sem mudar
+as instruções ou conectar o executor. A preparação criativa e a validação
+do Google Flow real continuam dependentes da configuração local.

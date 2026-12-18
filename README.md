@@ -6,8 +6,10 @@ pareamento, fila persistente, MCP único e executor Chrome por CDP em Go.
 Os testes e a compilação Windows são independentes deste workspace. O pipeline
 sintético já foi executado na janela nativa Windows com o MCP do mesmo executável,
 três MP4s, pausa, revogação e reinício. O MCP atende somente clientes locais por
-stdio. A aceitação nas sessões reais do Codex/Antigravity e no Google Flow
-continua necessária antes da substituição operacional do aplicativo legado.
+stdio. A descoberta e as consultas pelo Codex local no WSL também foram
+validadas com o executável permanente. A aceitação no Antigravity e do fluxo
+criativo no Google Flow continua necessária antes da substituição operacional
+do aplicativo legado.
 
 Aplicação local para organizar e automatizar a produção de vídeos verticais.
 Reúne materiais de referência, instruções criativas, preparação de falas e prompts,
