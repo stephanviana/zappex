@@ -8,6 +8,7 @@ export default tseslint.config(
       '**/.cache/**',
       '**/node_modules/**',
       '**/release/**',
+      'next/**',
     ],
   },
   eslint.configs.recommended,

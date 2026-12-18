@@ -1,0 +1,31 @@
+{
+  "name": "flashflow",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.15.0",
+  "scripts": {
+    "build:ui": "pnpm --dir frontend build",
+    "dev": "pnpm build:ui && go run -tags gtk3 .",
+    "dev:win": "pnpm build:ui && node scripts/dev-windows.mjs",
+    "build:win": "pnpm build:ui && node scripts/build-windows.mjs",
+    "test": "pnpm build:ui && go test -tags gtk3 ./...",
+    "test:browser": "pnpm build:ui && node validate-browser.mjs",
+    "test:executor": "FLASHFLOW_BROWSER_TEST=1 go test -count=1 -v ./internal/flowexec -run TestNativeTakeInIsolatedChrome",
+    "lint": "eslint .",
+    "format:check": "prettier --check .",
+    "check:win": "node scripts/check-windows.mjs",
+    "test:win:hmr": "node scripts/test-windows-hmr.mjs",
+    "test:win:reload": "node scripts/test-windows-restart.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.13.0",
+    "prettier": "3.9.10",
+    "typescript-eslint": "8.72.1",
+    "playwright": "1.64.1",
+    "@types/node": "24.19.2",
+    "vite": "8.4.4",
+    "playwright-core": "1.64.1"
+  }
+}

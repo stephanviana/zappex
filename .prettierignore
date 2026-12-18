@@ -8,3 +8,6 @@ data
 # Conteúdo criativo e templates devem permanecer intactos.
 packages/creative-rules/base.md
 packages/creative-rules/formatos/*.md
+
+# Replacement application owns its formatting configuration.
+next/
