@@ -10,13 +10,51 @@ de compatibilidade aplica os templates da captura. Estes pontos substituem as
 pendências correspondentes listadas na auditoria original abaixo.
 
 As revisões por tentativa e substituições de modelo usam registros separados
-no esquema v19. Permanecem contratos históricos completos, perfis e manutenção
-offline. A equivalência integral com o legado ainda não está declarada.
+no esquema v19. A atualização seguinte acrescentou manifestos históricos,
+clonagem shared/hook-body, estados de acompanhamento compatíveis, perfis Chrome
+e comandos offline da biblioteca. A equivalência com instalações reais ainda
+precisa de conferência. As seções abaixo preservam a auditoria original.
+
+O escopo do MCP é exclusivamente local por stdio, com o próprio executável.
+Codex e Antigravity são os clientes prioritários de validação. Transporte
+remoto e clientes Web estão fora do escopo e não são bloqueios da migração.
+
+## Validação de 18 de dezembro de 2026
+
+- Fluxo MCP até três MP4s confirmados em Chromium interceptado e conferência do
+  histórico após reiniciar a API, sem duplicar takes.
+- Correção de bloqueio SQLite ao consultar uma fila com takes ativos.
+- Janela Wails nativa Windows com dados temporários, HMR preservando a página
+  e reinício após alterações Go e restauração do código.
+- Executável Windows da mesma janela iniciado com --mcp, respondendo initialize
+  e tools/list com 46 ferramentas, encerramento por EOF e código zero.
+- Creative Rules em ZIP com checksums, instalação posterior, validação,
+  restauração e prévia de conversão verificadas com arquivos temporários.
+- Nova publicação preserve-copy exige igualdade exata, incluindo espaços.
+  Manifestos antigos são aprovados sem reescrever prompts ou destinos.
+- Pipeline completo na janela Windows, com dois clientes MCP sintéticos
+  ligados ao executável do próprio app: biblioteca externa, referência,
+  pareamento pelo WebView2, três downloads, uma imagem nova e duas reutilizações.
+- Pausa entre takes e intervalo mínimo de 45 s conferidos. Reaprovar não cria
+  takes adicionais. Revogar impede novas gerações e reconexão da identidade.
+- Reinício solicitado à própria sessão, sem modificar código compartilhado.
+  Entradas, tentativas, checkpoints, arquivos e pausa persistida permanecem
+  iguais, sem duplicação de takes. Outras instâncias usam portas independentes.
+- Testes do registro MCP executados nativamente no Windows em configurações
+  temporárias de Codex e Antigravity. Preservação de entradas, caminho estável
+  e recusa de executáveis temporários verificados, sem reconfigurar clientes reais.
+- Suíte Go com detecção de condições de corrida passou nos 18 pacotes.
+
+A criação pela home e os recibos do executor continuam com testes de navegador
+separados. O teste integrado usa um projeto sintético previamente confirmado.
+Não houve login real no Google nem geração paga. Somente executáveis temporários
+de desenvolvimento foram compilados para testes no Windows, sem pacote de distribuição.
 
 A validação cobre MCP por stdio com 46 ferramentas, preparação direta e aprovação
 sintéticas, leitura do contexto e importação de materiais, recusa de manifesto
 alterado ou parcial, cards e rascunhos no Chromium e executor isolado.
-A compilação cruzada foi conferida sem executar testes no Windows.
+O pipeline e os testes de registro MCP acima foram executados no Windows.
+Os comandos de compilação cruzada continuam sendo evidência de compilação.
 
 Revisão de 17 de dezembro de 2026. A referência é o legado no commit
 `0a45fe4`. O FlashFlow em `next/` continua independente. **Ainda há bloqueios
@@ -42,7 +80,8 @@ encontrou os 30 nomes de operação e os 12 de navegador após trocar o prefixo
 `flow_` por `flashflow_`. Scripts e skills que chamam os nomes antigos precisam
 ser adaptados. Na leitura local das configurações do Codex e do Antigravity
 no WSL, os dois servidores legados ainda estavam registrados. Nenhum cliente
-foi reconfigurado nesta auditoria. A instalação nativa Windows não foi verificada.
+foi reconfigurado nesta auditoria. Os contratos de instalação foram testados em
+arquivos temporários no Windows; a aceitação em sessões reais dos clientes é pendente.
 
 ## Bloqueios para substituir o legado
 
@@ -151,8 +190,9 @@ foi reconfigurado nesta auditoria. A instalação nativa Windows não foi verifi
 - `GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go test -exec /bin/true ./...`
   verificou compilação cruzada. Esse comando não executa os testes no Windows.
 
-Antes da troca, testar um pedido completo pelos dois clientes MCP no Windows
-com o mesmo executável da janela, três MP4s sintéticos, reinício e revogação.
-Os testes do servidor e do navegador ainda usam cenários separados. Login
-real, aceitação pela home atual do Google e qualidade final continuam sem
-validação. Nenhum pacote Windows ou mídia paga foi gerado.
+Antes da troca, validar a aceitação em sessões reais dos dois clientes MCP
+usando um executável em caminho permanente. O teste integrado Windows usa
+clientes de protocolo sintéticos e um projeto previamente confirmado; a
+criação pela home tem cobertura sintética separada. Login real, aceitação
+pela home atual do Google e qualidade final continuam sem validação.
+Nenhum pacote Windows ou mídia paga foi gerado.

@@ -34,16 +34,36 @@ instaladores nesta etapa. Quando autorizado, `pnpm build:win` compila
 ativa da ponte; exigem Node Windows apenas nas ferramentas de teste.
 A ponte controla somente os processos que iniciou. Não alterar rede/firewall.
 
+O cadastro reúne imagens e documentos em um seletor acumulativo, mantendo uma
+única imagem principal no Flow. Quando há clonagem, um seletor exclusivo de MP4
+vincula um vídeo aos grupos de clonagem do produto. Trocar o modo preserva os
+materiais do rascunho. Imagens/documentos admitem 8 MB por arquivo; MP4, 64 MB.
+
 Novas produções usam o plano flashflow/1 congelado em orders. Prompts finais
 podem vir do agente sem biblioteca instalada. O pacote independente de dados
 fica em ../creative-rules e a instalação opcional usa FLASHFLOW_RULES_PACKAGE.
 O MCP oferece contexto, importação local e criação de produção. A aba Vídeos
 mostra metadados e abre a pasta pelo ID registrado, sem carregar mídia.
 Não declarar paridade total enquanto houver pendências em AUDIT.md e
-docs/production-engine.md. A conexão remota MCP ainda não está implementada.
+docs/production-engine.md. O MCP atende exclusivamente clientes locais por
+stdio, usando o próprio executável. Transporte remoto está fora do escopo e
+não deve ser incluído como pendência da migração.
 
 Revisões e repetições usam queue_input_versions e snapshots em queue_attempts.
 Não regravar queue_tasks.input nem inventar snapshots de tentativas antigas.
 Substituição de modelo cria novos takes, remapeia as imagens compartilhadas e
 versiona despachos intactos em dispatch_model_versions. As views atuais são
 projeções de leitura. Corpos originais, histórico e pausa são preservados.
+
+A CLI --library opera offline e --seed aceita pacote externo em pasta ou ZIP
+com checksums. import, restore e aplicação de split/convert arquivam rascunhos
+somente com --archive-authorized. Leituras e prévias não inicializam pastas.
+Perfis só mudam com worker desconectado e Chrome dedicado fechado. Não remover
+locks para viabilizar a troca. pnpm dev:win --isolated testa em dados temporários.
+pnpm test:production inclui três MP4s sintéticos e reinício da API.
+pnpm test:win:production CAMINHO/session.json valida uma sessão isolada nova
+com dois clientes MCP sintéticos, WebView2, Chrome Windows interceptado,
+downloads, pausa, revogação e reinício. A aceitação nos clientes reais é separada.
+FLASHFLOW_NEXT_API_PORT permite coexistir com outra instância em loopback.
+Reinícios de teste usam restart.request da própria sessão; não editar fontes
+compartilhadas para reiniciar uma instância de validação.

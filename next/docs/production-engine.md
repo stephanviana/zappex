@@ -55,7 +55,8 @@ criativo configurado pelo usuário e para preparar pedidos de formatos antigos.
 
 A inicialização da API não cria nem atualiza as Creative Rules. Pedidos antigos
 continuam com as capturas existentes. As ferramentas de leitura e edição de
-arquivos permanecem para o agente. A interface desktop oferece acesso à pasta.
+arquivos permanecem para o agente. A biblioteca é gerenciada externamente,
+sem aba própria no aplicativo.
 
 ## Compatibilidade
 
@@ -94,14 +95,59 @@ A operação é transacional e uma repetição com o mesmo requestId é idempote
 
 ## Limites ainda abertos na migração
 
-Permanecem contratos históricos ainda não suportados, gestão de perfis e
-manutenção offline completa da biblioteca. Esta etapa não declara equivalência
-total com o legado. O aplicativo mantém o MCP no executável único.
+Os contratos históricos e os perfis possuem cobertura sintética descrita abaixo.
+A biblioteca possui manutenção offline e distribuição opcional. A validação com
+instalações reais existentes e com a conta real do Google continua pendente.
+O aplicativo mantém o MCP no executável único.
 
 Geração isolada de imagem, animação a partir de qualquer imagem externa sem
 geração intermediária, extensão, montagem final e provedores adicionais ainda
 não são capacidades do motor. O fluxo atual gera imagens e vídeos por cena.
 
-Clientes locais com MCP stdio podem iniciar o executável com --mcp.
-ChatGPT Web e outros clientes remotos exigem transporte remoto autenticado.
-Essa integração não foi implementada. A API permanece local.
+O escopo do MCP é exclusivamente local, com transporte stdio no próprio
+executável iniciado com --mcp. A validação prioriza Codex e Antigravity.
+Transporte remoto e integração com clientes Web estão fora do escopo e não
+são pendências da migração. A API permanece em loopback.
+
+## Compatibilidade e validação da migração
+
+Preparações históricas com manifestos usam os prompts, IDs e destinos já
+registrados. Não precisam recompilar com a biblioteca atual. Os contratos de
+clonagem shared e hook-body são reconhecidos, incluindo o par sem imageStrategy.
+Novas publicações conferem o modo do pedido, o mapa capturado e a fala exata de
+preserve-copy. A consulta de pedidos mantém os IDs das variações preparadas.
+
+O monitor inclui state, activeTake e confirmedDownloads. Retorna os estados
+in_progress, completed, partially_completed, paused, executor_disconnected,
+needs_review, not_dispatched e cancelled. Grupos encerrados descontam somente
+os vídeos omitidos. O painel indica Encerrado parcialmente quando aplicável.
+
+A seção Conexões oferece perfis e executável Chrome. A troca exige que o
+executor esteja desconectado e o navegador dedicado fechado. Não remove locks,
+perfis ou sessões. Configurações inválidas são preservadas. Um perfil fixado
+por FLASHFLOW_BROWSER_PROFILE permanece sob controle do ambiente.
+
+A biblioteca possui CLI offline e pacote ZIP independente com checksums. Veja
+../../creative-rules/README.md para instalação e comandos. A leitura e a
+validação não inicializam pastas nem convertem layouts automaticamente.
+
+pnpm test:production percorre o MCP, a API real, a fila e o executor Go em
+Chromium interceptado até confirmar três MP4s, mantendo o intervalo de 45 s.
+Usa um projeto sintético previamente confirmado. A criação pela home tem
+cobertura separada. O teste também verifica o histórico após reiniciar a API.
+
+pnpm dev:win --isolated inicia uma instância temporária em Windows sem utilizar
+os dados da instalação existente. pnpm test:win:hmr, test:win:reload e test:win:mcp
+validam a janela, o reinício do backend e o servidor integrado no mesmo arquivo.
+Esses testes não comprovam aceitação pelo serviço real do Google nem qualidade
+criativa. Nenhuma geração paga é autorizada por executar testes de manutenção.
+
+pnpm test:win:production CAMINHO/session.json usa uma sessão --isolated nova
+e dois clientes MCP de teste ligados ao próprio executável da janela Windows.
+O pareamento passa pelo WebView2. Um Chrome Windows com respostas interceptadas
+executa três cenas, uma imagem nova e duas reutilizações. O teste confere
+GUIDs, tamanhos, cabeçalhos MP4, intervalo de 45 s, cards, pausa e revogação.
+Após reiniciar somente a instância da sessão, compara entradas, tentativas,
+checkpoints, arquivos e pausa persistida e recusa reconexão da identidade revogada.
+A criação do projeto usa um vínculo sintético previamente confirmado.
+Sessões reais do Codex e do Antigravity não são controladas por esse teste.

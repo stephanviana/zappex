@@ -42,8 +42,9 @@ próprio. Para instalar o navegador de desenvolvimento, use
 
 ## Execução e dados
 
-O painel oferece pedidos, materiais, biblioteca criativa e conexões. O backend
-Go possui SQLite v19, compilador de preparações, pareamento P-256, HTTP/WS local,
+O painel oferece pedidos, materiais, vídeos e conexões. A biblioteca criativa
+é gerenciada externamente. O backend Go possui SQLite v19, compilador de
+preparações, pareamento P-256, HTTP/WS local,
 fila persistente, revisão de takes e recuperação autorizada de downloads.
 
 O armazenamento padrão é `~/.flashflow/`, com banco em
@@ -68,6 +69,9 @@ Um modelo retirado permanece identificado no rascunho; nenhum substituto é
 escolhido automaticamente. Atualizar formatos relê a biblioteca local.
 
 ## MCP único embutido em Go
+
+O MCP atende clientes locais por stdio, com validação prioritária no Codex e
+Antigravity. Transporte remoto e clientes Web estão fora do escopo.
 
 O próprio aplicativo (`flashflow.exe --mcp`) fornece o servidor MCP `flashflow`,
 com ferramentas `flashflow_*` para pedidos, preparação, fila, diagnósticos e
@@ -115,10 +119,14 @@ WebView2 temporário próprio. CDP fica no loopback, porta 9338. Fechar a janela
 ou pressionar Ctrl+C encerra a sessão e o Vite.
 
 `FLASHFLOW_NEXT_VITE_PORT` e `FLASHFLOW_NEXT_DEBUG_PORT` configuram as portas.
+`FLASHFLOW_NEXT_API_PORT` configura a API local (4319 por padrão). As três
+portas precisam estar livres e ser distintas. Para validar ao lado de outra
+instância, escolha outras portas e use `--isolated`.
 A ponte não altera firewall ou rede do sistema. `pnpm check:win` consulta a
 janela real; `pnpm test:win:hmr` e `pnpm test:win:reload` conferem atualizações
-em uma sessão ativa. Essas ferramentas de teste exigem Node no Windows e
-restauram as alterações temporárias em memória.
+em uma sessão ativa. Essas ferramentas de teste exigem Node no Windows.
+O reinício é solicitado por arquivo exclusivo da sessão, sem editar código
+compartilhado. `FLASHFLOW_NEXT_SESSION` seleciona o session.json para esse teste.
 
 `pnpm build:win` gera o executável único `bin/flashflow.exe` para Windows amd64,
 sem criar instalador. `pnpm dev` abre a aplicação no Linux.
@@ -129,3 +137,24 @@ Os testes sintéticos verificam os contratos implementados. A aceitação do log
 a interface real do Google Flow e a qualidade das gerações exigem validação
 correspondente no Windows. Cross compilation confirma compatibilidade de
 compilação e não substitui executar essa versão na máquina de destino.
+
+## Validação e manutenção adicionais
+
+- pnpm test:production verifica três downloads pelo MCP e a API após reinício.
+- pnpm dev:win --isolated usa dados temporários no Windows para conferência.
+- pnpm test:win:mcp confere o modo MCP do próprio executável Windows.
+- pnpm test:win:production CAMINHO/session.json exige uma sessão nova com
+  --isolated. Valida dois clientes MCP sintéticos, biblioteca externa, referência,
+  pareamento no WebView2, três MP4s, reutilização, intervalo de 45 s, pausa,
+  revogação e preservação após reinício. Usa Chrome nativo com todas as
+  requisições da página interceptadas, sem acessar o Google Flow real.
+- A seção Conexões permite criar e selecionar perfis e definir o Chrome.
+- flashflow --library oferece manutenção offline. Os comandos e a instalação
+  opcional por ZIP estão em ../creative-rules/README.md.
+
+As conversões são explícitas, com prévia e conferência do hash. Quando arquivam
+um rascunho, exigem --archive-authorized. Atualizações não sincronizam textos.
+
+O teste nativo do pipeline não opera sessões reais de Codex ou Antigravity.
+A aceitação nesses clientes e a conferência do Google Flow real continuam
+separadas; testes sintéticos não autorizam gerações pagas.

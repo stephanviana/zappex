@@ -3,9 +3,11 @@
 O substituto independente [FlashFlow](next/README.md) usa Wails 3, Go, React,
 Tailwind CSS e shadcn/ui. Já inclui pedidos, materiais, biblioteca, HTTP/WS,
 pareamento, fila persistente, MCP único e executor Chrome por CDP em Go.
-Os testes sintéticos e a compilação Windows são independentes deste workspace.
-A validação integrada real no Windows permanece necessária antes da substituição
-operacional do aplicativo legado.
+Os testes e a compilação Windows são independentes deste workspace. O pipeline
+sintético já foi executado na janela nativa Windows com o MCP do mesmo executável,
+três MP4s, pausa, revogação e reinício. O MCP atende somente clientes locais por
+stdio. A aceitação nas sessões reais do Codex/Antigravity e no Google Flow
+continua necessária antes da substituição operacional do aplicativo legado.
 
 Aplicação local para organizar e automatizar a produção de vídeos verticais.
 Reúne materiais de referência, instruções criativas, preparação de falas e prompts,
