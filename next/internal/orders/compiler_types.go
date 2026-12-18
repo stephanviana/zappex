@@ -58,12 +58,13 @@ type CloneScenePlan struct {
 
 // CloneVideoPlan captures audio transcript, analysis, scene plan, and directions for clone format.
 type CloneVideoPlan struct {
-	MaterialID string          `json:"materialId"`
-	Mode       string          `json:"mode"`
-	ScenePlan  *CloneScenePlan `json:"scenePlan,omitempty"`
-	Transcript *TakeCopy       `json:"transcript,omitempty"`
-	Analysis   string          `json:"analysis"`
-	Directions TakeCopy        `json:"directions"`
+	ImageStrategy string          `json:"imageStrategy,omitempty"`
+	MaterialID    string          `json:"materialId"`
+	Mode          string          `json:"mode"`
+	ScenePlan     *CloneScenePlan `json:"scenePlan,omitempty"`
+	Transcript    *TakeCopy       `json:"transcript,omitempty"`
+	Analysis      string          `json:"analysis"`
+	Directions    TakeCopy        `json:"directions"`
 }
 
 // PreparedVariation is the authored creative payload for one video variation.

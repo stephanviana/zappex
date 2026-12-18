@@ -86,6 +86,7 @@ export interface DispatchSummary {
 }
 
 export interface OrderSummary {
+  partiallyCompleted?: boolean;
   id: string;
   number: number;
   cycle: number;

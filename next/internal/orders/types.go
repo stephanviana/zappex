@@ -98,6 +98,8 @@ type OrderLease struct {
 }
 
 type Summary struct {
+	PartiallyCompleted  bool `json:"partiallyCompleted"`
+	capturedPlan        []VariationPlanItem
 	ID                  string               `json:"id"`
 	Number              int                  `json:"number"`
 	Cycle               int                  `json:"cycle"`

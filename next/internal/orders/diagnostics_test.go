@@ -204,8 +204,12 @@ func TestDiagnosticsMonitorTakeReviewAndModelReplacement(t *testing.T) {
 	}
 
 	mon, err := Monitor(ctx, dbPath, clients, func(string) bool { return false }, dispatched.ID, 2900)
-	if err != nil || mon.Status != "stopped" || mon.Reason != "paused" {
-		t.Fatalf("expected stopped/paused monitor snapshot, got %#v err=%v", mon, err)
+	if err != nil || mon.Status != "executor_disconnected" || mon.Reason != "executor_disconnected" {
+		t.Fatalf("expected disconnected monitor snapshot, got %#v err=%v", mon, err)
+	}
+	mon, err = Monitor(ctx, dbPath, clients, func(string) bool { return true }, dispatched.ID, 2901)
+	if err != nil || mon.Status != "paused" {
+		t.Fatal("paused status lost", mon, err)
 	}
 
 	revTake, err := ReviewTake(ctx, dbPath, libStore, sums[0].ID)

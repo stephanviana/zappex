@@ -327,9 +327,13 @@ func TestClonePreserveCopyValidation(t *testing.T) {
 	}
 
 	pub.Products[0].Variations[1].Copy.Hook = "  Fala   A! "
+	if _, err := CompileDispatchChunks(order, pub, rev, uuid.NewString(), 1000); err == nil {
+		t.Fatal("preserve-copy accepted changed whitespace")
+	}
+	pub.Products[0].Variations[1].Copy.Hook = "Fala A!"
 	cmds, err := CompileDispatchChunks(order, pub, rev, uuid.NewString(), 1000)
 	if err != nil {
-		t.Fatalf("expected matching whitespace-normalized preserve-copy to succeed, got: %v", err)
+		t.Fatalf("expected exact preserve-copy to succeed, got: %v", err)
 	}
 	// Each variation has s1 (hook), s2 (body), s1 (cta -> reuses hook!) = 2 images per variation = 4 total.
 	if cmds[0].Authorization.ImageGenerations != 4 || cmds[0].Authorization.VideoGenerations != 6 {

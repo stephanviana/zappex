@@ -180,7 +180,9 @@ export function OrdersList({
                   </h3>
                 </div>
                 <Badge variant={stateVariant(order.state)}>
-                  {STATE_LABELS[order.state] ?? order.state}
+                  {order.partiallyCompleted
+                    ? 'Encerrado parcialmente'
+                    : (STATE_LABELS[order.state] ?? order.state)}
                 </Badge>
               </div>
 

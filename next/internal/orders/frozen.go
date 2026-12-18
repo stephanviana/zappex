@@ -59,7 +59,10 @@ func approvedCommands(order Summary, raw string, store *library.Store, client st
 	if p.Contract == planContract {
 		return p.commands(order, client, now)
 	}
-	if p.Contract != "" || len(p.Manifests) > 0 {
+	if p.Contract == "" && len(p.Manifests) > 0 {
+		return historicalCommands(order, p, client, now)
+	}
+	if p.Contract != "" {
 		return nil, security.Conflict("Contrato histórico não reconhecido. Preserve o manifesto original.")
 	}
 	rev, err := store.Revision(p.LibraryRevision)

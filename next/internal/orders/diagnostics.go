@@ -47,20 +47,27 @@ type OrderDiagnosticReport struct {
 }
 
 // OrderMonitorSnapshot returns the read-only snapshot consumed by flow_wait_order.
+type ConfirmedDownload struct {
+	Take       string `json:"take"`
+	OutputFile string `json:"outputFile"`
+}
 type OrderMonitorSnapshot struct {
-	ExpectedDownloads int             `json:"expectedDownloads"`
-	OrderID           string          `json:"orderId"`
-	Number            int             `json:"number"`
-	OrderState        string          `json:"orderState"`
-	Status            string          `json:"status"` // in_progress | completed | stopped | failed | uncertain
-	Reason            string          `json:"reason,omitempty"`
-	Connected         bool            `json:"connected"`
-	QueueRunning      bool            `json:"queueRunning"`
-	OperatorPaused    bool            `json:"operatorPaused"`
-	PendingDispatch   int             `json:"pendingDispatches"`
-	BlockedDispatch   int             `json:"blockedDispatches"`
-	Counts            map[string]int  `json:"counts"`
-	Files             []ConfirmedFile `json:"files"`
+	State              string              `json:"state"`
+	ConfirmedDownloads []ConfirmedDownload `json:"confirmedDownloads"`
+	ActiveTake         *queue.TaskSummary  `json:"activeTake"`
+	ExpectedDownloads  int                 `json:"expectedDownloads"`
+	OrderID            string              `json:"orderId"`
+	Number             int                 `json:"number"`
+	OrderState         string              `json:"orderState"`
+	Status             string              `json:"status"` // in_progress | completed | stopped | failed | uncertain
+	Reason             string              `json:"reason,omitempty"`
+	Connected          bool                `json:"connected"`
+	QueueRunning       bool                `json:"queueRunning"`
+	OperatorPaused     bool                `json:"operatorPaused"`
+	PendingDispatch    int                 `json:"pendingDispatches"`
+	BlockedDispatch    int                 `json:"blockedDispatches"`
+	Counts             map[string]int      `json:"counts"`
+	Files              []ConfirmedFile     `json:"files"`
 }
 
 // TakeReviewSnapshot delivers full context, prompts, checkpoints, and library revision for flow_review_take.
@@ -266,49 +273,18 @@ func Monitor(
 		}
 	}
 
-	activeCount := counts["dispatching"] + counts["submitted"] + counts["generating"] + counts["download_pending"]
-	status := "stopped"
-	reason := ""
-	switch {
-	case counts["uncertain"] > 0:
-		status = "uncertain"
-		reason = "take_uncertain"
-	case blockedDisp > 0:
-		status = "stopped"
-		reason = "dispatch_blocked"
-	case diag.OperatorPaused && activeCount == 0:
-		status = "stopped"
-		reason = "paused"
-	case activeCount > 0 || (diag.QueueRunning && (counts["queued"] > 0 || pendingDisp > 0)):
-		if !connected && activeCount == 0 {
-			status = "stopped"
-			reason = "executor_disconnected"
-		} else {
-			status = "in_progress"
-		}
-	case pendingDisp > 0 || counts["queued"] > 0:
-		if !diag.QueueRunning {
-			status = "stopped"
-			reason = "queue_paused"
-		} else if !connected {
-			status = "stopped"
-			reason = "executor_disconnected"
-		} else {
-			status = "in_progress"
-		}
-	case len(diag.Tasks) > 0 && counts["failed"] > 0 && counts["completed"] < len(diag.Tasks):
-		status = "failed"
-		reason = "take_failed"
-	case expected > 0 && len(currentFiles) == expected && counts["completed"] == expected && counts["cancelled"] == 0:
-		status = "completed"
-	case counts["completed"] > 0:
-		reason = "incomplete_downloads"
-	case diag.Order.State == "dispatched" && pendingDisp == 0 && len(diag.Tasks) == 0:
-		status = "stopped"
-		reason = "dispatches_closed"
+	expected, closed, openFailure, err := monitorExpected(ctx, dbPath, diag.Order.ID, expected)
+	if err != nil {
+		return OrderMonitorSnapshot{}, err
+	}
+	status, reason, active := monitorState(diag, counts, currentFiles, expected, pendingDisp, blockedDisp, connected, closed, openFailure)
+	downloads := make([]ConfirmedDownload, 0, len(currentFiles))
+	for _, file := range currentFiles {
+		downloads = append(downloads, ConfirmedDownload{Take: file.Take, OutputFile: file.FilePath})
 	}
 
 	return OrderMonitorSnapshot{
+		State: diag.Order.State, ConfirmedDownloads: downloads, ActiveTake: active,
 		OrderID:           diag.Order.ID,
 		Number:            diag.Order.Number,
 		OrderState:        diag.Order.State,

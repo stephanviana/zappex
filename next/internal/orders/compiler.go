@@ -41,6 +41,9 @@ func MaterialFilename(mat materials.Material) string {
 
 // PlanVariations expands all product groups into deterministic variation entries.
 func PlanVariations(order Summary) ([]VariationPlanItem, error) {
+	if len(order.capturedPlan) > 0 {
+		return append([]VariationPlanItem(nil), order.capturedPlan...), nil
+	}
 	plan := make([]VariationPlanItem, 0)
 	for _, product := range order.ProductItems {
 		counters := make(map[string]int)
@@ -187,15 +190,15 @@ func validateProductPreserveCopy(prod *OrderProduct, pProd PreparedProduct) erro
 		if normalizeCopy(pVar.Copy.Hook) == "" || normalizeCopy(pVar.Copy.Body) == "" || normalizeCopy(pVar.Copy.CTA) == "" {
 			return security.BadRequest("A copy de preserve-copy não pode ficar vazia.")
 		}
-		if normalizeCopy(pVar.Copy.Hook) != normalizeCopy(cv.Transcript.Hook) ||
-			normalizeCopy(pVar.Copy.Body) != normalizeCopy(cv.Transcript.Body) ||
-			normalizeCopy(pVar.Copy.CTA) != normalizeCopy(cv.Transcript.CTA) {
+		if pVar.Copy.Hook != cv.Transcript.Hook ||
+			pVar.Copy.Body != cv.Transcript.Body ||
+			pVar.Copy.CTA != cv.Transcript.CTA {
 			return security.BadRequest("Na clonagem preserve-copy, a copy dos 3 takes deve coincidir com o transcript conferido.")
 		}
 		if prev, seen := copyByVideo[cv.MaterialID]; seen {
-			if normalizeCopy(prev.Hook) != normalizeCopy(pVar.Copy.Hook) ||
-				normalizeCopy(prev.Body) != normalizeCopy(pVar.Copy.Body) ||
-				normalizeCopy(prev.CTA) != normalizeCopy(pVar.Copy.CTA) {
+			if prev.Hook != pVar.Copy.Hook ||
+				prev.Body != pVar.Copy.Body ||
+				prev.CTA != pVar.Copy.CTA {
 				return security.BadRequest("Na clonagem preserve-copy, a copy deve ser idêntica entre variações do mesmo vídeo.")
 			}
 		} else {
@@ -215,6 +218,19 @@ func compileVariationTakes(
 ) ([]compiledTake, error) {
 	if pVar.Format != planned.Format {
 		return nil, security.BadRequest("Formato publicado diverge do pedido.")
+	}
+	if pVar.CloneVideo != nil {
+		expected := planned.CloneMode
+		if expected == "" {
+			expected = DefaultCloneMode
+		}
+		mode := pVar.CloneVideo.Mode
+		if mode == "" {
+			mode = DefaultCloneMode
+		}
+		if mode != expected || pVar.CloneVideo.MaterialID != planned.VideoReferenceID {
+			return nil, security.BadRequest("O modo de clonagem ou o vídeo de referência diverge do pedido salvo.")
+		}
 	}
 	if strings.TrimSpace(pVar.Copy.Hook) == "" || strings.TrimSpace(pVar.Copy.Body) == "" || strings.TrimSpace(pVar.Copy.CTA) == "" {
 		return nil, security.BadRequest("Copy obrigatória em gancho, Body e CTA.")
@@ -316,6 +332,9 @@ func resolveVariationImagesAndDirs(
 		return [3]resolvedStage{}, security.BadRequest("Formato ausente na biblioteca capturada: " + pVar.Format)
 	}
 	src := entry.ImageSources
+	if pVar.ImageSources != nil && *pVar.ImageSources != src {
+		return [3]resolvedStage{}, security.BadRequest("O mapa de imagens diverge do formato capturado.")
+	}
 	if pVar.HookImage == nil || strings.TrimSpace(pVar.HookImage.Prompt) == "" {
 		return [3]resolvedStage{}, security.BadRequest("hookImage obrigatório no formato " + pVar.Format)
 	}
@@ -368,7 +387,10 @@ func resolveVariationImagesAndDirs(
 }
 
 func resolveCloneStages(planned VariationPlanItem, pVar PreparedVariation, takeIDs [3]string) ([3]resolvedStage, error) {
-	if pVar.HookImage != nil || pVar.PresenterImage != nil || pVar.CTAImage != nil {
+	if pVar.CloneVideo != nil && pVar.CloneVideo.ScenePlan == nil {
+		return legacyCloneStages(planned, pVar, takeIDs)
+	}
+	if pVar.HookImage != nil || pVar.PresenterImage != nil || pVar.CTAImage != nil || (pVar.CloneVideo != nil && pVar.CloneVideo.ImageStrategy != "") {
 		return [3]resolvedStage{}, security.BadRequest("Clonagem com scenePlan não deve combinar hookImage, presenterImage ou ctaImage.")
 	}
 	cv := pVar.CloneVideo
@@ -403,7 +425,9 @@ func resolveCloneStages(planned VariationPlanItem, pVar PreparedVariation, takeI
 
 	firstGenerator := make(map[string]string)
 	var stages [3]resolvedStage
+	used := map[string]bool{}
 	for i := 0; i < 3; i++ {
+		used[stageSceneIDs[i]] = true
 		img, ok := scenesByID[stageSceneIDs[i]]
 		if !ok {
 			return [3]resolvedStage{}, security.BadRequest("Cena associada ao take não existe em scenePlan.scenes.")
@@ -423,6 +447,9 @@ func resolveCloneStages(planned VariationPlanItem, pVar PreparedVariation, takeI
 			image:     img,
 			reuseFrom: reuse,
 		}
+	}
+	if len(used) != len(scenesByID) {
+		return stages, security.BadRequest("Todas as cenas precisam estar associadas a um take.")
 	}
 	return stages, nil
 }

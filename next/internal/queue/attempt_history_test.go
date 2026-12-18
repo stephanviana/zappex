@@ -4,6 +4,7 @@ import (
 	"context"
 	"path/filepath"
 	"testing"
+	"time"
 
 	"flow-batch-automator/desktop/internal/db"
 	"github.com/google/uuid"
@@ -34,6 +35,12 @@ func TestRevisionPreservesInputAndAttemptHistory(t *testing.T) {
 	id := tasks[0].ID
 	if err := engine.Tick(ctx, 1100); err != nil {
 		t.Fatal(err)
+	}
+	bounded, cancel := context.WithTimeout(ctx, time.Second)
+	snapshot, err := NewQueueRepository(q).Snapshot(bounded, clientID)
+	cancel()
+	if err != nil || len(snapshot.Tasks) != 1 {
+		t.Fatal("active snapshot blocked SQLite", snapshot, err)
 	}
 	attempt := transport.sent[0].AttemptID
 	if err := mutations.RecordCheckpoint(ctx, clientID, "conn-1", QueueCheckpointMessage{Type: "queue-checkpoint", TaskID: id, AttemptID: attempt, Stage: "image_generated", MediaID: "IMG_1"}, 1200); err != nil {

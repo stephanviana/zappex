@@ -268,13 +268,14 @@ func buildSummary(
 		}
 	}
 
+	partiallyCompleted := false
 	state := rawState
 	nowMs := time.Now().UnixMilli()
 	if state == "preparing" && (!leaseExpiresAt.Valid || leaseExpiresAt.Int64 <= nowMs) {
 		state = "awaiting-preparation"
 	}
 	if state == "dispatched" {
-		state = resolveDispatchedState(ctx, database, caps, id, prep, dispatches, counts)
+		state, partiallyCompleted = resolveDispatchedState(ctx, database, caps, id, prep, dispatches, counts)
 	}
 
 	var lease *OrderLease
@@ -303,7 +304,7 @@ func buildSummary(
 		effectiveImg = replacement.ImageModel
 	}
 
-	summary := Summary{
+	summary := Summary{PartiallyCompleted: partiallyCompleted,
 		ID:                  id,
 		Number:              number,
 		Cycle:               cycle,
@@ -323,6 +324,21 @@ func buildSummary(
 		ModelReplacement:    replacement,
 		Lease:               lease,
 		PreparationHash:     prepHashPtr,
+	}
+	if preparationRaw.Valid {
+		var captured OrderPublication
+		if json.Unmarshal([]byte(preparationRaw.String), &captured) == nil {
+			for _, product := range captured.Products {
+				for _, variation := range product.Variations {
+					entry := VariationPlanItem{ID: variation.ID, ProductID: product.ID, Name: variation.Name, Format: variation.Format}
+					if variation.CloneVideo != nil {
+						entry.VideoReferenceID = variation.CloneVideo.MaterialID
+						entry.CloneMode = variation.CloneVideo.Mode
+					}
+					summary.capturedPlan = append(summary.capturedPlan, entry)
+				}
+			}
+		}
 	}
 	summary.Clearable = canClearOrder(summary)
 	return summary, nil

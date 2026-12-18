@@ -63,6 +63,9 @@ func Approve(
 	if order.ArchivedAt != nil {
 		return Summary{}, security.Conflict("Pedido arquivado não aceita despacho.")
 	}
+	if (order.State == "dispatched" || order.State == "completed") && len(order.Dispatches) > 0 {
+		return order, nil
+	}
 	if order.State != "prepared" {
 		return Summary{}, security.Conflict("O pedido precisa estar preparado antes do despacho.")
 	}

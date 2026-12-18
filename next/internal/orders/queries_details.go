@@ -71,7 +71,7 @@ func resolveDispatchedState(
 	prep *rawPreparedOrder,
 	dispatches []DispatchSummary,
 	counts map[string]int,
-) string {
+) (string, bool) {
 	planned := 0
 	if prep != nil {
 		for _, m := range prep.Manifests {
@@ -100,22 +100,27 @@ func resolveDispatchedState(
 	terminal := counts["completed"] + counts["failed"] + counts["cancelled"]
 	switch {
 	case counts["uncertain"] > 0:
-		return "uncertain"
+		return "uncertain", false
 	case hasBlocked:
-		return "blocked"
+		return "blocked", false
 	case planned > 0 && counts["completed"] == planned:
-		return "completed"
+		return "completed", false
+	case hasClosure && counts["completed"] == total && counts["queued"] == 0 && counts["dispatching"] == 0 && counts["submitted"] == 0 && counts["generating"] == 0 && counts["download_pending"] == 0 && !hasPending:
+		if total > 0 {
+			return "failed", true
+		}
+		return "cancelled", false
 	case hasClosure && terminal == total && !hasPending:
 		if terminal > 0 {
-			return "failed"
+			return "failed", false
 		}
-		return "cancelled"
+		return "cancelled", false
 	case total > 0 && counts["completed"] == total:
-		return "completed"
+		return "completed", false
 	case total > 0 && terminal == total:
-		return "failed"
+		return "failed", false
 	default:
-		return "dispatched"
+		return "dispatched", false
 	}
 }
 
@@ -126,7 +131,7 @@ func closedTakeCount(ctx context.Context, database *sql.DB, caps schemaCapabilit
 	}
 	query := fmt.Sprintf(
 		`SELECT json_array_length(c.body,'$.manifest.tasks'),
-		(SELECT COUNT(*) FROM queue_tasks q WHERE q.batch_id=d.batch_id%s)
+		(SELECT COUNT(*) FROM queue_tasks q WHERE q.batch_id=d.batch_id AND q.state='completed'%s)
 		FROM order_dispatches d
 		JOIN dispatch_commands c ON c.id=d.dispatch_id
 		JOIN dispatch_closures x ON x.dispatch_id=c.id

@@ -51,26 +51,37 @@ func (r *QueueRepository) Snapshot(ctx context.Context, clientID string) (QueueS
 	}
 	defer rows.Close()
 
-	counts := make(map[string]int, len(AllTaskStates))
-	for _, st := range AllTaskStates {
-		counts[st] = 0
+	type row struct {
+		record TaskRecord
+		batch  sql.NullString
 	}
-	tasks := []TaskSummary{}
-	blockedByReview := false
+	records := []row{}
 	for rows.Next() {
 		rec, batchName, err := scanTaskWithBatchName(rows)
 		if err != nil {
 			return QueueSnapshot{}, err
 		}
-		summary := r.toSummary(ctx, rec, batchName)
+		records = append(records, row{rec, batchName})
+	}
+	if err := rows.Err(); err != nil {
+		return QueueSnapshot{}, err
+	}
+	if err := rows.Close(); err != nil {
+		return QueueSnapshot{}, err
+	}
+	counts := make(map[string]int, len(AllTaskStates))
+	for _, state := range AllTaskStates {
+		counts[state] = 0
+	}
+	tasks := []TaskSummary{}
+	blockedByReview := false
+	for _, record := range records {
+		summary := r.toSummary(ctx, record.record, record.batch)
 		counts[summary.State]++
 		if summary.State == "uncertain" {
 			blockedByReview = true
 		}
 		tasks = append(tasks, summary)
-	}
-	if err := rows.Err(); err != nil {
-		return QueueSnapshot{}, err
 	}
 
 	if !blockedByReview {
