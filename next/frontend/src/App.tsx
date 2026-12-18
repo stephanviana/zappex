@@ -112,7 +112,7 @@ export default function App(): React.JSX.Element {
   }
 
   return (
-    <div className="min-h-screen">
+    <div className="app-shell" data-page={tab}>
       <header className="border-b border-border bg-card/60 backdrop-blur-sm">
         <div className="mx-auto flex max-w-[1680px] flex-wrap items-center justify-between gap-4 px-4 py-3 sm:px-8">
           <div className="flex items-center gap-3">
@@ -168,7 +168,7 @@ export default function App(): React.JSX.Element {
         </div>
       </header>
 
-      <main className="mx-auto max-w-[1680px] px-4 py-6 sm:px-8">
+      <main className="app-main mx-auto w-full max-w-[1680px] px-4 py-6 sm:px-8">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div>
             <h1 className="text-3xl font-bold tracking-tight">
@@ -207,8 +207,8 @@ export default function App(): React.JSX.Element {
           </p>
         )}
 
-        <div hidden={tab !== 'orders'}>
-          <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.9fr)_minmax(0,1fr)]">
+        <div className="orders-workspace" hidden={tab !== 'orders'}>
+          <div className="orders-grid grid items-start gap-6 lg:grid-cols-[minmax(0,1.9fr)_minmax(0,1fr)]">
             <OrderForm
               formats={formats}
               libraryStatus={libraryStatus}

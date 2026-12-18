@@ -109,8 +109,8 @@ export function OrdersList({
   }
 
   return (
-    <Card className="flex flex-col p-5 lg:h-[clamp(480px,calc(100dvh-210px),920px)]">
-      <div className="mb-3 flex flex-wrap items-start justify-between gap-3">
+    <Card aria-label="Pedidos salvos" className="order-panel p-5 md:p-6">
+      <div className="mb-3 flex shrink-0 flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="text-xl font-bold tracking-tight">Pedidos salvos</h2>
           <p className="mt-1 text-xs text-muted-foreground">
@@ -128,7 +128,7 @@ export function OrdersList({
         </Button>
       </div>
 
-      <div className="mb-3 space-y-2.5">
+      <div className="mb-3 shrink-0 space-y-2.5">
         <label className="block text-xs font-semibold">
           Buscar pedido
           <Input
@@ -152,7 +152,10 @@ export function OrdersList({
       <div
         aria-live="polite"
         aria-busy={busy}
-        className="flex-1 space-y-3 overflow-y-auto pr-1"
+        aria-label="Lista de pedidos"
+        role="region"
+        tabIndex={0}
+        className="order-panel-scroll space-y-3 pr-2"
       >
         {orders.map((order: OrderSummary) => {
           const isOpen = Boolean(expandedIds[order.id]);

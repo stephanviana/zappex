@@ -80,8 +80,8 @@ export function OrderForm({
   const imageOptions = models?.imageModels ?? imageModels;
   const videoOptions = models?.videoModels ?? videoModels;
   return (
-    <Card className="p-5 md:p-6">
-      <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
+    <Card aria-label="Cadastro de pedido" className="order-panel p-5 md:p-6">
+      <div className="mb-4 flex shrink-0 flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="text-xl font-bold tracking-tight">Novo pedido</h2>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -112,7 +112,7 @@ export function OrderForm({
       {libraryStatus && !libraryStatus.configured && (
         <div
           role="status"
-          className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#6d5924] bg-[#2e2611]/60 p-3 text-xs text-warning"
+          className="mb-4 flex shrink-0 flex-wrap items-center justify-between gap-3 rounded-lg border border-[#6d5924] bg-[#2e2611]/60 p-3 text-xs text-warning"
         >
           <span className="min-w-0 flex-1">
             {libraryStatus.problem ??
@@ -127,7 +127,9 @@ export function OrderForm({
 
       <form
         onSubmit={(event) => void handleSubmit(event)}
-        className="space-y-4"
+        aria-label="Conteúdo do cadastro"
+        tabIndex={0}
+        className="order-panel-scroll space-y-4 pr-2"
       >
         <div className="grid gap-4 sm:grid-cols-2">
           <label className="block text-sm font-semibold sm:col-span-2">

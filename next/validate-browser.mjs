@@ -66,6 +66,55 @@ async function assertNoOverflow(page) {
   }
 }
 
+async function assertInternalOrderScroll(page) {
+  for (const width of [320, 768, 1280, 1920]) {
+    await page.setViewportSize({ width, height: 850 });
+    const result = await page.evaluate(() => {
+      const editor = document.querySelector(
+        '[aria-label="Cadastro de pedido"]',
+      );
+      const saved = document.querySelector('[aria-label="Pedidos salvos"]');
+      const panes = [...document.querySelectorAll('.order-panel-scroll')];
+      return {
+        heights: [
+          editor.getBoundingClientRect().height,
+          saved.getBoundingClientRect().height,
+        ],
+        panes: panes.map((pane) => {
+          pane.scrollTop = 0;
+          const before = pane.getBoundingClientRect().top;
+          pane.scrollTop = pane.scrollHeight;
+          return {
+            overflow: globalThis.getComputedStyle(pane).overflowY,
+            scrollbarWidth: pane.offsetWidth - pane.clientWidth,
+            scrollable: pane.scrollHeight > pane.clientHeight,
+            scrolled: pane.scrollTop > 0,
+            stayed: Math.abs(before - pane.getBoundingClientRect().top) < 1,
+          };
+        }),
+        overflow: document.documentElement.scrollWidth > globalThis.innerWidth,
+      };
+    });
+    assert.ok(
+      Math.abs(result.heights[0] - result.heights[1]) < 1,
+      'Order panels have different heights at ' + width,
+    );
+    assert.equal(result.panes.length, 2);
+    for (const pane of result.panes) {
+      assert.equal(pane.overflow, 'scroll');
+      assert.ok(
+        pane.scrollbarWidth >= 10,
+        'Scrollbar gutter missing at ' + width,
+      );
+      assert.ok(
+        pane.scrollable && pane.scrolled && pane.stayed,
+        'Missing internal scrolling at ' + width + ' ' + JSON.stringify(pane),
+      );
+    }
+    assert.equal(result.overflow, false);
+  }
+}
+
 let browser;
 try {
   browser = await chromium.launch({ headless: true });
@@ -296,6 +345,7 @@ CREATE TABLE production_orders(number INTEGER PRIMARY KEY,id TEXT,public_number 
       .waitFor();
 
     await assertNoOverflow(page);
+    await assertInternalOrderScroll(page);
     await page.screenshot({
       path: resolve('.cache/wails-ui.png'),
       fullPage: true,
