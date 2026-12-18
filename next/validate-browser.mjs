@@ -8,6 +8,10 @@ import { join, resolve } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { chromium } from 'playwright';
 import { DatabaseSync } from 'node:sqlite';
+import {
+  assertOrderMaterialPickers,
+  assertSavedOrderMaterials,
+} from './scripts/test-order-materials.mjs';
 
 const temporary = await mkdtemp(join(tmpdir(), 'flow-wails-browser-'));
 await mkdir('.cache', { recursive: true });
@@ -267,15 +271,7 @@ CREATE TABLE production_orders(number INTEGER PRIMARY KEY,id TEXT,public_number 
     await page.getByLabel('Nome do pedido').fill('Lote E2E Wails');
     await page.getByLabel('Nome do produto').fill('Garrafa Térmica');
     await page.getByLabel('Informações e orientações').fill('Aço inox 500 ml.');
-    await page
-      .getByLabel('Imagens de referência para o Flow')
-      .setInputFiles(pngFile);
-    await page.getByRole('button', { name: 'Adicionar formato' }).click();
-    const cloneRadios = page.getByRole('radio', { name: 'Clonar vídeo' });
-    await cloneRadios.nth(1).check();
-    await page
-      .getByLabel('Materiais adicionais (fotos, prints, documentos ou vídeos)')
-      .setInputFiles(mp4File);
+    await assertOrderMaterialPickers(page, temporary, pngFile, mp4File);
     await page.getByRole('button', { name: 'Salvar pedido' }).click();
 
     await page
@@ -330,3 +326,4 @@ CREATE TABLE production_orders(number INTEGER PRIMARY KEY,id TEXT,public_number 
   await browser?.close();
   await rm(temporary, { recursive: true, force: true });
 }
+    assertSavedOrderMaterials(writeHome);

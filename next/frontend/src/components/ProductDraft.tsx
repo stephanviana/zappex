@@ -1,9 +1,5 @@
 import * as React from 'react';
-import {
-  MATERIAL_LIMIT,
-  VIDEO_MATERIAL_LIMIT,
-  type ModelOption,
-} from '../lib/backend';
+import { type ModelOption } from '../lib/backend';
 import { type DraftProduct } from '../lib/order-draft';
 import { type OrderDraftController } from './useOrderDraft';
 import { Icon } from './icons';
@@ -11,6 +7,7 @@ import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Textarea } from './ui/textarea';
 import { ProductFormats } from './ProductFormats';
+import { ProductMaterials } from './ProductMaterials';
 export function ProductDraft({
   product,
   productIndex,
@@ -22,18 +19,7 @@ export function ProductDraft({
   draft: OrderDraftController;
   cloneModes: ModelOption[];
 }): React.JSX.Element {
-  const {
-    submitting,
-    products,
-    updateProduct,
-    removeProduct,
-    addReferences,
-    removeReference,
-    addAdditional,
-    removeAdditional,
-  } = draft;
-  const videos = product.additional.filter((selection) => selection.isVideo);
-  const hasClone = product.groups.some((group) => group.mode === 'clone');
+  const { submitting, products, updateProduct, removeProduct } = draft;
   return (
     <div
       key={product.id}
@@ -114,167 +100,7 @@ export function ProductDraft({
               </label>
             </div>
 
-            <div className="space-y-3">
-              <div>
-                <span className="block text-sm font-semibold">
-                  Imagens de referência
-                </span>
-                <label className="mt-1.5 flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-[#7796a9] bg-surface-inset/70 p-3 hover:border-primary hover:bg-accent">
-                  <Icon
-                    name="image"
-                    className="h-6 w-6 text-muted-foreground"
-                  />
-                  <span className="min-w-0 flex-1">
-                    <strong className="block text-xs font-semibold">
-                      Adicionar imagens
-                    </strong>
-                    <span className="block text-xs text-muted-foreground">
-                      PNG, JPEG ou WebP · até {MATERIAL_LIMIT / 1024 / 1024} MB
-                    </span>
-                  </span>
-                  <input
-                    type="file"
-                    className="sr-only"
-                    accept=".png,.jpg,.jpeg,.webp"
-                    multiple
-                    disabled={submitting}
-                    aria-label="Imagens de referência para o Flow"
-                    onChange={(event) => {
-                      addReferences(product.id, event.target.files);
-                      event.currentTarget.value = '';
-                    }}
-                  />
-                </label>
-                {product.references.length > 0 && (
-                  <ul className="mt-2 space-y-2">
-                    {product.references.map((selection) => (
-                      <li
-                        key={selection.key}
-                        className="rounded-lg border border-border bg-card p-2.5 text-xs"
-                      >
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <label className="flex cursor-pointer items-center gap-2 font-semibold text-primary">
-                            <input
-                              type="radio"
-                              name={`ref-${product.id}`}
-                              checked={product.primaryKey === selection.key}
-                              onChange={() =>
-                                updateProduct(product.id, (item) => ({
-                                  ...item,
-                                  primaryKey: selection.key,
-                                }))
-                              }
-                            />
-                            Principal no Flow
-                          </label>
-                          <Button
-                            size="sm"
-                            variant="secondary"
-                            disabled={submitting}
-                            onClick={() =>
-                              removeReference(product.id, selection.key)
-                            }
-                          >
-                            Remover
-                          </Button>
-                        </div>
-                        <p className="mt-1 truncate text-muted-foreground">
-                          {selection.file.name} ·{' '}
-                          {(selection.file.size / 1024 / 1024).toFixed(2)} MB
-                        </p>
-                        {selection.previewUrl && (
-                          <img
-                            src={selection.previewUrl}
-                            alt={`Referência: ${selection.file.name}`}
-                            className="mt-2 max-h-36 rounded-md object-contain"
-                          />
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-
-              <div>
-                <span className="block text-sm font-semibold">
-                  Materiais adicionais
-                </span>
-                <label className="mt-1.5 flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-[#7796a9] bg-surface-inset/70 p-3 hover:border-primary hover:bg-accent">
-                  <Icon
-                    name="paperclip"
-                    className="h-6 w-6 text-muted-foreground"
-                  />
-                  <span className="min-w-0 flex-1">
-                    <strong className="block text-xs font-semibold">
-                      Adicionar arquivos
-                    </strong>
-                    <span className="block text-xs text-muted-foreground">
-                      Fotos, documentos ou vídeo MP4 (até{' '}
-                      {VIDEO_MATERIAL_LIMIT / 1024 / 1024} MB)
-                    </span>
-                  </span>
-                  <input
-                    type="file"
-                    className="sr-only"
-                    accept=".png,.jpg,.jpeg,.webp,.pdf,.txt,.md,.json,.mp4"
-                    multiple
-                    disabled={submitting}
-                    aria-label="Materiais adicionais (fotos, prints, documentos ou vídeos)"
-                    onChange={(event) => {
-                      addAdditional(product.id, event.target.files);
-                      event.currentTarget.value = '';
-                    }}
-                  />
-                </label>
-                {videos.length > 1 && (
-                  <p className="mt-1 text-xs text-destructive">
-                    Use apenas um vídeo de referência por produto.
-                  </p>
-                )}
-                {hasClone && videos.length === 0 && (
-                  <p className="mt-1 text-xs text-warning">
-                    Importe um MP4 acima para o modo Clonar vídeo.
-                  </p>
-                )}
-                {product.additional.length > 0 && (
-                  <ul className="mt-2 space-y-2">
-                    {product.additional.map((selection) => (
-                      <li
-                        key={selection.key}
-                        className="rounded-lg border border-border bg-card p-2.5 text-xs"
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="min-w-0 flex-1 truncate text-muted-foreground">
-                            {selection.file.name} ·{' '}
-                            {(selection.file.size / 1024 / 1024).toFixed(2)} MB
-                          </span>
-                          <Button
-                            size="sm"
-                            variant="secondary"
-                            disabled={submitting}
-                            onClick={() =>
-                              removeAdditional(product.id, selection.key)
-                            }
-                          >
-                            Remover
-                          </Button>
-                        </div>
-                        {selection.isVideo && selection.previewUrl && (
-                          <video
-                            src={selection.previewUrl}
-                            controls
-                            preload="metadata"
-                            playsInline
-                            aria-label={`Prévia de ${selection.file.name}`}
-                            className="mt-2 max-h-48 w-full rounded-md border bg-surface-inset"
-                          />
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            </div>
+            <ProductMaterials product={product} draft={draft} />
           </div>
 
           <ProductFormats

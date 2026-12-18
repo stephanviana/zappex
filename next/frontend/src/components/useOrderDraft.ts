@@ -14,6 +14,7 @@ import {
 } from '../lib/backend';
 import {
   type DraftProduct,
+  PRODUCT_MATERIAL_ACCEPT,
   createDraftProduct,
   createSelection,
   releaseProduct,
@@ -94,49 +95,91 @@ export function useOrderDraft({
     });
   }
 
-  function addReferences(productId: string, fileList: FileList | null): void {
+  function addMaterials(productId: string, fileList: FileList | null): void {
     if (!fileList?.length) return;
     const files = Array.from(fileList);
+    const extensions = PRODUCT_MATERIAL_ACCEPT.split(',');
+    const invalid = files.find(
+      (file) =>
+        !extensions.some((extension) =>
+          file.name.toLowerCase().endsWith(extension),
+        ) ||
+        !file.size ||
+        file.size > MATERIAL_LIMIT,
+    );
+    if (invalid) {
+      onError(
+        `${invalid.name}: use imagens ou documentos de até ${MATERIAL_LIMIT / 1024 / 1024} MB.`,
+      );
+      return;
+    }
+    onError('');
+    const added = files.map(createSelection);
     updateProduct(productId, (product) => {
-      const added = files.map((file) => createSelection(file, true));
-      const references = [...product.references, ...added];
+      const images = added.filter((selection) => selection.isImage);
       return {
         ...product,
-        references,
-        primaryKey: product.primaryKey ?? added[0]?.key ?? null,
+        references: [...product.references, ...images],
+        additional: [
+          ...product.additional,
+          ...added.filter((selection) => !selection.isImage),
+        ],
+        primaryKey: product.primaryKey ?? images[0]?.key ?? null,
       };
     });
   }
 
-  function removeReference(productId: string, key: string): void {
+  function removeMaterial(productId: string, key: string): void {
+    const product = products.find((entry) => entry.id === productId);
+    const target = [
+      ...(product?.references ?? []),
+      ...(product?.additional ?? []),
+    ].find((selection) => selection.key === key);
+    if (target) releaseSelection(target);
     updateProduct(productId, (product) => {
-      const target = product.references.find((item) => item.key === key);
-      if (target) releaseSelection(target);
       const references = product.references.filter((item) => item.key !== key);
       const primaryKey =
         product.primaryKey === key
           ? (references[0]?.key ?? null)
           : product.primaryKey;
-      return { ...product, references, primaryKey };
-    });
-  }
-
-  function addAdditional(productId: string, fileList: FileList | null): void {
-    if (!fileList?.length) return;
-    const files = Array.from(fileList);
-    updateProduct(productId, (product) => {
-      const added = files.map((file) => createSelection(file, false));
-      return { ...product, additional: [...product.additional, ...added] };
-    });
-  }
-
-  function removeAdditional(productId: string, key: string): void {
-    updateProduct(productId, (product) => {
-      const target = product.additional.find((item) => item.key === key);
-      if (target) releaseSelection(target);
       return {
         ...product,
+        references,
+        primaryKey,
         additional: product.additional.filter((item) => item.key !== key),
+      };
+    });
+  }
+
+  function selectCloneVideo(
+    productId: string,
+    fileList: FileList | null,
+  ): void {
+    const file = fileList?.[0];
+    if (!file) return;
+    if (
+      !/\.mp4$/i.test(file.name) ||
+      !file.size ||
+      file.size > VIDEO_MATERIAL_LIMIT
+    ) {
+      onError(
+        `${file.name}: use um vídeo MP4 de até ${VIDEO_MATERIAL_LIMIT / 1024 / 1024} MB.`,
+      );
+      return;
+    }
+    onError('');
+    const selected = createSelection(file);
+    products
+      .find((product) => product.id === productId)
+      ?.additional.filter((selection) => selection.isVideo)
+      .forEach(releaseSelection);
+    updateProduct(productId, (product) => {
+      return {
+        ...product,
+        additional: [
+          ...product.additional.filter((selection) => !selection.isVideo),
+          selected,
+        ],
       };
     });
   }
@@ -197,7 +240,7 @@ export function useOrderDraft({
         }
         if (needsVideo && videos.length === 0) {
           throw new Error(
-            'Importe um vídeo MP4 nos materiais adicionais para clonar o formato.',
+            'Selecione um vídeo MP4 no campo Vídeo para clonagem.',
           );
         }
         if (product.groups.length === 0) {
@@ -317,10 +360,9 @@ export function useOrderDraft({
     updateProduct,
     addProduct,
     removeProduct,
-    addReferences,
-    removeReference,
-    addAdditional,
-    removeAdditional,
+    addMaterials,
+    removeMaterial,
+    selectCloneVideo,
     switchGroupMode,
     handleSubmit,
   };
@@ -343,10 +385,9 @@ export interface OrderDraftController {
   ) => void;
   addProduct: () => void;
   removeProduct: (id: string) => void;
-  addReferences: (id: string, files: FileList | null) => void;
-  removeReference: (id: string, key: string) => void;
-  addAdditional: (id: string, files: FileList | null) => void;
-  removeAdditional: (id: string, key: string) => void;
+  addMaterials: (id: string, files: FileList | null) => void;
+  removeMaterial: (id: string, key: string) => void;
+  selectCloneVideo: (id: string, files: FileList | null) => void;
   switchGroupMode: (
     id: string,
     group: string,

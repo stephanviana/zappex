@@ -1,5 +1,9 @@
 import { DEFAULT_CLONE_MODE } from './backend';
 
+export const PRODUCT_MATERIAL_ACCEPT =
+  '.png,.jpg,.jpeg,.webp,.pdf,.txt,.md,.json';
+export const CLONE_VIDEO_ACCEPT = '.mp4';
+
 export interface LocalSelection {
   key: string;
   file: File;
@@ -27,8 +31,9 @@ export interface DraftProduct {
   groups: DraftGroup[];
 }
 
-export function createSelection(file: File, isImage: boolean): LocalSelection {
-  const isVideo = !isImage && /\.mp4$/i.test(file.name);
+export function createSelection(file: File): LocalSelection {
+  const isImage = /\.(png|jpe?g|webp)$/i.test(file.name);
+  const isVideo = /\.mp4$/i.test(file.name);
   return {
     key: crypto.randomUUID(),
     file,

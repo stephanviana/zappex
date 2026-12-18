@@ -7,6 +7,7 @@ import { Badge } from './ui/badge';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Select } from './ui/select';
+import { CloneVideoPicker } from './CloneVideoPicker';
 export function ProductFormats({
   product,
   draft,
@@ -49,6 +50,12 @@ export function ProductFormats({
           Adicionar formato
         </Button>
       </div>
+
+      {product.groups.some((group) => group.mode === 'clone') && (
+        <div className="mb-3">
+          <CloneVideoPicker product={product} draft={draft} />
+        </div>
+      )}
 
       <div className="space-y-3">
         {product.groups.map((group) => (
@@ -194,7 +201,7 @@ export function ProductFormats({
                 <Badge>
                   {videos.length === 1
                     ? `Vídeo: ${videos[0].file.name}`
-                    : 'Sem MP4 único selecionado'}
+                    : 'Selecione o MP4 de clonagem'}
                 </Badge>
                 <span>
                   {group.cloneMode === 'preserve-copy'
