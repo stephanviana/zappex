@@ -1,0 +1,8 @@
+{
+  "name": "creative-rules",
+  "version": "1.0.0",
+  "entry": "base.md",
+  "files": ["base.md", "formatos/*.md", "formatos/*.json"],
+  "installation": "optional",
+  "updates": "preserve-local-content"
+}
