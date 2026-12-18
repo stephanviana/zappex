@@ -1,9 +1,13 @@
 package creativerules
 
 import (
+	"archive/zip"
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"io/fs"
 	"os"
 	"path/filepath"
@@ -22,7 +26,24 @@ func BundledFiles() (map[string]string, error) {
 	if err != nil {
 		return nil, err
 	}
-	sourceFS := os.DirFS(source)
+	requiresChecksums := false
+	var sourceFS fs.FS = os.DirFS(source)
+	if info, err := os.Stat(source); err == nil && info.Mode().IsRegular() {
+		archive, err := zip.OpenReader(source)
+		if err != nil {
+			return nil, err
+		}
+		defer archive.Close()
+		var total uint64
+		for _, entry := range archive.File {
+			total += entry.UncompressedSize64
+			if total > uint64(library.MaxLibraryTotalSize)+65536 {
+				return nil, errors.New("Pacote Creative Rules excede o limite.")
+			}
+		}
+		requiresChecksums = true
+		sourceFS = archive
+	}
 	err = fs.WalkDir(sourceFS, ".", func(p string, d fs.DirEntry, err error) error {
 		if err != nil || d.IsDir() {
 			return err
@@ -30,14 +51,47 @@ func BundledFiles() (map[string]string, error) {
 		if p != library.BaseDocument && !strings.HasPrefix(p, "formatos/") {
 			return nil
 		}
-		raw, err := fs.ReadFile(sourceFS, p)
+		if d.Type()&os.ModeSymlink != 0 {
+			return errors.New("O pacote deve conter arquivos regulares.")
+		}
+		file, err := sourceFS.Open(p)
+		if err != nil {
+			return err
+		}
+		raw, err := io.ReadAll(io.LimitReader(file, library.MaxLibraryTotalSize+1))
+		file.Close()
+		if len(raw) > library.MaxLibraryTotalSize {
+			return errors.New("Arquivo do pacote excede o limite.")
+		}
 		if err != nil {
 			return err
 		}
 		files[p] = string(raw)
 		return nil
 	})
-	return files, err
+	if err != nil {
+		return nil, err
+	}
+	checksumRaw, checksumErr := fs.ReadFile(sourceFS, "checksums.json")
+	if requiresChecksums && checksumErr != nil {
+		return nil, errors.New("O ZIP da Creative Rules precisa incluir checksums.json.")
+	}
+	if raw, readErr := checksumRaw, checksumErr; readErr == nil {
+		var checksums map[string]string
+		if json.Unmarshal(raw, &checksums) != nil || len(checksums) != len(files) {
+			return nil, errors.New("Manifesto de checksums inválido.")
+		}
+		for name, text := range files {
+			hash := sha256.Sum256([]byte(text))
+			if checksums[name] != hex.EncodeToString(hash[:]) {
+				return nil, errors.New("O pacote Creative Rules difere dos checksums registrados.")
+			}
+		}
+	}
+	if err := library.ValidateLibrary(files, nil); err != nil {
+		return nil, err
+	}
+	return files, nil
 }
 
 // Seed installs initial creative rules only when destDir is new or holds an empty uncaptured modular scaffold.
@@ -131,6 +185,9 @@ func packageDirectory() (string, error) {
 		}
 	}
 	for _, candidate := range candidates {
+		if info, err := os.Stat(candidate); err == nil && info.Mode().IsRegular() && strings.EqualFold(filepath.Ext(candidate), ".zip") {
+			return candidate, nil
+		}
 		if info, err := os.Stat(filepath.Join(candidate, "base.md")); err == nil && info.Mode().IsRegular() {
 			return candidate, nil
 		}

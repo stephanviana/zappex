@@ -24,3 +24,31 @@ O MCP flashflow_creative_context entrega os arquivos e o hash do conteúdo
 ao agente. O agente pode usar flashflow_library_read e flashflow_library_save
 ou trabalhar diretamente na pasta local. Pedidos antigos usam suas capturas.
 Prompts finais de novas produções são armazenados integralmente no plano.
+
+Para distribuir a biblioteca sem o aplicativo, crie um ZIP usando a CLI.
+O pacote contém os textos e checksums SHA-256. Não substitui um arquivo existente.
+
+```sh
+flashflow --library package --directory CAMINHO_DO_PACOTE --file creative-rules.zip
+```
+
+O usuário pode instalar posteriormente usando esse ZIP como
+FLASHFLOW_RULES_PACKAGE e executar --seed DESTINO. O mesmo processo funciona
+quando o instalador opcional disponibiliza uma pasta ao lado do executável.
+A IA acessa a pasta instalada diretamente ou por flashflow_creative_context.
+
+A CLI oferece status, validate, catalog, history e capture. export cria um
+arquivo JSON solicitado explicitamente. import e restore exigem o hash do
+rascunho e --archive-authorized porque preservam o anterior em .rascunhos.
+
+```sh
+flashflow --library validate --directory BIBLIOTECA
+flashflow --library status --directory BIBLIOTECA
+flashflow --library capture --directory BIBLIOTECA --expected-hash HASH
+flashflow --library export --directory BIBLIOTECA --file biblioteca.json
+flashflow --library restore --directory BIBLIOTECA --revision REVISAO --expected-hash HASH --archive-authorized
+```
+
+split e convert mostram uma prévia. Só aplicam quando recebem
+--archive-authorized e o hash esperado. A conversão para documento único recusa
+formatos ou metadados que o layout antigo não consegue representar sem perda.

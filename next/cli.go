@@ -12,6 +12,7 @@ import (
 	"strings"
 
 	creativerules "flow-batch-automator/desktop/creative-rules"
+	"flow-batch-automator/desktop/internal/librarycli"
 	"flow-batch-automator/desktop/internal/mcp"
 	"flow-batch-automator/desktop/internal/mcpinstall"
 )
@@ -22,6 +23,8 @@ func hasCLIMode(args []string) bool {
 		case raw == "--mcp" || raw == "-mcp" || strings.HasPrefix(raw, "--mcp=") || strings.HasPrefix(raw, "-mcp="):
 			return true
 		case raw == "--install" || raw == "-install" || strings.HasPrefix(raw, "--install=") || strings.HasPrefix(raw, "-install="):
+			return true
+		case raw == "--library" || raw == "-library" || strings.HasPrefix(raw, "--library=") || strings.HasPrefix(raw, "-library="):
 			return true
 		case raw == "--seed" || raw == "-seed" || strings.HasPrefix(raw, "--seed=") || strings.HasPrefix(raw, "-seed="):
 			return true
@@ -44,6 +47,7 @@ func runCLI(ctx context.Context, args []string, stdin io.Reader, stdout, stderr 
 	var workspace string
 	var serverURL string
 	var codexHome string
+	var offline librarycli.Options
 	var seedDir string
 
 	fs.BoolVar(&mcpMode, "mcp", false, "Executa o servidor MCP FlashFlow por stdio")
@@ -54,20 +58,33 @@ func runCLI(ctx context.Context, args []string, stdin io.Reader, stdout, stderr 
 	fs.StringVar(&codexHome, "codex-home", "", "Diretório CODEX_HOME alternativo")
 	fs.StringVar(&seedDir, "seed", "", "Inicializa uma pasta vazia ou modular sem capturas com creative-rules")
 
+	fs.StringVar(&offline.Action, "library", "", "Manutenção offline da biblioteca")
+	fs.StringVar(&offline.Directory, "directory", "", "Pasta da biblioteca")
+	fs.StringVar(&offline.File, "file", "", "Arquivo de origem ou destino")
+	fs.StringVar(&offline.Revision, "revision", "", "Revisão a restaurar")
+	fs.StringVar(&offline.ExpectedHash, "expected-hash", "", "Hash do rascunho lido antes da alteração")
+	fs.BoolVar(&offline.ArchiveAuthorized, "archive-authorized", false, "Autoriza arquivar o rascunho antes de importar ou restaurar")
 	if err := fs.Parse(args); err != nil {
 		return true, err
 	}
 	modes := 0
 	fs.Visit(func(f *flag.Flag) {
 		switch f.Name {
-		case "mcp", "install", "seed":
+		case "mcp", "install", "seed", "library":
 			modes++
 		}
 	})
 	if modes != 1 || fs.NArg() != 0 {
-		return true, errors.New("escolha somente um modo entre --mcp, --install e --seed, sem argumentos extras")
+		return true, errors.New("escolha somente um modo entre --mcp, --install, --seed e --library, sem argumentos extras")
 	}
 
+	if offline.Action != "" {
+		result, err := librarycli.Run(offline)
+		if err != nil {
+			return true, err
+		}
+		return true, json.NewEncoder(stdout).Encode(result)
+	}
 	if seedDir != "" {
 		seeded, err := creativerules.Seed(seedDir)
 		if err != nil {
