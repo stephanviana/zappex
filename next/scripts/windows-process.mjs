@@ -16,9 +16,9 @@ export async function windowsPath(path) {
   return (await executeFile('wslpath', ['-w', path])).stdout.trim();
 }
 
-export async function windowsCommand(program) {
+export async function windowsCommand(program, { onStdout } = {}) {
   const command = `$ErrorActionPreference='Stop'; $ProgressPreference='SilentlyContinue'; try { ${program}; exit 0 } catch { [Console]::Error.WriteLine($_.Exception.Message); exit 1 }`;
-  const result = await executeFile(
+  const execution = executeFile(
     process.platform === 'win32' ? 'powershell.exe' : powershell,
     [
       '-NoProfile',
@@ -27,7 +27,9 @@ export async function windowsCommand(program) {
       Buffer.from(command, 'utf16le').toString('base64'),
     ],
     { maxBuffer: 1024 * 1024 },
-  ).catch((error) => {
+  );
+  if (onStdout) execution.child.stdout.on('data', onStdout);
+  const result = await execution.catch((error) => {
     throw Error(
       (error.stderr || 'Windows command failed')
         .split('#< CLIXML')[0]

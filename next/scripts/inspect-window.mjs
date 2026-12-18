@@ -12,6 +12,7 @@ try {
         .includes(`:${process.env.FLASHFLOW_NEXT_VITE_PORT ?? 5177}`),
     );
   if (!page) throw Error('Windows dev page was not found');
+  await page.getByRole('button', { name: 'Pedidos', exact: true }).click();
   await page
     .getByRole('heading', {
       name: process.env.FLASHFLOW_NEXT_EXPECT_HEADING ?? 'Seus pedidos',

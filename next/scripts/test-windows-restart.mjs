@@ -1,6 +1,7 @@
 import { readFile, writeFile, readdir, stat } from 'node:fs/promises';
 import { setTimeout as delay } from 'node:timers/promises';
-import { resolve } from 'node:path';
+import { dirname, resolve } from 'node:path';
+import { randomUUID } from 'node:crypto';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { projectRoot } from './build-windows.mjs';
@@ -20,37 +21,45 @@ for (const directory of directories) {
 }
 sessions.sort((a, b) => b.at - a.at);
 if (!sessions.length) throw Error('Start pnpm dev:win before this test');
-const path = sessions[0].path;
+const path = process.env.FLASHFLOW_NEXT_SESSION ?? sessions[0].path;
 const state = async () => JSON.parse(await readFile(path, 'utf8'));
 async function waitForNewProcess(previous) {
+  let lastError;
   for (let attempt = 0; attempt < 120; attempt++) {
     const current = await state();
     if (current.pid !== previous.pid) {
-      await delay(2000);
-      const result = await execute(process.execPath, [
-        resolve(projectRoot, 'scripts/check-windows.mjs'),
-      ]);
-      console.log(result.stdout.trim());
-      return current;
+      try {
+        const result = await execute(
+          process.execPath,
+          [resolve(projectRoot, 'scripts/check-windows.mjs')],
+          {
+            env: {
+              ...process.env,
+              FLASHFLOW_NEXT_DEBUG_PORT: String(current.debugPort),
+              FLASHFLOW_NEXT_VITE_PORT: new URL(current.frontend).port,
+            },
+          },
+        );
+        console.log(result.stdout.trim());
+        return current;
+      } catch (error) {
+        lastError = error;
+      }
     }
     await delay(500);
   }
-  throw Error('The Windows backend did not restart after a Go source change');
-}
-const source = resolve(projectRoot, 'internal/desktop/service.go');
-const original = await readFile(source, 'utf8');
-const before = await state();
-let changed;
-try {
-  await writeFile(
-    source,
-    original + '\n// Temporary development restart verification.\n',
+  throw Error(
+    'The Windows backend did not become ready after the session restart request',
+    { cause: lastError },
   );
-  changed = await waitForNewProcess(before);
-} finally {
-  await writeFile(source, original);
 }
-const restored = await waitForNewProcess(changed ?? before);
+const before = await state();
+if (before.restartControl !== 'restart.request')
+  throw Error(
+    'Restart this development bridge to enable isolated restart requests',
+  );
+await writeFile(resolve(dirname(path), before.restartControl), randomUUID());
+const restarted = await waitForNewProcess(before);
 console.log(
-  `Go service change and restoration restarted the owned Windows app (${before.pid} -> ${changed.pid} -> ${restored.pid}).`,
+  `Session restart rebuilt only the owned Windows app (${before.pid} -> ${restarted.pid}), without changing shared source files.`,
 );

@@ -1,111 +1,143 @@
-import { chromium } from 'playwright';
+import { chromium } from 'playwright-core';
 import { Buffer } from 'node:buffer';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const imageURL = 'https://flow-content.google/image/frame';
 
 // Every request is intercepted. This fixture cannot reach a real Flow service.
-const [profile, project] = process.argv.slice(2);
-const imageURL = 'https://flow-content.google/image/frame';
-const videoURL = 'https://flow-content.google/video/clip';
-const image = (id) => {
-  const detail = Array(14).fill(null);
-  detail[13] = `https://flow-content.google/image/${id}`;
-  return [id, project, `op-${id}`, null, null, [], [detail, null, [720, 1280]]];
-};
-const arm = Array(9).fill(null);
-arm[8] = videoURL;
-const video = [
-  'video-operation',
-  project,
-  'video-file',
-  null,
-  null,
-  [],
-  null,
-  [arm],
-];
-const family = (name, id) => [name, [[id]], true, id];
-const config = [
-  null,
-  null,
-  null,
-  null,
-  [family('Veo 3.1 Lite', 'veo_3_1_i2v_lite')],
-  [family('Nano Banana 3', 'BELUGA_THINKING_MED')],
-];
-const mp4 = Buffer.from([
-  0, 0, 0, 24, 102, 116, 121, 112, 105, 115, 111, 109, 0, 0, 0, 0, 105, 115,
-  111, 109, 109, 112, 52, 50,
-]);
-const envelope = (id, payload) =>
-  `)]}'\n${JSON.stringify([['wrb.fr', id, JSON.stringify(payload)]])}\n`;
-const context = await chromium.launchPersistentContext(profile, {
-  headless: true,
-  args: ['--remote-debugging-port=0'],
-});
-await context.route('**/*', async (route) => {
-  const url = new URL(route.request().url());
-  if (url.origin === 'https://flow-content.google') {
-    await route.fulfill({
-      contentType: url.pathname.startsWith('/video/')
-        ? 'video/mp4'
-        : 'image/png',
-      headers: {
-        'access-control-allow-origin': 'https://flow.google.com',
-        'access-control-allow-credentials': 'true',
-      },
-      body: url.pathname.startsWith('/video/')
-        ? mp4
-        : Buffer.from(
-            'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=',
-            'base64',
-          ),
-    });
-    return;
-  }
-  if (url.origin !== 'https://flow.google.com') return route.abort();
-  if (url.pathname.endsWith('/batchexecute')) {
-    const rpc = url.searchParams.get('rpcids');
-    const payload =
-      rpc === 'HTrJv'
-        ? [config]
-        : rpc === 'maseQ'
-          ? [['reference']]
-          : rpc === 'ogiZ0b'
-            ? [image('frame')]
-            : rpc === 'eb1hJf' || rpc === 'jwpduf'
-              ? [video]
-              : [
-                  null,
-                  [],
-                  [
-                    ...Array.from({ length: 70 }, (_, index) =>
-                      image(`earlier-${index}`),
-                    ),
-                    image('reference'),
-                    image('frame'),
-                    video,
-                  ],
-                ];
-    await route.fulfill({
-      contentType: 'application/json',
-      body: envelope(rpc, payload),
-    });
-    return;
-  }
-  if (route.request().isNavigationRequest())
-    await route.fulfill({ contentType: 'text/html', body: pageHTML(project) });
-  else await route.abort();
-});
-const page = context.pages()[0];
-await page.goto(`https://flow.google.com/project/${project}?hl=en`);
-console.log(JSON.stringify({ ready: true }));
-process.once(
-  'SIGTERM',
-  () => void context.close().finally(() => process.exit(0)),
-);
-process.once(
-  'SIGINT',
-  () => void context.close().finally(() => process.exit(0)),
-);
+export async function startFlowFixture(profile, project, options = {}) {
+  const submissions = [];
+  const videoURL = 'https://flow-content.google/video/clip';
+  const image = (id) => {
+    const detail = Array(14).fill(null);
+    detail[13] = `https://flow-content.google/image/${id}`;
+    return [
+      id,
+      project,
+      `op-${id}`,
+      null,
+      null,
+      [],
+      [detail, null, [720, 1280]],
+    ];
+  };
+  const arm = Array(9).fill(null);
+  arm[8] = videoURL;
+  const video = [
+    'video-operation',
+    project,
+    'video-file',
+    null,
+    null,
+    [],
+    null,
+    [arm],
+  ];
+  const family = (name, id) => [name, [[id]], true, id];
+  const config = [
+    null,
+    null,
+    null,
+    null,
+    [family('Veo 3.1 Lite', 'veo_3_1_i2v_lite')],
+    [family('Nano Banana 3', 'BELUGA_THINKING_MED')],
+  ];
+  const mp4 = Buffer.from([
+    0, 0, 0, 24, 102, 116, 121, 112, 105, 115, 111, 109, 0, 0, 0, 0, 105, 115,
+    111, 109, 109, 112, 52, 50,
+  ]);
+  const envelope = (id, payload) =>
+    `)]}'\n${JSON.stringify([['wrb.fr', id, JSON.stringify(payload)]])}\n`;
+  const context = await chromium.launchPersistentContext(profile, {
+    headless: true,
+    args: ['--remote-debugging-port=0'],
+    serviceWorkers: 'block',
+    ...options,
+  });
+  await context.route('**/*', async (route) => {
+    const url = new URL(route.request().url());
+    if (url.origin === 'https://flow-content.google') {
+      await route.fulfill({
+        contentType: url.pathname.startsWith('/video/')
+          ? 'video/mp4'
+          : 'image/png',
+        headers: {
+          'access-control-allow-origin': 'https://flow.google.com',
+          'access-control-allow-credentials': 'true',
+        },
+        body: url.pathname.startsWith('/video/')
+          ? mp4
+          : Buffer.from(
+              'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=',
+              'base64',
+            ),
+      });
+      return;
+    }
+    if (url.origin !== 'https://flow.google.com') return route.abort();
+    if (url.pathname.endsWith('/batchexecute')) {
+      const rpc = url.searchParams.get('rpcids');
+      if (
+        route.request().postData() === 'synthetic' &&
+        ['ogiZ0b', 'eb1hJf'].includes(rpc)
+      )
+        submissions.push({ rpc, at: Date.now() });
+      const payload =
+        rpc === 'HTrJv'
+          ? [config]
+          : rpc === 'maseQ'
+            ? [['reference']]
+            : rpc === 'ogiZ0b'
+              ? [image('frame')]
+              : rpc === 'eb1hJf' || rpc === 'jwpduf'
+                ? [video]
+                : [
+                    null,
+                    [],
+                    [
+                      ...Array.from({ length: 70 }, (_, index) =>
+                        image(`earlier-${index}`),
+                      ),
+                      image('reference'),
+                      image('frame'),
+                      video,
+                    ],
+                  ];
+      await route.fulfill({
+        contentType: 'application/json',
+        body: envelope(rpc, payload),
+      });
+      return;
+    }
+    if (route.request().isNavigationRequest())
+      await route.fulfill({
+        contentType: 'text/html',
+        body: pageHTML(project),
+      });
+    else await route.abort();
+  });
+  const page = context.pages()[0];
+  await page.goto(`https://flow.google.com/project/${project}?hl=en`);
+  return { context, page, submissions };
+}
+
+if (
+  process.argv[1] &&
+  resolve(process.argv[1]) === fileURLToPath(import.meta.url)
+) {
+  const [profile, project] = process.argv.slice(2);
+  const { context } = await startFlowFixture(profile, project);
+  console.log(JSON.stringify({ ready: true }));
+  process.once(
+    'SIGTERM',
+    () => void context.close().finally(() => process.exit(0)),
+  );
+  process.once(
+    'SIGINT',
+    () => void context.close().finally(() => process.exit(0)),
+  );
+}
 
 function pageHTML(projectID) {
   return `<!doctype html><html lang="en"><body><style>button,[role=radio],[role=menuitem],[role=option]{display:inline-block;padding:12px} [hidden]{display:none!important}</style>
