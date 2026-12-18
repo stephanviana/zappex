@@ -317,17 +317,18 @@ CREATE TABLE production_orders(number INTEGER PRIMARY KEY,id TEXT,public_number 
 
     // Return to Orders tab and create an order with reference image + MP4 clone group.
     await page.getByRole('button', { name: 'Pedidos' }).click();
-    await page.getByLabel('Nome do pedido').fill('Lote E2E Wails');
+    await page.getByLabel('Nome do pedido').fill('Lote E2E FlashFlow');
     await page.getByLabel('Nome do produto').fill('Garrafa Térmica');
     await page.getByLabel('Informações e orientações').fill('Aço inox 500 ml.');
     await assertOrderMaterialPickers(page, temporary, pngFile, mp4File);
     await page.getByRole('button', { name: 'Salvar pedido' }).click();
 
     await page
-      .getByRole('heading', { name: 'Lote E2E Wails', exact: true })
+      .getByRole('heading', { name: 'Lote E2E FlashFlow', exact: true })
       .waitFor({ timeout: 15000 });
     await page.getByRole('button', { name: 'Detalhes' }).click();
     await page.getByText(/3 × Fábrica Padrão/).waitFor();
+    assertSavedOrderMaterials(writeHome);
     const refImg = page.locator('img[alt="Principal: produto.png"]');
     await refImg.waitFor();
     const loadedImg = await refImg.evaluate(
@@ -344,8 +345,8 @@ CREATE TABLE production_orders(number INTEGER PRIMARY KEY,id TEXT,public_number 
       .locator('video[aria-label="Referência de Garrafa Térmica"]')
       .waitFor();
 
-    await assertNoOverflow(page);
     await assertInternalOrderScroll(page);
+    await assertNoOverflow(page);
     await page.screenshot({
       path: resolve('.cache/wails-ui.png'),
       fullPage: true,
@@ -376,4 +377,3 @@ CREATE TABLE production_orders(number INTEGER PRIMARY KEY,id TEXT,public_number 
   await browser?.close();
   await rm(temporary, { recursive: true, force: true });
 }
-    assertSavedOrderMaterials(writeHome);

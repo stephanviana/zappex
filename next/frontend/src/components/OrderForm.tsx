@@ -24,7 +24,6 @@ export interface OrderFormProps {
   videoModels?: ModelOption[];
   cloneModes?: ModelOption[];
   onRefreshFormats: () => Promise<void>;
-  onOpenLibrary: () => void;
   onCreated: (order: OrderSummary) => Promise<void>;
   onError: (message: string) => void;
   onNotice: (message: string) => void;
@@ -38,7 +37,6 @@ export function OrderForm({
   videoModels = FALLBACK_VIDEO_MODELS,
   cloneModes = FALLBACK_CLONE_MODES,
   onRefreshFormats,
-  onOpenLibrary,
   onCreated,
   onError,
   onNotice,
@@ -118,10 +116,10 @@ export function OrderForm({
             {libraryStatus.problem ??
               'Biblioteca criativa ainda não configurada.'}
           </span>
-          <Button size="sm" variant="outline" onClick={onOpenLibrary}>
-            <Icon name="book" />
-            Abrir biblioteca
-          </Button>
+          <span>
+            Peça ao agente conectado para configurar as instruções locais e
+            depois atualize os formatos.
+          </span>
         </div>
       )}
 

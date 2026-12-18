@@ -13,13 +13,11 @@ import {
 import { Icon } from './components/icons';
 import { ConnectionsPanel } from './components/ConnectionsPanel';
 import { VideosPanel } from './components/VideosPanel';
-import { ExternalRulesPanel } from './components/ExternalRulesPanel';
 import { OrderForm } from './components/OrderForm';
 import { OrdersList } from './components/OrdersList';
-import { Badge } from './components/ui/badge';
 import { Button } from './components/ui/button';
 
-type ActiveTab = 'orders' | 'library' | 'connections' | 'videos';
+type ActiveTab = 'orders' | 'connections' | 'videos';
 
 export default function App(): React.JSX.Element {
   const [tab, setTab] = React.useState<ActiveTab>('orders');
@@ -125,7 +123,6 @@ export default function App(): React.JSX.Element {
             <span className="text-base font-bold tracking-tight">
               FlashFlow
             </span>
-            <Badge>Wails · Go</Badge>
           </div>
 
           <nav
@@ -139,14 +136,6 @@ export default function App(): React.JSX.Element {
             >
               <Icon name="package" />
               Pedidos
-            </Button>
-            <Button
-              size="sm"
-              variant={tab === 'library' ? 'default' : 'ghost'}
-              onClick={() => setTab('library')}
-            >
-              <Icon name="book" />
-              Biblioteca
             </Button>
             <Button
               size="sm"
@@ -176,16 +165,13 @@ export default function App(): React.JSX.Element {
                 ? 'Vídeos gerados'
                 : tab === 'connections'
                   ? 'Conexões'
-                  : tab === 'library'
-                    ? 'Creative Rules'
-                    : 'Seus pedidos'}
+                  : 'Seus pedidos'}
             </h1>
             <p className="mt-1 text-sm text-muted-foreground">
-              Cadastre produtos, materiais e formatos ou gerencie a biblioteca
-              criativa local.
+              Cadastre produtos, materiais e formatos e acompanhe suas
+              produções.
             </p>
           </div>
-          <Badge variant="secondary">FlashFlow · execução nativa Go</Badge>
         </div>
 
         {error && (
@@ -220,7 +206,6 @@ export default function App(): React.JSX.Element {
                 await refreshFormats();
                 setNotice('Catálogo de formatos atualizado.');
               }}
-              onOpenLibrary={() => setTab('library')}
               onCreated={async () => {
                 await refreshOrders();
               }}
@@ -241,12 +226,6 @@ export default function App(): React.JSX.Element {
           </div>
         </div>
         {tab === 'videos' && <VideosPanel />}
-        {tab === 'library' && (
-          <ExternalRulesPanel
-            directory={env?.libraryDir ?? '~/.flashflow/biblioteca'}
-            onError={setError}
-          />
-        )}
         {tab === 'connections' && (
           <ConnectionsPanel
             onRefreshLibrary={refreshFormats}
