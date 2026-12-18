@@ -1,0 +1,72 @@
+@import 'tailwindcss';
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-inset: var(--surface-inset);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--surface-raised);
+  --color-secondary-foreground: var(--foreground);
+  --color-muted: var(--surface-raised);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--foreground);
+  --color-border: var(--border);
+  --color-input: var(--input-border);
+  --color-ring: var(--primary);
+  --color-destructive: var(--destructive);
+  --color-warning: var(--warning);
+  --color-success: var(--success);
+}
+
+:root {
+  font-family: 'Segoe UI', Inter, system-ui, sans-serif;
+  color-scheme: dark;
+  --background: #0b1319;
+  --foreground: #f5f7fa;
+  --card: #121c22;
+  --surface-raised: #1d2a33;
+  --surface-inset: #0e171d;
+  --primary: #63e6cd;
+  --primary-foreground: #031b19;
+  --muted-foreground: #b8cbd9;
+  --accent: #182831;
+  --border: #30434f;
+  --input-border: #47606e;
+  --destructive: #ffa6ac;
+  --warning: #ffce43;
+  --success: #79e2b0;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+* {
+  box-sizing: border-box;
+  border-color: var(--border);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    radial-gradient(ellipse at 40% 25%, #111e2555, transparent 70%),
+    var(--background);
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+select option,
+select optgroup {
+  background-color: var(--surface-raised);
+  color: var(--foreground);
+}

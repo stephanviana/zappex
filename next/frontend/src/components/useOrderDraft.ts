@@ -1,0 +1,356 @@
+import * as React from 'react';
+import {
+  DEFAULT_IMAGE_MODEL,
+  DEFAULT_VIDEO_MODEL,
+  MATERIAL_LIMIT,
+  VIDEO_MATERIAL_LIMIT,
+  type FormatCatalogueEntry,
+  type OrderProduct,
+  type OrderGroup,
+  type OrderDraft,
+  type OrderSummary,
+  uploadMaterial,
+  createOrder,
+} from '../lib/backend';
+import {
+  type DraftProduct,
+  createDraftProduct,
+  createSelection,
+  releaseProduct,
+  releaseSelection,
+} from '../lib/order-draft';
+
+export interface DraftOptions {
+  formats: FormatCatalogueEntry[];
+  onCreated: (order: OrderSummary) => Promise<void>;
+  onError: (message: string) => void;
+  onNotice: (message: string) => void;
+}
+export function useOrderDraft({
+  formats,
+  onCreated,
+  onError,
+  onNotice,
+}: DraftOptions): OrderDraftController {
+  const standardFormats = React.useMemo(
+    () => formats.filter((entry) => entry.id !== 'clone'),
+    [formats],
+  );
+  const firstStandardId = standardFormats[0]?.id ?? '';
+  const hasCloneFormat = formats.some((entry) => entry.id === 'clone');
+
+  const [draftId, setDraftId] = React.useState<string>(() =>
+    crypto.randomUUID(),
+  );
+  const [orderName, setOrderName] = React.useState('');
+  const [imageModel, setImageModel] = React.useState(DEFAULT_IMAGE_MODEL);
+  const [videoModel, setVideoModel] = React.useState(DEFAULT_VIDEO_MODEL);
+  const [products, setProducts] = React.useState<DraftProduct[]>(() => [
+    createDraftProduct(firstStandardId),
+  ]);
+  const [submitting, setSubmitting] = React.useState(false);
+
+  const productsRef = React.useRef(products);
+  productsRef.current = products;
+  React.useEffect(() => {
+    return (): void => {
+      productsRef.current.forEach(releaseProduct);
+    };
+  }, []);
+
+  React.useEffect(() => {
+    if (!firstStandardId) return;
+    setProducts((current) =>
+      current.map((product) => ({
+        ...product,
+        groups: product.groups.map((group) =>
+          group.mode === 'standard' && !group.format
+            ? { ...group, format: firstStandardId }
+            : group,
+        ),
+      })),
+    );
+  }, [firstStandardId]);
+
+  function updateProduct(
+    productId: string,
+    updater: (product: DraftProduct) => DraftProduct,
+  ): void {
+    setProducts((current) =>
+      current.map((item) => (item.id === productId ? updater(item) : item)),
+    );
+  }
+
+  function addProduct(): void {
+    if (products.length >= 30) return;
+    setProducts((current) => [...current, createDraftProduct(firstStandardId)]);
+  }
+
+  function removeProduct(productId: string): void {
+    setProducts((current) => {
+      const target = current.find((item) => item.id === productId);
+      if (target) releaseProduct(target);
+      return current.filter((item) => item.id !== productId);
+    });
+  }
+
+  function addReferences(productId: string, fileList: FileList | null): void {
+    if (!fileList?.length) return;
+    const files = Array.from(fileList);
+    updateProduct(productId, (product) => {
+      const added = files.map((file) => createSelection(file, true));
+      const references = [...product.references, ...added];
+      return {
+        ...product,
+        references,
+        primaryKey: product.primaryKey ?? added[0]?.key ?? null,
+      };
+    });
+  }
+
+  function removeReference(productId: string, key: string): void {
+    updateProduct(productId, (product) => {
+      const target = product.references.find((item) => item.key === key);
+      if (target) releaseSelection(target);
+      const references = product.references.filter((item) => item.key !== key);
+      const primaryKey =
+        product.primaryKey === key
+          ? (references[0]?.key ?? null)
+          : product.primaryKey;
+      return { ...product, references, primaryKey };
+    });
+  }
+
+  function addAdditional(productId: string, fileList: FileList | null): void {
+    if (!fileList?.length) return;
+    const files = Array.from(fileList);
+    updateProduct(productId, (product) => {
+      const added = files.map((file) => createSelection(file, false));
+      return { ...product, additional: [...product.additional, ...added] };
+    });
+  }
+
+  function removeAdditional(productId: string, key: string): void {
+    updateProduct(productId, (product) => {
+      const target = product.additional.find((item) => item.key === key);
+      if (target) releaseSelection(target);
+      return {
+        ...product,
+        additional: product.additional.filter((item) => item.key !== key),
+      };
+    });
+  }
+
+  function switchGroupMode(
+    productId: string,
+    groupId: string,
+    mode: 'standard' | 'clone',
+  ): void {
+    updateProduct(productId, (product) => {
+      return {
+        ...product,
+        groups: product.groups.map((group) =>
+          group.id === groupId
+            ? {
+                ...group,
+                mode,
+                format: mode === 'standard' ? firstStandardId : 'clone',
+              }
+            : group,
+        ),
+      };
+    });
+  }
+
+  async function handleSubmit(
+    event: React.FormEvent<HTMLFormElement>,
+  ): Promise<void> {
+    event.preventDefault();
+    if (submitting) return;
+    if (!products.length) {
+      onError('Adicione pelo menos um produto.');
+      return;
+    }
+
+    setSubmitting(true);
+    onError('');
+    onNotice('Importando os materiais e salvando o pedido…');
+    try {
+      const preparedProducts: OrderProduct[] = [];
+      for (const product of products) {
+        if (!product.name.trim()) {
+          throw new Error('Informe o nome de todos os produtos.');
+        }
+        if (!product.primaryKey || product.references.length === 0) {
+          throw new Error(
+            `Escolha uma imagem de referência para ${product.name.trim() || 'o produto'}.`,
+          );
+        }
+        const videos = product.additional.filter((item) => item.isVideo);
+        const needsVideo = product.groups.some(
+          (group) => group.mode === 'clone',
+        );
+        if (videos.length > 1) {
+          throw new Error(
+            'Use apenas um vídeo de referência por produto. Para outro vídeo, prepare outro lote.',
+          );
+        }
+        if (needsVideo && videos.length === 0) {
+          throw new Error(
+            'Importe um vídeo MP4 nos materiais adicionais para clonar o formato.',
+          );
+        }
+        if (product.groups.length === 0) {
+          throw new Error(
+            `Escolha pelo menos um formato para ${product.name.trim()}.`,
+          );
+        }
+
+        const allSelections = [...product.references, ...product.additional];
+        if (allSelections.length > 30) {
+          throw new Error('Use até 30 materiais por produto.');
+        }
+        for (const selection of allSelections) {
+          const limit = selection.isVideo
+            ? VIDEO_MATERIAL_LIMIT
+            : MATERIAL_LIMIT;
+          if (!selection.file.size || selection.file.size > limit) {
+            throw new Error(
+              `${selection.file.name}: use até ${limit / 1024 / 1024} MB.`,
+            );
+          }
+        }
+
+        const importedIds = new Map<string, string>();
+        for (const selection of allSelections) {
+          const uploaded = await uploadMaterial(selection.file);
+          importedIds.set(selection.key, uploaded.id);
+        }
+
+        const referenceId = importedIds.get(product.primaryKey);
+        if (!referenceId) {
+          throw new Error('Imagem principal não encontrada após importação.');
+        }
+        const videoReferenceId =
+          videos.length === 1 ? importedIds.get(videos[0].key) : undefined;
+
+        const groups: OrderGroup[] = product.groups.map((group) => {
+          const isClone = group.mode === 'clone';
+          if (isClone) {
+            if (!videoReferenceId) {
+              throw new Error(
+                'Importe um único vídeo MP4 para clonar o formato.',
+              );
+            }
+            return {
+              id: group.id,
+              format: 'clone',
+              count: Number(group.count),
+              videoReferenceId,
+              cloneMode: group.cloneMode,
+            };
+          }
+          if (!group.format) {
+            throw new Error('Selecione o formato padrão para cada criação.');
+          }
+          const definition = formats.find((entry) => entry.id === group.format);
+          if (!definition) {
+            throw new Error(
+              `Formato indisponível nas instruções locais: ${group.format}. Atualize os formatos.`,
+            );
+          }
+          return {
+            id: group.id,
+            format: group.format,
+            imageSources: definition.imageSources,
+            count: Number(group.count),
+          };
+        });
+
+        preparedProducts.push({
+          id: product.id,
+          name: product.name.trim(),
+          information: product.information,
+          materials: [...new Set(importedIds.values())],
+          referenceId,
+          groups,
+        });
+      }
+
+      const draft: OrderDraft = {
+        id: draftId,
+        name: orderName.trim(),
+        products: preparedProducts,
+        videoModel,
+        imageModel,
+      };
+      const created = await createOrder(draft);
+      products.forEach(releaseProduct);
+      setDraftId(crypto.randomUUID());
+      setOrderName('');
+      setProducts([createDraftProduct(firstStandardId)]);
+      await onCreated(created);
+      onNotice(
+        `Pedido ${created.number} salvo. Peça ao agente: “Prepare o pedido ${created.number}”.`,
+      );
+    } catch (error) {
+      onError(
+        error instanceof Error ? error.message : 'Não foi possível salvar.',
+      );
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  return {
+    orderName,
+    setOrderName,
+    imageModel,
+    setImageModel,
+    videoModel,
+    setVideoModel,
+    products,
+    submitting,
+    standardFormats,
+    firstStandardId,
+    hasCloneFormat,
+    updateProduct,
+    addProduct,
+    removeProduct,
+    addReferences,
+    removeReference,
+    addAdditional,
+    removeAdditional,
+    switchGroupMode,
+    handleSubmit,
+  };
+}
+export interface OrderDraftController {
+  orderName: string;
+  setOrderName: React.Dispatch<React.SetStateAction<string>>;
+  imageModel: string;
+  setImageModel: React.Dispatch<React.SetStateAction<string>>;
+  videoModel: string;
+  setVideoModel: React.Dispatch<React.SetStateAction<string>>;
+  products: DraftProduct[];
+  submitting: boolean;
+  standardFormats: FormatCatalogueEntry[];
+  firstStandardId: string;
+  hasCloneFormat: boolean;
+  updateProduct: (
+    id: string,
+    update: (product: DraftProduct) => DraftProduct,
+  ) => void;
+  addProduct: () => void;
+  removeProduct: (id: string) => void;
+  addReferences: (id: string, files: FileList | null) => void;
+  removeReference: (id: string, key: string) => void;
+  addAdditional: (id: string, files: FileList | null) => void;
+  removeAdditional: (id: string, key: string) => void;
+  switchGroupMode: (
+    id: string,
+    group: string,
+    mode: 'standard' | 'clone',
+  ) => void;
+  handleSubmit: (event: React.FormEvent<HTMLFormElement>) => Promise<void>;
+}
