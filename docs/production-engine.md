@@ -4,6 +4,10 @@ O agente prepara a criação com as Creative Rules externas e envia os prompts
 finais ao motor Go. O aplicativo persiste o plano antes de receber autorização
 de execução. A fila conserva os recibos do Chrome e os arquivos confirmados.
 
+Novos pedidos do painel usam [preparação pelo agente](preparacao-pelo-agente.md)
+com três cenas por variação e captura dos MDs no SQLite. O motor recebe
+prompts completos e não renderiza templates.
+
 ```mermaid
 flowchart LR
     Rules["Creative Rules externas"] --> Agent["Agente de IA"]
@@ -63,7 +67,8 @@ sem aba própria no aplicativo.
 O contrato flashflow/1 congela manifestos e referências na publicação. A
 aprovação verifica o hash e associa cliente, instante e orçamento de execução.
 Publicação com execução grava os dois efeitos na mesma transação.
-Preparações Go anteriores sem manifestos usam o compilador de compatibilidade.
+Preparações históricas sem manifestos ficam preservadas e não podem ser
+recompiladas. Uma nova preparação exige um novo pedido no contrato atual.
 Contratos desconhecidos com manifestos são recusados e preservados.
 
 A API confere a importação completa contra o despacho, inclusive prompts,
@@ -72,7 +77,7 @@ transformação técnica do manifesto. Modificações e subconjuntos são rejeit
 
 ## Histórico de execução
 
-O esquema SQLite v19 mantém queue_tasks.input como a entrada original. Novas
+O esquema SQLite v20 mantém queue_tasks.input como a entrada original. Novas
 repetições e revisões usam queue_input_versions, com versões imutáveis por número
 de tentativa. O executor recebe a versão autorizada e queue_attempts registra os
 bytes e o hash efetivamente enviados. O diagnóstico inclui esses dados por tentativa.
@@ -112,10 +117,10 @@ são pendências da migração. A API permanece em loopback.
 ## Compatibilidade e validação da migração
 
 Preparações históricas com manifestos usam os prompts, IDs e destinos já
-registrados. Não precisam recompilar com a biblioteca atual. Os contratos de
-clonagem shared e hook-body são reconhecidos, incluindo o par sem imageStrategy.
-Novas publicações conferem o modo do pedido, o mapa capturado e a fala exata de
-preserve-copy. A consulta de pedidos mantém os IDs das variações preparadas.
+registrados. A consulta de pedidos e capturas preserva os registros anteriores.
+A preparação por templates e a interpretação das estratégias antigas de clonagem
+foram removidas. Publicações novas exigem o contrato de cenas, com associação
+válida das imagens e igualdade literal da fala em preserve-copy.
 
 O monitor inclui state, activeTake e confirmedDownloads. Retorna os estados
 in_progress, completed, partially_completed, paused, executor_disconnected,
@@ -127,7 +132,7 @@ executor esteja desconectado e o navegador dedicado fechado. Não remove locks,
 perfis ou sessões. Configurações inválidas são preservadas. Um perfil fixado
 por FLASHFLOW_BROWSER_PROFILE permanece sob controle do ambiente.
 
-A biblioteca possui CLI offline e pacote ZIP independente com checksums. Veja
+A biblioteca possui CLI Markdown offline e pacote ZIP independente com checksums. Veja
 ../creative-rules/README.md para instalação e comandos. A leitura e a
 validação não inicializam pastas nem convertem layouts automaticamente.
 

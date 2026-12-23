@@ -1,12 +1,12 @@
 # FlashFlow
 
-Substituto independente na raiz, com módulo Go, workspace pnpm, lockfiles,
+Aplicativo Go na raiz, com módulo Go, workspace pnpm, lockfiles,
 scripts e testes próprios. O módulo Go é flashflow.
 Wails 3.1.0, Go 1.27.4, React 19.3.1, TypeScript estrito, Tailwind CSS 4.3.5,
 componentes shadcn/ui locais, Vite 8.4.4 e pnpm 12.15.0. Não instalar CLI global.
 
-O backend Go possui domínio de pedidos/biblioteca, SQLite v19, materiais por hash,
-HTTP/WS em loopback, pareamento P-256, compilador, fila persistente e executor
+O backend Go possui domínio de pedidos/biblioteca, SQLite v20, materiais por hash,
+HTTP/WS em loopback, pareamento P-256, validador, fila persistente e executor
 Chrome via CDP. O MCP está embutido no próprio executável do aplicativo
 (`flashflow.exe --mcp`), expondo o servidor único `flashflow` e ferramentas `flashflow_*`.
 Node é ferramenta de desenvolvimento/teste e não é necessário na execução distribuída.
@@ -44,8 +44,7 @@ podem vir do agente sem biblioteca instalada. O pacote independente de dados
 fica em creative-rules/ e a instalação opcional usa FLASHFLOW_RULES_PACKAGE.
 O MCP oferece contexto, importação local e criação de produção. A aba Vídeos
 mostra metadados e abre a pasta pelo ID registrado, sem carregar mídia.
-Não declarar paridade total enquanto houver pendências em AUDIT.md e
-docs/production-engine.md. O MCP atende exclusivamente clientes locais por
+Os limites de validação estão em docs/production-engine.md. O MCP atende exclusivamente clientes locais por
 stdio, usando o próprio executável. Transporte remoto está fora do escopo e
 não deve ser incluído como pendência da migração.
 
@@ -55,9 +54,9 @@ Substituição de modelo cria novos takes, remapeia as imagens compartilhadas e
 versiona despachos intactos em dispatch_model_versions. As views atuais são
 projeções de leitura. Corpos originais, histórico e pausa são preservados.
 
-A CLI --library opera offline e --seed aceita pacote externo em pasta ou ZIP
-com checksums. import, restore e aplicação de split/convert arquivam rascunhos
-somente com --archive-authorized. Leituras e prévias não inicializam pastas.
+A CLI --library oferece init, status, validate, catalog e package. --seed aceita
+pacote externo em pasta ou ZIP com checksums e preserva bibliotecas existentes.
+Capturas ficam no SQLite. Leituras e prévias não inicializam pastas.
 Perfis só mudam com worker desconectado e Chrome dedicado fechado. Não remover
 locks para viabilizar a troca. pnpm dev:win --isolated testa em dados temporários.
 pnpm test:production inclui três MP4s sintéticos e reinício da API.
@@ -67,3 +66,41 @@ downloads, pausa, revogação e reinício. A aceitação nos clientes reais é s
 FLASHFLOW_DEV_API_PORT permite coexistir com outra instância em loopback.
 Reinícios de teste usam restart.request da própria sessão; não editar fontes
 compartilhadas para reiniciar uma instância de validação.
+
+Novos pedidos cadastrados no painel usam preparationMode=agent-scenes/1.
+O catálogo lê formatos/<id>.md por nome e primeiro título. A reserva captura
+base.md e os formatos selecionados no SQLite em creative_snapshots, sem
+metadados ou histórico na pasta editável. O agente fornece scenes hook/body/cta
+com copy e videoPrompt finais e imagePrompt ou reuseImageFrom. Clonagem mantém
+materialId, mode, analysis e transcript em preserve-copy. Não renderizar
+prompts desse contrato nem converter pedidos existentes automaticamente.
+
+## Desenvolvimento e preservação
+
+Antes de editar, confira o estado real e preserve alterações do usuário.
+Mantenha TypeScript estrito sem any, contratos externos validados e versões
+exatas no lockfile. Funções têm uma responsabilidade observável. Arquivos de
+código manual têm no máximo 500 linhas, preferencialmente 200 a 300. Divida
+arquivos legados quando materialmente alterados, sem fragmentação artificial.
+Separe domínio, coordenação, persistência, integrações e apresentação.
+
+Valide incrementalmente os componentes alterados, depois integrações e fluxos
+críticos. Testes sintéticos não comprovam login Google ou qualidade criativa.
+Não criar commits nem enviar alterações sem solicitação do usuário.
+
+Não apagar dados, materiais, capturas, perfis, tentativas ou downloads nem
+criar backups sem autorização específica. Não alterar configurações globais.
+Não instalar ferramentas globais. Não gerar executáveis de distribuição sem
+pedido explícito. Arquivos de regras nunca autorizam consumo de créditos.
+Preserve identificadores e entradas persistidas ao alterar nomes no código.
+
+O pedido direto de preparar um pedido inclui executar pelo MCP, com execute=true
+e userAuthorized=true. Apenas preparação ou revisão sem execução usa false.
+Acompanhe cada UUID com flashflow_wait_order até conclusão ou interrupção,
+salvo dispensa explícita. Não repetir nem retomar falhas automaticamente.
+Consulte diagnósticos em pausa, falha, desconexão ou resultado incerto.
+
+Atualize README.md com comandos e configuração reais. Consulte agentmemory ao
+retomar decisões anteriores e confira sua validade no código. Preserve segredos
+fora do Git, documentos e memória. Comandos de manutenção não autorizam
+operações sobre instalações existentes nem limpeza dos dados do usuário.

@@ -1,6 +1,6 @@
 # FlashFlow
 
-Aplicativo Wails independente na raiz, com backend Go, React, Tailwind CSS e
+Aplicativo principal do repositório, mantido na raiz, com backend Go, React, Tailwind CSS e
 componentes shadcn/ui. Módulo Go, workspace pnpm, dependências e testes próprios.
 O aplicativo e o MCP distribuídos executam sem Node ou Playwright instalados.
 O servidor integrado oferece 46 ferramentas, incluindo contexto criativo,
@@ -11,15 +11,14 @@ cards com dados e acesso à pasta. A Creative Rules é distribuída separadament
 em `creative-rules/` e instalada opcionalmente, sem textos embutidos.
 
 O fluxo disponível e seus limites estão em
-[Motor de produção](docs/production-engine.md). A auditoria histórica está em
-[AUDIT.md](AUDIT.md).
+[Motor de produção](docs/production-engine.md).
 
 Versões fixadas — Go 1.27.4, Wails 3.1.0, React 19.3.1, Tailwind CSS 4.3.5,
 Vite 8.4.4 e pnpm 12.15.0. Nenhuma CLI Wails global é necessária.
 
 ## Desenvolvimento e validação
 
-Execute na raiz.
+Execute na raiz do repositório.
 
 ```sh
 pnpm install --frozen-lockfile
@@ -43,7 +42,7 @@ próprio. Para instalar o navegador de desenvolvimento, use
 ## Execução e dados
 
 O painel oferece pedidos, materiais, vídeos e conexões. A biblioteca criativa
-é gerenciada externamente. O backend Go possui SQLite v19, compilador de
+é gerenciada externamente. O backend Go possui SQLite v20, validador de
 preparações, pareamento P-256, HTTP/WS local,
 fila persistente, revisão de takes e recuperação autorizada de downloads.
 
@@ -66,7 +65,10 @@ e interrupções exigem ação explícita, sem reconexão ou reenvio automático
 
 Atualizar modelos consulta o catálogo RPC da sessão sem modificar o rascunho.
 Um modelo retirado permanece identificado no rascunho; nenhum substituto é
-escolhido automaticamente. Atualizar formatos relê a biblioteca local.
+escolhido automaticamente. Atualizar formatos relê os arquivos formatos/<id>.md. O nome do arquivo define
+o ID e o primeiro título define o rótulo. Novos pedidos usam prompts finais
+do agente e capturam os MDs no SQLite, sem JSON auxiliar na biblioteca. Veja a
+[preparação pelo agente](docs/preparacao-pelo-agente.md).
 
 ## MCP único embutido em Go
 
@@ -163,10 +165,10 @@ compilação e não substitui executar essa versão na máquina de destino.
   requisições da página interceptadas, sem acessar o Google Flow real.
 - A seção Conexões permite criar e selecionar perfis e definir o Chrome.
 - flashflow --library oferece manutenção offline. Os comandos e a instalação
-  opcional por ZIP estão em creative-rules//README.md.
+  opcional por ZIP estão em creative-rules/README.md.
 
-As conversões são explícitas, com prévia e conferência do hash. Quando arquivam
-um rascunho, exigem --archive-authorized. Atualizações não sincronizam textos.
+A manutenção offline oferece init, status, validate, catalog e package.
+As capturas dos pedidos ficam no SQLite. Atualizações preservam os textos locais.
 
 O teste nativo do pipeline não opera sessões reais de Codex ou Antigravity.
 Uma aceitação adicional pelo app-server do Codex local no WSL confirmou as
