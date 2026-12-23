@@ -11,9 +11,18 @@ data/
 *.sqlite-wal
 *.sqlite-shm
 
-# Estado local da biblioteca criativa versionada.
-/packages/creative-rules/instrucoes.json
-/packages/creative-rules/biblioteca.json
-/packages/creative-rules/.historico/
-/packages/creative-rules/.rascunhos/
-/packages/creative-rules/**/.flow-*
+# Bibliotecas locais e artefatos de distribuição são preservados fora do Git.
+/creative-rules/instrucoes.json
+/creative-rules/biblioteca.json
+/creative-rules/.historico/
+/creative-rules/.rascunhos/
+/creative-rules/**/.flow-*
+
+/frontend/dist/
+/build/bin/
+.cache/
+node_modules/
+bin/
+
+# Resíduos locais do checkout anterior, sem código versionado.
+/packages/

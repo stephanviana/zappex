@@ -8,13 +8,12 @@ export default tseslint.config(
       '**/.cache/**',
       '**/node_modules/**',
       '**/release/**',
-      'next/**',
     ],
   },
   eslint.configs.recommended,
   tseslint.configs.recommended,
   {
-    files: ['**/*.ts'],
+    files: ['**/*.ts', '**/*.tsx'],
     rules: {
       '@typescript-eslint/no-explicit-any': 'error',
       '@typescript-eslint/explicit-function-return-type': 'error',

@@ -1,9 +1,0 @@
-pnpm-lock.yaml
-node_modules
-frontend/dist
-.cache
-bin
-
-# Conteúdo criativo e templates devem permanecer intactos.
-creative-rules/base.md
-creative-rules/formatos/*.md

@@ -1,6 +1,0 @@
-/frontend/dist/
-/flow-batch-wails
-/build/bin/
-.cache/
-node_modules/
-bin/
