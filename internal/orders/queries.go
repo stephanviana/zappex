@@ -14,10 +14,11 @@ import (
 )
 
 type rawOrderBody struct {
-	Name       string          `json:"name"`
-	Products   json.RawMessage `json:"products"`
-	VideoModel string          `json:"videoModel"`
-	ImageModel string          `json:"imageModel"`
+	PreparationMode string          `json:"preparationMode,omitempty"`
+	Name            string          `json:"name"`
+	Products        json.RawMessage `json:"products"`
+	VideoModel      string          `json:"videoModel"`
+	ImageModel      string          `json:"imageModel"`
 }
 
 type rawPreparedOrder struct {
@@ -309,6 +310,7 @@ func buildSummary(
 		Number:              number,
 		Cycle:               cycle,
 		Name:                parsed.Name,
+		PreparationMode:     parsed.PreparationMode,
 		State:               state,
 		CreatedAt:           createdAt,
 		ArchivedAt:          archivedPtr,

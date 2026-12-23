@@ -4,7 +4,6 @@ import (
 	"bytes"
 	"context"
 	"path/filepath"
-	"strings"
 	"testing"
 
 	"flashflow/internal/batches"
@@ -22,36 +21,14 @@ func minimalPNGBytes() []byte {
 func setupModularLibrary(t *testing.T) (*library.Store, []library.CatalogueEntry) {
 	t.Helper()
 	libDir := filepath.Join(t.TempDir(), "biblioteca")
-	store, err := library.NewStore(libDir)
-	if err != nil {
-		t.Fatalf("new lib store: %v", err)
-	}
-	sampleAnim := "```text\nShot {{duracao_segundos}}s vertical. Dialogue: \"{{fala}}\"\nVisual exclusions: pure uninterrupted footage.\n```"
-	cloneAnim := "```text\nShot {{duracao_segundos}}s. {{direcao}} Dialogue: \"{{fala}}\"\nVisual exclusions: pure uninterrupted footage.\n```"
-	files := library.EmptyModules()
-	files["base.md"] = library.BaseDocumentText(map[string]string{
-		"common": "Regras gerais de produção de vídeo vertical.",
-		"copy":   "Copy natural e persuasiva em português brasileiro.",
-		"image":  "Enquadramento vertical 9:16 com iluminação limpa.",
-		"animation": strings.Join([]string{
-			"## Fábrica — gancho\n\n" + sampleAnim,
-			"## Esteira inclinada — gancho\n\n" + sampleAnim,
-			"## Fábrica Trio — gancho\n\n" + sampleAnim,
-			"## Fábrica Cascata — gancho\n\n" + sampleAnim,
-			"## Vendedora — apresentacao\n\n" + sampleAnim,
-			"## POV — mao segurando produto\n\n" + sampleAnim,
-			"## Clonagem — direcao\n\n" + cloneAnim,
-		}, "\n\n"),
-	})
-	for _, id := range library.BuiltinFormatIDs {
-		files["formatos/"+id+".md"] = "# " + library.BuiltinFormatLabels[id] + "\nRegras detalhadas do formato."
-	}
+	files := map[string]string{"base.md": "Regras livres.", "formatos/factory.md": "# Fábrica", "formatos/full-pov.md": "# Full POV", "formatos/clone.md": "# Clonagem"}
 	if err := library.WriteDraft(libDir, files); err != nil {
-		t.Fatalf("write draft: %v", err)
+		t.Fatal(err)
 	}
-	cat, err := store.Catalogue()
+	store := &library.Store{Root: libDir}
+	cat, err := library.MarkdownCatalogue(files)
 	if err != nil {
-		t.Fatalf("catalogue: %v", err)
+		t.Fatal(err)
 	}
 	return store, cat
 }
@@ -182,8 +159,19 @@ func TestCompilerAndDispatchFullLifecycle(t *testing.T) {
 		t.Fatal("expected full-pov with presenterImage to fail validation")
 	}
 
-	// Fix full-pov and publish + execute atomically.
-	badPub.Products[0].Variations[1].PresenterImage = nil
+	// Replace the rejected template payload with final agent-authored scenes.
+	for i := range badPub.Products[0].Variations {
+		v := &badPub.Products[0].Variations[i]
+		v.HookImage = nil
+		v.PresenterImage = nil
+		v.Copy = TakeCopy{}
+		v.Scenes = sceneFixture()
+		if i == 0 {
+			v.Scenes[1].ReuseImageFrom = ""
+			v.Scenes[1].ImagePrompt = "Body img"
+			v.Scenes[2].ReuseImageFrom = "body"
+		}
+	}
 	badPub.Execution = &OrderExecutionInput{ClientID: clientID, UserAuthorized: true}
 	dispatched, err := Publish(ctx, dbPath, libStore, clients, created.ID, badPub, 6000)
 	if err != nil {
@@ -200,7 +188,7 @@ func TestCompilerAndDispatchFullLifecycle(t *testing.T) {
 		t.Fatalf("list open dispatches: %#v err=%v", recs, err)
 	}
 	tasks := recs[0].Command.Manifest.Tasks
-	if !strings.Contains(tasks[0].Original.VideoPrompt, `Shot 8s vertical. Dialogue: "Gancho 1"`) || !strings.Contains(tasks[0].Original.ImagePrompt, `"negative_prompt":"blur"`) {
+	if tasks[0].Original.VideoPrompt != "Fala Gancho" || tasks[0].Original.ImagePrompt != "Imagem" {
 		t.Fatal(tasks[0].Original)
 	}
 	if len(tasks) != 6 {
@@ -242,104 +230,10 @@ func TestCompilerAndDispatchFullLifecycle(t *testing.T) {
 	}
 }
 
-func TestClonePreserveCopyValidation(t *testing.T) {
-	store, _ := setupModularLibrary(t)
-	files, _, err := store.Draft()
-	if err != nil {
-		t.Fatal(err)
-	}
-	rev := library.Revision{Revision: "rev1", Files: files}
-	prodID := uuid.NewString()
-	refMatID := uuid.NewString()
-	vidMatID := uuid.NewString()
-	order := Summary{
-		ID:                  uuid.NewString(),
-		Number:              1,
-		Name:                "Clone Test",
-		EffectiveImageModel: DefaultImageModel,
-		VideoModel:          DefaultOrderVideoModel,
-		Materials: []materials.Material{
-			{ID: refMatID, Name: "ref.png", MIME: "image/png", Size: 100, SHA256: strings.Repeat("a", 64), Available: true},
-		},
-		ProductItems: []OrderProduct{
-			{
-				ID:          prodID,
-				Name:        "Produto Clone",
-				ReferenceID: refMatID,
-				Groups: []OrderGroup{
-					{ID: uuid.NewString(), Format: "clone", Count: 2, VideoReferenceID: vidMatID, CloneMode: "preserve-copy"},
-				},
-			},
-		},
-	}
-	plan, err := PlanVariations(order)
-	if err != nil || len(plan) != 2 {
-		t.Fatalf("plan clone: %v", err)
-	}
-	scenePlan := &CloneScenePlan{
-		Scenes: []CloneScene{
-			{ID: "s1", Image: CreativeImage{Prompt: "Cena 1", AspectRatio: "9:16"}},
-			{ID: "s2", Image: CreativeImage{Prompt: "Cena 2", AspectRatio: "9:16"}},
-		},
-		Takes: CloneTakeScenes{Hook: "s1", Body: "s2", CTA: "s1"},
-	}
-	pub := OrderPublication{
-		LeaseID:         uuid.NewString(),
-		LibraryRevision: "rev1",
-		Products: []PreparedProduct{
-			{
-				ID: prodID,
-				Variations: []PreparedVariation{
-					{
-						ID:     plan[0].ID,
-						Name:   plan[0].Name,
-						Format: "clone",
-						CloneVideo: &CloneVideoPlan{
-							MaterialID: vidMatID,
-							Mode:       "preserve-copy",
-							ScenePlan:  scenePlan,
-							Transcript: &TakeCopy{Hook: "Fala A!", Body: "Fala B!", CTA: "Fala C!"},
-							Analysis:   "Análise das cenas 1 e 2",
-							Directions: TakeCopy{Hook: "D1", Body: "D2", CTA: "D3"},
-						},
-						Copy: TakeCopy{Hook: "Fala A!", Body: "Fala B!", CTA: "Fala C!"},
-					},
-					{
-						ID:     plan[1].ID,
-						Name:   plan[1].Name,
-						Format: "clone",
-						CloneVideo: &CloneVideoPlan{
-							MaterialID: vidMatID,
-							Mode:       "preserve-copy",
-							ScenePlan:  scenePlan,
-							Transcript: &TakeCopy{Hook: "Fala A!", Body: "Fala B!", CTA: "Fala C!"},
-							Analysis:   "Análise v2",
-							Directions: TakeCopy{Hook: "D1", Body: "D2", CTA: "D3"},
-						},
-						Copy: TakeCopy{Hook: "Fala DIFERENTE", Body: "Fala B!", CTA: "Fala C!"},
-					},
-				},
-			},
-		},
-	}
-	if _, err := CompileDispatchChunks(order, pub, rev, uuid.NewString(), 1000); err == nil {
-		t.Fatal("expected transcript vs copy mismatch in preserve-copy to fail")
-	}
-
-	pub.Products[0].Variations[1].Copy.Hook = "  Fala   A! "
-	if _, err := CompileDispatchChunks(order, pub, rev, uuid.NewString(), 1000); err == nil {
-		t.Fatal("preserve-copy accepted changed whitespace")
-	}
-	pub.Products[0].Variations[1].Copy.Hook = "Fala A!"
-	cmds, err := CompileDispatchChunks(order, pub, rev, uuid.NewString(), 1000)
-	if err != nil {
-		t.Fatalf("expected exact preserve-copy to succeed, got: %v", err)
-	}
-	// Each variation has s1 (hook), s2 (body), s1 (cta -> reuses hook!) = 2 images per variation = 4 total.
-	if cmds[0].Authorization.ImageGenerations != 4 || cmds[0].Authorization.VideoGenerations != 6 {
-		t.Fatalf("unexpected clone counts: %#v", cmds[0].Authorization)
-	}
-	if cmds[0].Manifest.Tasks[2].ReuseImageFrom != cmds[0].Manifest.Tasks[0].ID {
-		t.Fatalf("expected CTA reuse of Hook take on repeated scene s1")
+func sceneFixture() []Scene {
+	return []Scene{
+		{ID: "hook", ImagePrompt: "Imagem", Copy: "Gancho", VideoPrompt: "Fala Gancho"},
+		{ID: "body", ReuseImageFrom: "hook", Copy: "Corpo", VideoPrompt: "Fala Corpo"},
+		{ID: "cta", ReuseImageFrom: "hook", Copy: "Compre", VideoPrompt: "Fala Compre"},
 	}
 }

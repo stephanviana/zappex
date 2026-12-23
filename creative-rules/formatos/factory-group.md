@@ -8,7 +8,7 @@ primeiro plano e grupo compacto imediatamente atrás. Este documento rege
 
 ## Imagens, fala e animação
 
-Prepare `hookImage` com grupo e exposição e `presenterImage` com vendedora em
+Prepare `scenes[hook].imagePrompt` com grupo e exposição e `scenes[body].imagePrompt` com vendedora em
 ambiente comercial plausível. CTA reutiliza Body. Use template Fábrica no
 Gancho, com equipe em coro, e Vendedora no Body e CTA. Preserve a apresentadora,
 voz, roupa e apoio nos takes que compartilham a imagem.

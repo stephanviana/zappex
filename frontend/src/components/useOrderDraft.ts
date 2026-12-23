@@ -305,7 +305,6 @@ export function useOrderDraft({
           return {
             id: group.id,
             format: group.format,
-            imageSources: definition.imageSources,
             count: Number(group.count),
           };
         });

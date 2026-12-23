@@ -7,8 +7,8 @@ vendedora apresentando o mesmo produto. Este documento rege o formato `pov`.
 
 ## Imagens e takes
 
-- Gancho usa `hookImage`, em POV estrito, com as mãos de uma única mulher adulta.
-- Body usa `presenterImage`, com vendedora e produto em ambiente comercial
+- Gancho usa `scenes[hook].imagePrompt`, em POV estrito, com as mãos de uma única mulher adulta.
+- Body usa `scenes[body].imagePrompt`, com vendedora e produto em ambiente comercial
   plausível. CTA reutiliza diretamente essa imagem e a mesma apresentadora.
 - O gancho usa o template POV e voz fora de câmera. Body e CTA usam o template
   Vendedora e fala para a câmera, continuando o argumento.

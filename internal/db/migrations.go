@@ -286,4 +286,8 @@ var migrations = []migration{
  q.active_attempt_id,q.connection_id,q.deadline_at,q.generation_id,q.result,q.last_error,q.safe_to_retry,q.batch_id
  FROM queue_tasks q LEFT JOIN queue_input_versions v ON v.task_id=q.id
  AND v.attempt_number=(SELECT MAX(attempt_number) FROM queue_input_versions WHERE task_id=q.id);`},
+
+	{version: 20, sql: `CREATE TABLE creative_snapshots (revision TEXT PRIMARY KEY, files TEXT NOT NULL) STRICT;
+ CREATE TRIGGER creative_snapshots_no_update BEFORE UPDATE ON creative_snapshots BEGIN SELECT RAISE(ABORT,'immutable creative snapshot'); END;
+ CREATE TRIGGER creative_snapshots_no_delete BEFORE DELETE ON creative_snapshots BEGIN SELECT RAISE(ABORT,'immutable creative snapshot'); END;`},
 }

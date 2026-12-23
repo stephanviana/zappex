@@ -36,26 +36,7 @@ func setupTestServer(t *testing.T) (*Server, string) {
 	tmp := t.TempDir()
 	libDir := filepath.Join(tmp, "biblioteca")
 
-	sampleAnim := "```text\nShot {{duracao_segundos}}s vertical. Dialogue: \"{{fala}}\"\nVisual exclusions: pure uninterrupted footage.\n```"
-	cloneAnim := "```text\nShot {{duracao_segundos}}s. {{direcao}} Dialogue: \"{{fala}}\"\nVisual exclusions: pure uninterrupted footage.\n```"
-	files := library.EmptyModules()
-	files["base.md"] = library.BaseDocumentText(map[string]string{
-		"common": "Regras gerais de vídeo.",
-		"copy":   "Copy em português natural.",
-		"image":  "Enquadramento 9:16 limpo.",
-		"animation": strings.Join([]string{
-			"## Fábrica — gancho\n\n" + sampleAnim,
-			"## Esteira inclinada — gancho\n\n" + sampleAnim,
-			"## Fábrica Trio — gancho\n\n" + sampleAnim,
-			"## Fábrica Cascata — gancho\n\n" + sampleAnim,
-			"## Vendedora — apresentacao\n\n" + sampleAnim,
-			"## POV — mao segurando produto\n\n" + sampleAnim,
-			"## Clonagem — direcao\n\n" + cloneAnim,
-		}, "\n\n"),
-	})
-	for _, id := range library.BuiltinFormatIDs {
-		files["formatos/"+id+".md"] = "# " + library.BuiltinFormatLabels[id] + "\nDiretrizes."
-	}
+	files := map[string]string{"base.md": "Regras gerais.", "formatos/factory.md": "# Fábrica", "formatos/full-pov.md": "# Full POV", "formatos/clone.md": "# Clonagem"}
 	if err := library.WriteDraft(libDir, files); err != nil {
 		t.Fatalf("seed lib: %v", err)
 	}
@@ -306,11 +287,14 @@ func TestEndToEndHTTPAndWebSocketExecution(t *testing.T) {
 				ID: prodID,
 				Variations: []orders.PreparedVariation{
 					{
-						ID:        plan[0].ID,
-						Name:      plan[0].Name,
-						Format:    "full-pov",
-						HookImage: &orders.CreativeImage{Prompt: "Mão com sérum", AspectRatio: "9:16"},
-						Copy:      orders.TakeCopy{Hook: "Gancho", Body: "Corpo", CTA: "CTA"},
+						ID:     plan[0].ID,
+						Name:   plan[0].Name,
+						Format: "full-pov",
+						Scenes: []orders.Scene{
+							{ID: "hook", ImagePrompt: "Mão com sérum", Copy: "Gancho", VideoPrompt: "Fala Gancho"},
+							{ID: "body", ReuseImageFrom: "hook", Copy: "Corpo", VideoPrompt: "Fala Corpo"},
+							{ID: "cta", ReuseImageFrom: "hook", Copy: "CTA", VideoPrompt: "Fala CTA"},
+						},
 					},
 				},
 			},

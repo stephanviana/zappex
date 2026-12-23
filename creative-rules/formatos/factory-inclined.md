@@ -8,7 +8,7 @@ próxima nas laterais. Este documento rege `factory-inclined`.
 
 ## Imagens, fala e animação
 
-Prepare `hookImage` com esteira, coletor e equipe e `presenterImage` com vendedora
+Prepare `scenes[hook].imagePrompt` com esteira, coletor e equipe e `scenes[body].imagePrompt` com vendedora
 em ambiente comercial plausível. CTA reutiliza Body. Use o template específico
 Esteira inclinada no Gancho, com coro e descarga durante a fala, e Vendedora no
 Body e CTA.

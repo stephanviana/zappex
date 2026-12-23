@@ -32,9 +32,6 @@ func (s *Server) registerManageRoutes(mux *http.ServeMux) {
 	mux.HandleFunc("GET /manage/library", s.withManage(s.handleLibraryStatus))
 	mux.HandleFunc("POST /manage/library/file", s.withManage(s.handleLibraryReadFile))
 	mux.HandleFunc("POST /manage/library/save", s.withManage(s.handleLibrarySaveFile))
-	mux.HandleFunc("POST /manage/library/publish", s.withManage(s.handleLibraryPublish))
-	mux.HandleFunc("GET /manage/library/export", s.withManage(s.handleLibraryExport))
-	mux.HandleFunc("POST /manage/library/import", s.withManage(s.handleLibraryImport))
 
 	mux.HandleFunc("GET /manage/materials/{materialId}", s.withManage(s.handleMaterialDownload))
 	mux.HandleFunc("POST /manage/materials", s.withManage(s.handleMaterialUpload))
@@ -223,7 +220,7 @@ func (s *Server) handleManageExecutorControl(w http.ResponseWriter, r *http.Requ
 }
 
 func (s *Server) handleLibraryStatus(w http.ResponseWriter, _ *http.Request) {
-	status, err := s.libStore.Status()
+	status, err := library.MarkdownStatus(s.cfg.Paths.LibraryDir)
 	if err != nil {
 		writeError(w, security.BadRequest(err.Error()))
 		return
@@ -246,6 +243,18 @@ func (s *Server) handleLibraryReadFile(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	text, usedPath, err := s.libStore.ReadFile(body.Path, body.Revision)
+	if body.Revision != "" {
+		capture, readErr := orders.CapturedRevision(r.Context(), s.cfg.Paths.DatabasePath, s.libStore, body.Revision)
+		err = readErr
+		usedPath = body.Path
+		if usedPath == "" {
+			usedPath = "base.md"
+		}
+		text = capture.Files[usedPath]
+		if err == nil && text == "" {
+			err = security.BadRequest("Documento não existe na captura.")
+		}
+	}
 	if err != nil {
 		writeError(w, security.BadRequest(err.Error()))
 		return
@@ -272,55 +281,9 @@ func (s *Server) handleLibrarySaveFile(w http.ResponseWriter, r *http.Request) {
 		writeError(w, security.BadRequest("Invalid JSON"))
 		return
 	}
-	status, err := s.libStore.SaveFile(body.Path, body.Text, body.ExpectedDraftHash)
+	status, err := library.SaveMarkdown(s.cfg.Paths.LibraryDir, body.Path, body.Text, body.ExpectedDraftHash)
 	if err != nil {
 		writeError(w, security.Conflict(err.Error()))
-		return
-	}
-	writeJSON(w, http.StatusOK, status)
-}
-
-func (s *Server) handleLibraryPublish(w http.ResponseWriter, r *http.Request) {
-	raw, err := readLimitedBody(w, r, MaxStandardBodyBytes)
-	if err != nil {
-		writeError(w, err)
-		return
-	}
-	var body struct {
-		ExpectedDraftHash string `json:"expectedDraftHash"`
-		Message           string `json:"message"`
-	}
-	if err := json.Unmarshal(raw, &body); err != nil {
-		writeError(w, security.BadRequest("Invalid JSON"))
-		return
-	}
-	rev, err := s.libStore.Publish(body.ExpectedDraftHash, body.Message)
-	if err != nil {
-		writeError(w, security.Conflict(err.Error()))
-		return
-	}
-	writeJSON(w, http.StatusOK, rev)
-}
-
-func (s *Server) handleLibraryExport(w http.ResponseWriter, _ *http.Request) {
-	b, err := s.libStore.ExportBackup()
-	if err != nil {
-		writeError(w, security.BadRequest(err.Error()))
-		return
-	}
-	writeJSON(w, http.StatusOK, b)
-}
-
-func (s *Server) handleLibraryImport(w http.ResponseWriter, r *http.Request) {
-	raw, err := readLimitedBody(w, r, MaxLibraryBodyBytes)
-	if err != nil {
-		writeError(w, err)
-		return
-	}
-	expectedHash := r.URL.Query().Get("expectedDraftHash")
-	status, err := s.libStore.ImportBackup(raw, expectedHash)
-	if err != nil {
-		writeError(w, security.BadRequest(err.Error()))
 		return
 	}
 	writeJSON(w, http.StatusOK, status)

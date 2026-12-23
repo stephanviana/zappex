@@ -60,12 +60,15 @@ type OrderProduct struct {
 	Groups      []OrderGroup `json:"groups"`
 }
 
+const AgentPreparation = "agent-scenes/1"
+
 type OrderDraft struct {
-	ID         string         `json:"id"`
-	Name       string         `json:"name"`
-	Products   []OrderProduct `json:"products"`
-	VideoModel string         `json:"videoModel,omitempty"`
-	ImageModel string         `json:"imageModel,omitempty"`
+	PreparationMode string         `json:"preparationMode,omitempty"`
+	ID              string         `json:"id"`
+	Name            string         `json:"name"`
+	Products        []OrderProduct `json:"products"`
+	VideoModel      string         `json:"videoModel,omitempty"`
+	ImageModel      string         `json:"imageModel,omitempty"`
 }
 
 type DispatchClosure struct {
@@ -98,7 +101,8 @@ type OrderLease struct {
 }
 
 type Summary struct {
-	PartiallyCompleted  bool `json:"partiallyCompleted"`
+	PreparationMode     string `json:"preparationMode,omitempty"`
+	PartiallyCompleted  bool   `json:"partiallyCompleted"`
 	capturedPlan        []VariationPlanItem
 	ID                  string               `json:"id"`
 	Number              int                  `json:"number"`

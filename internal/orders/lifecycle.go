@@ -18,37 +18,18 @@ import (
 // Claim acquires or refreshes an active preparation lease for an order,
 // automatically validating and capturing local library revisions when modified.
 func Claim(ctx context.Context, dbPath string, libStore *library.Store, idOrNumber, worker string, revise bool, nowMs int64) (ClaimResult, error) {
-	// Legacy orders initialize capture metadata only when explicitly prepared.
-	initialized, err := library.NewStore(libStore.Root)
-	if err != nil {
-		return ClaimResult{}, err
-	}
-	libStore = initialized
 	if strings.TrimSpace(worker) == "" {
 		return ClaimResult{}, security.BadRequest("worker é obrigatório.")
 	}
-	status, err := libStore.Status()
+	order, err := Get(ctx, dbPath, idOrNumber)
 	if err != nil {
 		return ClaimResult{}, err
 	}
-	if !status.Configured || status.Problem != nil {
-		msg := "Biblioteca criativa não configurada ou inválida."
-		if status.Problem != nil {
-			msg = *status.Problem
-		}
-		return ClaimResult{}, security.BadRequest(msg)
+	capture, err := preparationCapture(libStore, order)
+	if err != nil {
+		return ClaimResult{}, err
 	}
-
-	var revisionID string
-	if status.Revision == nil || status.Changed {
-		rev, err := libStore.Publish(status.DraftHash, fmt.Sprintf("Captura automática para %s", idOrNumber))
-		if err != nil {
-			return ClaimResult{}, security.BadRequest(err.Error())
-		}
-		revisionID = rev.Revision
-	} else {
-		revisionID = *status.Revision
-	}
+	revisionID := capture.Revision
 
 	database, err := db.OpenReadWrite(ctx, dbPath)
 	if err != nil {
@@ -76,6 +57,15 @@ func Claim(ctx context.Context, dbPath string, libStore *library.Store, idOrNumb
 		return ClaimResult{}, security.Conflict("O pedido não pode ser reservado no estado atual: " + orderRow.State)
 	}
 
+	if order.PreparationMode == AgentPreparation {
+		raw, err := MarshalCompactJSON(capture.Files)
+		if err != nil {
+			return ClaimResult{}, err
+		}
+		if _, err := tx.ExecContext(ctx, "INSERT OR IGNORE INTO creative_snapshots(revision,files) VALUES(?,?)", capture.Revision, raw); err != nil {
+			return ClaimResult{}, err
+		}
+	}
 	leaseID := uuid.NewString()
 	expiresAt := nowMs + LeaseTTLMs
 	if _, err := tx.ExecContext(ctx,
@@ -171,15 +161,15 @@ func Context(ctx context.Context, dbPath string, libStore *library.Store, idOrNu
 		return LibraryContext{}, err
 	}
 
-	rev, err := libStore.Revision(revID)
+	rev, err := CapturedRevision(ctx, dbPath, libStore, revID)
 	if err != nil {
 		return LibraryContext{}, err
 	}
-	resolved, err := library.ResolvedFiles(rev.Files)
+	resolved := rev.Files
 	if err != nil {
 		return LibraryContext{}, err
 	}
-	catalogue, err := library.Catalogue(resolved)
+	catalogue, err := contextCatalogue(orderRow, resolved)
 	if err != nil {
 		return LibraryContext{}, err
 	}
@@ -200,7 +190,7 @@ func Context(ctx context.Context, dbPath string, libStore *library.Store, idOrNu
 	return LibraryContext{
 		Revision:     rev.Revision,
 		Instructions: instructions,
-		Rules:        strings.TrimSpace(combined.String()),
+		Rules:        contextRules(orderRow, combined.String()),
 		Formats:      catalogue,
 	}, nil
 }
@@ -218,7 +208,7 @@ func Publish(
 	if _, err := uuid.Parse(pub.LeaseID); err != nil {
 		return Summary{}, security.BadRequest("leaseId inválido.")
 	}
-	rev, err := libStore.Revision(pub.LibraryRevision)
+	_, err := CapturedRevision(ctx, dbPath, libStore, pub.LibraryRevision)
 	if err != nil {
 		return Summary{}, security.BadRequest("Captura da biblioteca não encontrada.")
 	}
@@ -243,7 +233,7 @@ func Publish(
 			return Summary{}, err
 		}
 	}
-	commands, err := CompileDispatchChunks(orderSummary, pub, rev, clientID, nowMs)
+	commands, err := compileAgentPreparation(orderSummary, pub, clientID, nowMs)
 	if err != nil {
 		return Summary{}, err
 	}
@@ -400,6 +390,7 @@ func querySingleOrderTx(ctx context.Context, q queryable, idOrNumber string) (Su
 		var draft OrderDraft
 		if uErr := json.Unmarshal([]byte(body.String), &draft); uErr == nil {
 			row.Name = draft.Name
+			row.PreparationMode = draft.PreparationMode
 			row.ProductItems = draft.Products
 		}
 	}

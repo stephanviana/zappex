@@ -14,31 +14,8 @@ import (
 
 func testCatalogue() []library.CatalogueEntry {
 	return []library.CatalogueEntry{
-		{
-			Version:      1,
-			ID:           "factory",
-			Name:         "Fábrica Padrão",
-			Format:       "factory",
-			Label:        "Fábrica Padrão",
-			Path:         "formatos/factory.md",
-			MetadataPath: "formatos/factory.json",
-			ImageSources: library.TakeImageSources{Hook: "hook", Body: "body", CTA: "body"},
-			Images:       2,
-			Videos:       3,
-		},
-		{
-			Version:      1,
-			ID:           "clone",
-			Name:         "Clonar formato de vídeo",
-			Format:       "clone",
-			Label:        "Clonar formato de vídeo",
-			Path:         "formatos/clone.md",
-			MetadataPath: "formatos/clone.json",
-			ImageSources: library.TakeImageSources{Hook: "hook", Body: "body", CTA: "body"},
-			Images:       3,
-			Videos:       3,
-			ScenePlan:    &library.ScenePlanBounds{MinImages: 1, MaxImages: 3},
-		},
+		{Version: 2, ID: "factory", Name: "Fábrica Padrão", Format: "factory", Label: "Fábrica Padrão", Path: "formatos/factory.md", Videos: 3},
+		{Version: 2, ID: "clone", Name: "Clonagem", Format: "clone", Label: "Clonagem", Path: "formatos/clone.md", Videos: 3},
 	}
 }
 
@@ -108,8 +85,8 @@ func TestCreateIdempotentGetCancelAndClearCycleRestart(t *testing.T) {
 	if created.Number != 1 || created.Cycle != 0 || !created.Clearable || len(created.Materials) != 2 {
 		t.Fatalf("unexpected created order: %#v", created)
 	}
-	if created.ProductItems[0].Groups[0].ImageSources == nil || created.ProductItems[0].Groups[0].ImageSources.CTA != "body" {
-		t.Fatalf("expected imageSources populated from format metadata: %#v", created.ProductItems[0].Groups[0])
+	if created.PreparationMode != AgentPreparation || created.ProductItems[0].Groups[0].ImageSources != nil {
+		t.Fatalf("expected agent-authored image planning: %#v", created.ProductItems[0].Groups[0])
 	}
 
 	// Idempotent repeat succeeds; modified draft with same ID fails.

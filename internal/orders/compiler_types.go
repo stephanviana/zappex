@@ -69,6 +69,7 @@ type CloneVideoPlan struct {
 
 // PreparedVariation is the authored creative payload for one video variation.
 type PreparedVariation struct {
+	Scenes         []Scene                   `json:"scenes,omitempty"`
 	ID             string                    `json:"id"`
 	Name           string                    `json:"name"`
 	Format         string                    `json:"format"`

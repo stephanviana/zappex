@@ -7,7 +7,7 @@ import (
 	"testing"
 )
 
-func TestOpenReadWriteInitializesSchemaV19AndWAL(t *testing.T) {
+func TestOpenReadWriteInitializesSchemaV20AndWAL(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "nested", "flashflow.sqlite")
 	database, err := OpenReadWrite(context.Background(), path)
 	if err != nil {
@@ -19,8 +19,8 @@ func TestOpenReadWriteInitializesSchemaV19AndWAL(t *testing.T) {
 	if err := database.QueryRow("SELECT MAX(version) FROM schema_migrations").Scan(&version); err != nil {
 		t.Fatal(err)
 	}
-	if version != 19 {
-		t.Fatalf("expected schema version 19, got %d", version)
+	if version != 20 {
+		t.Fatalf("expected schema version 20, got %d", version)
 	}
 
 	var cycle string

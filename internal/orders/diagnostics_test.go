@@ -104,11 +104,10 @@ func TestDiagnosticsMonitorTakeReviewAndModelReplacement(t *testing.T) {
 				ID: prodID,
 				Variations: []PreparedVariation{
 					{
-						ID:        plan[0].ID,
-						Name:      plan[0].Name,
-						Format:    "full-pov",
-						HookImage: &CreativeImage{Prompt: "Produto na mão", AspectRatio: "9:16"},
-						Copy:      TakeCopy{Hook: "Olha isso", Body: "Super leve", CTA: "Compre agora"},
+						ID:     plan[0].ID,
+						Name:   plan[0].Name,
+						Format: "full-pov",
+						Scenes: sceneFixture(),
 					},
 				},
 			},

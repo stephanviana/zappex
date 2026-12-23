@@ -2,7 +2,6 @@ package desktop
 
 import (
 	"context"
-	"encoding/json"
 	"fmt"
 	"os"
 	"os/exec"
@@ -46,11 +45,6 @@ type FormatsSnapshot struct {
 	Hash    string                   `json:"hash"`
 	Formats []library.CatalogueEntry `json:"formats"`
 	Status  library.Status           `json:"status"`
-}
-
-type LibraryFileContent struct {
-	Path string `json:"path"`
-	Text string `json:"text"`
 }
 
 type CleanupSnapshot struct {
@@ -109,11 +103,12 @@ func (s *Service) GetOrder(idOrNumber string) (orders.Summary, error) {
 func (s *Service) CreateOrder(draft orders.OrderDraft) (orders.Summary, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
-	store, err := library.NewStore(s.paths.LibraryDir)
+	files, err := library.DraftFiles(s.paths.LibraryDir)
 	if err != nil {
 		return orders.Summary{}, err
 	}
-	catalogue, err := store.Catalogue()
+	catalogue, err := library.MarkdownCatalogue(files)
+	draft.PreparationMode = orders.AgentPreparation
 	if err != nil {
 		return orders.Summary{}, err
 	}
@@ -137,79 +132,23 @@ func (s *Service) ListFormats() (FormatsSnapshot, error) {
 	if err != nil {
 		return FormatsSnapshot{}, err
 	}
-	hash, err := library.FilesHash(files)
+	status, err := library.MarkdownState(files)
 	if err != nil {
 		return FormatsSnapshot{}, err
 	}
-	status := library.Status{DraftHash: hash, Files: []string{}, Changed: true}
-	for name := range files {
-		status.Files = append(status.Files, name)
-	}
-	catalogue, err := library.Catalogue(files)
+	hash := status.DraftHash
+	catalogue, err := library.MarkdownCatalogue(files)
 	if err != nil {
 		problem := err.Error()
 		status.Problem = &problem
 		return FormatsSnapshot{Hash: hash, Formats: []library.CatalogueEntry{}, Status: status}, nil
 	}
-	status.Configured = len(catalogue) > 0
 	return FormatsSnapshot{Hash: hash, Formats: catalogue, Status: status}, nil
 }
 
 func (s *Service) LibraryStatus() (library.Status, error) {
 	snapshot, err := s.ListFormats()
 	return snapshot.Status, err
-}
-
-func (s *Service) ReadLibraryFile(path, revision string) (LibraryFileContent, error) {
-	store, err := library.NewStore(s.paths.LibraryDir)
-	if err != nil {
-		return LibraryFileContent{}, err
-	}
-	resolvedPath, text, err := store.ReadFile(path, revision)
-	if err != nil {
-		return LibraryFileContent{}, err
-	}
-	return LibraryFileContent{Path: resolvedPath, Text: text}, nil
-}
-
-func (s *Service) SaveLibraryFile(path, text, expectedDraftHash string) (library.Status, error) {
-	store, err := library.NewStore(s.paths.LibraryDir)
-	if err != nil {
-		return library.Status{}, err
-	}
-	return store.SaveFile(path, text, expectedDraftHash)
-}
-
-func (s *Service) PublishLibrary(expectedDraftHash, message string) (library.Revision, error) {
-	store, err := library.NewStore(s.paths.LibraryDir)
-	if err != nil {
-		return library.Revision{}, err
-	}
-	return store.Publish(expectedDraftHash, message)
-}
-
-func (s *Service) ExportLibraryBackup() (string, error) {
-	store, err := library.NewStore(s.paths.LibraryDir)
-	if err != nil {
-		return "", err
-	}
-	backup, err := store.ExportBackup()
-	if err != nil {
-		return "", err
-	}
-	raw, err := json.MarshalIndent(backup, "", "  ")
-	if err != nil {
-		return "", err
-	}
-	return string(raw), nil
-}
-
-func (s *Service) ImportLibraryBackup(rawJSON, expectedDraftHash string) (library.Status, error) {
-	store, err := library.NewStore(s.paths.LibraryDir)
-	if err != nil {
-		return library.Status{}, err
-	}
-	return store.ImportBackup([]byte(rawJSON), expectedDraftHash)
 }
 
 func (s *Service) CleanupCandidates() (CleanupSnapshot, error) {

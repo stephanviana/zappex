@@ -8,7 +8,7 @@ Este documento rege `factory-truck`.
 
 ## Imagens, fala e animação
 
-Prepare `hookImage` com mesa, equipe e caminhão e `presenterImage` com vendedora
+Prepare `scenes[hook].imagePrompt` com mesa, equipe e caminhão e `scenes[body].imagePrompt` com vendedora
 em ambiente comercial plausível. CTA reutiliza Body. Use template Fábrica e coro
 no Gancho, Vendedora no Body e CTA. Caminhão fica estacionado durante o take.
 

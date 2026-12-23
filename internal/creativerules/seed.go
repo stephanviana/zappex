@@ -88,7 +88,7 @@ func BundledFiles() (map[string]string, error) {
 			}
 		}
 	}
-	if err := library.ValidateLibrary(files, nil); err != nil {
+	if err := library.ValidateMarkdown(files); err != nil {
 		return nil, err
 	}
 	return files, nil
@@ -132,38 +132,18 @@ func isSeedableTarget(destDir string) (bool, error) {
 		return true, nil
 	}
 
-	// Reject legacy files or captures.
+	// Existing content is preserved. Only the empty Markdown scaffold can be seeded.
+	files, err := library.DraftFiles(destDir)
+	if err != nil {
+		return false, err
+	}
 	for _, entry := range entries {
-		name := entry.Name()
-		if name == library.LibraryDocument || name == library.LegacyMetadataFile {
+		if entry.Name() != library.BaseDocument && entry.Name() != "formatos" {
 			return false, nil
 		}
-		if name == ".historico" {
-			histEntries, hErr := os.ReadDir(filepath.Join(destDir, ".historico"))
-			if hErr == nil && len(histEntries) > 0 {
-				return false, nil
-			}
-		}
-		if name == library.MetadataFile {
-			raw, rErr := os.ReadFile(filepath.Join(destDir, library.MetadataFile))
-			if rErr == nil {
-				var meta library.InstructionMetadata
-				if json.Unmarshal(raw, &meta) == nil && meta.Current != nil {
-					return false, nil
-				}
-			}
-		}
 	}
-
-	// If draft files already exist, allow seed ONLY if they match EmptyModules verbatim.
-	draft, err := library.DraftFiles(destDir)
-	if err != nil || len(draft) == 0 {
-		return false, nil
-	}
-	empty := library.EmptyModules()
-	for k, v := range draft {
-		exp, ok := empty[k]
-		if !ok || strings.TrimSpace(v) != strings.TrimSpace(exp) {
+	for _, text := range files {
+		if strings.TrimSpace(text) != "" {
 			return false, nil
 		}
 	}

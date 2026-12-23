@@ -17,7 +17,7 @@
     "check:win": "node scripts/check-windows.mjs",
     "test:win:hmr": "node scripts/test-windows-hmr.mjs",
     "test:win:reload": "node scripts/test-windows-restart.mjs",
-    "test:production": "FLASHFLOW_BROWSER_TEST=1 go test -count=1 -v ./internal/mcp -run TestProductionMCPToThreeConfirmedDownloads",
+    "test:production": "FLASHFLOW_BROWSER_TEST=1 go test -count=1 -v ./internal/mcp -run 'Test(Production|Panel)MCPToThreeConfirmedDownloads'",
     "test:win:mcp": "node scripts/test-windows-mcp.mjs",
     "test:win:production": "node scripts/test-windows-production.mjs"
   },

@@ -226,66 +226,37 @@ func writeWorkspaceMaterials(ctx context.Context, api *AgentClient, order orders
 	return nil
 }
 
-func buildDraftProducts(order orders.Summary, plan []orders.VariationPlanItem, defs []library.CatalogueEntry) ([]orders.PreparedProduct, error) {
-	defByID := make(map[string]library.CatalogueEntry, len(defs))
-	for _, d := range defs {
-		defByID[d.ID] = d
+func buildDraftProducts(order orders.Summary, plan []orders.VariationPlanItem, _ []library.CatalogueEntry) ([]orders.PreparedProduct, error) {
+	if order.PreparationMode != orders.AgentPreparation {
+		return nil, errors.New("Contrato histórico sem preparação por cenas.")
 	}
-	out := make([]orders.PreparedProduct, 0, len(order.ProductItems))
-	for _, prod := range order.ProductItems {
-		vars := []orders.PreparedVariation{}
-		for _, v := range plan {
-			if v.ProductID != prod.ID {
+	products := make([]orders.PreparedProduct, 0, len(order.ProductItems))
+	for _, product := range order.ProductItems {
+		prepared := orders.PreparedProduct{ID: product.ID, Variations: []orders.PreparedVariation{}}
+		for _, entry := range plan {
+			if entry.ProductID != product.ID {
 				continue
 			}
-			pv := orders.PreparedVariation{
-				ID:     v.ID,
-				Name:   v.Name,
-				Format: v.Format,
-				Copy:   orders.TakeCopy{},
-			}
-			if v.Format == "clone" {
-				mode := v.CloneMode
-				if mode == "" {
-					mode = orders.DefaultCloneMode
-				}
-				if v.VideoReferenceID != "" {
-					cv := &orders.CloneVideoPlan{
-						MaterialID: v.VideoReferenceID,
-						Mode:       mode,
-						ScenePlan:  &orders.CloneScenePlan{Scenes: []orders.CloneScene{}},
-					}
-					if mode == "preserve-copy" {
-						cv.Transcript = &orders.TakeCopy{}
-					}
-					pv.CloneVideo = cv
-				}
-			} else {
-				def, ok := defByID[v.Format]
-				var srcs *library.TakeImageSources
-				if ok {
-					srcs = &def.ImageSources
-				} else if leg, lok := library.LegacyFormatDefinition(v.Format); lok {
-					srcs = &leg.Images
-				}
-				if srcs == nil {
-					return nil, errors.New("Formato sem definição capturada: " + v.Format)
-				}
-				pv.ImageSources = srcs
-				blank := &orders.CreativeImage{AspectRatio: "9:16"}
-				pv.HookImage = blank
-				if srcs.Body == "body" {
-					pv.PresenterImage = &orders.CreativeImage{AspectRatio: "9:16"}
-				}
-				if srcs.CTA == "cta" {
-					pv.CTAImage = &orders.CreativeImage{AspectRatio: "9:16"}
-				}
-			}
-			vars = append(vars, pv)
+			prepared.Variations = append(prepared.Variations, blankSceneVariation(entry))
 		}
-		out = append(out, orders.PreparedProduct{ID: prod.ID, Variations: vars})
+		products = append(products, prepared)
 	}
-	return out, nil
+	return products, nil
+}
+
+func blankSceneVariation(entry orders.VariationPlanItem) orders.PreparedVariation {
+	variation := orders.PreparedVariation{ID: entry.ID, Name: entry.Name, Format: entry.Format, Scenes: []orders.Scene{{ID: "hook", Name: "Gancho"}, {ID: "body", Name: "Body"}, {ID: "cta", Name: "CTA"}}}
+	if entry.Format == "clone" {
+		mode := entry.CloneMode
+		if mode == "" {
+			mode = orders.DefaultCloneMode
+		}
+		variation.CloneVideo = &orders.CloneVideoPlan{MaterialID: entry.VideoReferenceID, Mode: mode}
+		if mode == "preserve-copy" {
+			variation.CloneVideo.Transcript = &orders.TakeCopy{}
+		}
+	}
+	return variation
 }
 
 func writeJSONFile(path string, value any) error {

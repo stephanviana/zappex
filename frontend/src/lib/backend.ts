@@ -126,16 +126,7 @@ export interface FormatCatalogueEntry {
   format: string;
   label: string;
   path: string;
-  metadataPath?: string;
-  imageSources: TakeImageSources;
-  images: number;
   videos: number;
-  templates: {
-    hook: { file: string; heading: string };
-    body: { file: string; heading: string };
-    cta: { file: string; heading: string };
-  };
-  scenePlan?: { minImages: number; maxImages: number };
 }
 
 export interface LibraryStatus {
@@ -146,7 +137,7 @@ export interface LibraryStatus {
   files: string[];
   configured: boolean;
   problem: string | null;
-  format: 'modular' | 'document' | 'files';
+  format: 'markdown' | 'modular' | 'document' | 'files';
 }
 
 export interface FormatsSnapshot {
@@ -167,19 +158,6 @@ export interface EnvironmentInfo {
   defaultImageModel: string;
   defaultVideoModel: string;
   defaultCloneMode: string;
-}
-
-export interface LibraryFileContent {
-  path: string;
-  text: string;
-}
-
-export interface LibraryRevision {
-  revision: string;
-  libraryId: string;
-  createdAt: number;
-  message: string;
-  files: Record<string, string>;
 }
 
 export interface CleanupSnapshot {
@@ -244,56 +222,6 @@ export async function cancelOrder(id: string): Promise<OrderSummary> {
 
 export async function listFormats(): Promise<FormatsSnapshot> {
   return callService<FormatsSnapshot>('ListFormats');
-}
-
-export async function getLibraryStatus(): Promise<LibraryStatus> {
-  return callService<LibraryStatus>('LibraryStatus');
-}
-
-export async function readLibraryFile(
-  path: string,
-  revision = '',
-): Promise<LibraryFileContent> {
-  return callService<LibraryFileContent>('ReadLibraryFile', path, revision);
-}
-
-export async function saveLibraryFile(
-  path: string,
-  text: string,
-  expectedDraftHash: string,
-): Promise<LibraryStatus> {
-  return callService<LibraryStatus>(
-    'SaveLibraryFile',
-    path,
-    text,
-    expectedDraftHash,
-  );
-}
-
-export async function publishLibrary(
-  expectedDraftHash: string,
-  message: string,
-): Promise<LibraryRevision> {
-  return callService<LibraryRevision>(
-    'PublishLibrary',
-    expectedDraftHash,
-    message,
-  );
-}
-
-export async function exportLibraryBackup(): Promise<string> {
-  return callService<string>('ExportLibraryBackup');
-}
-
-export async function importLibraryBackup(
-  rawJSON: string,
-  expectedDraftHash: string,
-): Promise<LibraryStatus> {
-  return callService<LibraryStatus>(
-    'ImportLibraryBackup',
-    rawJSON,
-    expectedDraftHash,
-  );
 }
 
 export async function getCleanupCandidates(): Promise<CleanupSnapshot> {

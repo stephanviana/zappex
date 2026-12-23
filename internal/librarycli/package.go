@@ -6,14 +6,13 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
-	"errors"
 	"flashflow/internal/library"
 	"sort"
 )
 
 func Package(files map[string]string, destination string) (any, error) {
-	if !library.IsModular(files) {
-		return nil, errors.New("O ZIP de distribuição exige base.md e formatos. Use export para bibliotecas legadas.")
+	if err := library.ValidateMarkdown(files); err != nil {
+		return nil, err
 	}
 	var buffer bytes.Buffer
 	archive := zip.NewWriter(&buffer)

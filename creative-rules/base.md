@@ -19,17 +19,18 @@ nesse frame, independentemente do último frame do vídeo anterior.
 
 | Formato | Imagens novas por variação | Composição e voz |
 | --- | --- | --- |
-| Cinco formatos de fábrica em equipe (`factory`, `factory-group`, `factory-truck`, `factory-inclined`, `factory-trio`) | `hookImage` e `presenterImage`; CTA reutiliza Body | Equipe em coro no gancho; vendedora no Body e CTA |
-| Fábrica Cascata (`factory-cascade`) | `hookImage` e `presenterImage`; CTA reutiliza Body | A mesma apresentadora nos três takes (calha e montanha no gancho; corredor no Body e CTA) |
-| POV + Vendedora (`pov`) | `hookImage` e `presenterImage`; CTA reutiliza Body | Mãos e voz fora de câmera no gancho; vendedora no Body e CTA |
-| Full POV (`full-pov`) | Somente `hookImage`; Body e CTA reutilizam Gancho | Uma demonstradora, o mesmo par de mãos e voz fora de câmera nos três takes |
-| Full Vendedora (`seller`) | Somente `hookImage`; Body e CTA reutilizam Gancho | A mesma apresentadora nos três takes |
-| Clonagem (`clone`) | Uma imagem por cena de `cloneVideo.scenePlan` | Composição analisada no MP4, conforme `formatos/clone.md` |
+| Cinco formatos de fábrica em equipe (`factory`, `factory-group`, `factory-truck`, `factory-inclined`, `factory-trio`) | `scenes[hook].imagePrompt` e `scenes[body].imagePrompt`; CTA reutiliza Body | Equipe em coro no gancho; vendedora no Body e CTA |
+| Fábrica Cascata (`factory-cascade`) | `scenes[hook].imagePrompt` e `scenes[body].imagePrompt`; CTA reutiliza Body | A mesma apresentadora nos três takes (calha e montanha no gancho; corredor no Body e CTA) |
+| POV + Vendedora (`pov`) | `scenes[hook].imagePrompt` e `scenes[body].imagePrompt`; CTA reutiliza Body | Mãos e voz fora de câmera no gancho; vendedora no Body e CTA |
+| Full POV (`full-pov`) | Somente `scenes[hook].imagePrompt`; Body e CTA reutilizam Gancho | Uma demonstradora, o mesmo par de mãos e voz fora de câmera nos três takes |
+| Full Vendedora (`seller`) | Somente `scenes[hook].imagePrompt`; Body e CTA reutilizam Gancho | A mesma apresentadora nos três takes |
+| Clonagem (`clone`) | Uma imagem por composição identificada nas cenas | Composição analisada no MP4, conforme `formatos/clone.md` |
 
 Takes que reutilizam imagem preservam pessoa ou mãos, roupa, produto, apoio e
 ambiente dessa imagem. Não preparar imagem alternativa para uma reutilização.
-Nos formatos Full, não preencher `presenterImage`. Na clonagem com plano de
-cenas, não preencher `hookImage`, `presenterImage` ou `imageStrategy`.
+Nos formatos Full, Body e CTA usam reuseImageFrom apontando ao Gancho.
+Na clonagem, cada imagem distinta recebe um gerador e reutilizações apontam
+diretamente ao gerador original.
 
 Os artefatos seguem o contrato recebido no checkout. Os procedimentos de reserva,
 publicação, autorização e acompanhamento pertencem ao contexto operacional do
@@ -106,9 +107,9 @@ conforme `formatos/clone.md`.
 
 ## Entrega e revisão
 
-Preencha `variations[].copy.hook`, `.body` e `.cta` com as falas finais. Confira
+Preencha `scenes[].copy` com as falas finais de hook, body e cta. Confira
 fatos, contagens, oralidade, diferença entre aberturas e continuidade. A fala
-será inserida literalmente entre aspas no template como diálogo de áudio, sem
+deve ser inserida pelo agente literalmente no prompt final como diálogo de áudio, sem
 acrescentar aspas duplas, explicações ou direções visuais ao texto pronunciado.
 A contagem editorial não comprova duração de áudio.
 
@@ -117,12 +118,10 @@ A contagem editorial não comprova duração de áudio.
 ## Objetivo e artefato
 
 Criar um frame estático UGC realista, vertical 9:16, que mostre o produto correto
-em uma composição legível e possível de animar. Cada imagem nova usa um objeto
-com exatamente `prompt`, `negative_prompt` e `aspect_ratio`.
-
-Escreva `prompt` e `negative_prompt` em inglês e `aspect_ratio` como `9:16`.
+em uma composição legível e possível de animar. Cada imagem nova usa uma string
+`scenes[].imagePrompt` final, escrita em inglês, para uma imagem vertical 9:16.
 Descreva uma única fotografia, sem falas, duração, storyboard ou sequência de
-ações. Identificadores de cena ficam fora desse objeto.
+ações. Identificadores de cena ficam fora do prompt.
 
 ## Identidade, unidade comercial e apoio
 
@@ -295,18 +294,18 @@ prompt negativo separado. Por isso:
 - Selecione uma pose única compatível com a futura ação, descrevendo roupa e
   pessoa uma vez, com atributos coerentes. Em POV, confira dono, quantidade e
   origem dos braços.
-- Preencha `negative_prompt` (obrigatório no JSON) apenas com uma **guarda
+- Acrescente ao prompt de imagem apenas uma **guarda
   abstrata curta de qualidade, sem substantivos concretos de objetos, partes
   inventadas, roupas, piso ou elementos de interface** (como ganchos, sapatos,
   piso, tubos néon ou ícones), evitando ativar conceitos indesejados caso o
-  objeto seja serializado. Use o modelo abaixo adaptado ao caso:
+  prompt seja enviado. Use o modelo abaixo adaptado ao caso:
 
 ```text
 Visual distortion, altered product proportions, anatomical inaccuracies, inconsistent lighting, unnatural framing, artificial overlays.
 ```
 
 Antes de entregar, confira produto, kit, escala, apoio, mãos no meio do corpo,
-extremidades expostas, roupas, composição do formato e JSON válido. A preparação
+extremidades expostas, roupas, composição do formato e texto final completo. A preparação
 deve trazer somente as imagens novas previstas na tabela de aplicação.
 
 # [animation] Templates de animação
@@ -365,9 +364,10 @@ prompt.
 
 ## Aplicação dos templates
 
-Os títulos e blocos `text` abaixo identificam os templates usados pelo compilador.
+Os títulos e blocos `text` abaixo orientam o agente na escrita dos prompts finais.
 `{{fala}}` recebe a fala exata do take, `{{duracao_segundos}}` recebe a duração e
-`{{direcao}}` recebe a direção da clonagem. O prompt final deve estar completo,
+`{{direcao}}` recebe a direção da clonagem. O agente substitui esses exemplos
+e envia o prompt final completo em scenes[].videoPrompt,
 sem placeholders. Em `preserve-copy`, uma transcrição incompatível com a duração
 precisa de esclarecimento, sem reescrita ou aceleração artificial.
 
@@ -497,8 +497,8 @@ Visual exclusions: pure uninterrupted solo POV single-camera footage preserving 
 ## Clonagem — direção adaptada do vídeo de referência
 
 No formato `clone`, o agente assiste ao vídeo selecionado no grupo e preenche
-`cloneVideo.analysis`, `cloneVideo.scenePlan` e `cloneVideo.directions` para cada
-take. O compilador usa as direções como texto, sem invocar IA. Elas devem
+cloneVideo.analysis e as cenas hook, body e cta com prompts finais para cada
+take. O agente escreve a direção diretamente no prompt de vídeo. As direções devem
 preservar os objetos e o apoio da imagem da cena associada ao take; composições
 repetidas usam a mesma imagem e composições distintas usam imagens próprias. A fala fica
 somente em `copy`, e as direções identificam quem fala, enquadramento e gestos.

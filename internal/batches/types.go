@@ -152,7 +152,7 @@ type StoredDispatch struct {
 	CreatedAt int64            `json:"createdAt"`
 }
 
-// StableImportID reproduces @flow-batch/protocol stableImportId byte-for-byte.
+// StableImportID preserves deterministic identifiers for recorded imports.
 func StableImportID(parts []string) (string, error) {
 	encoded, err := MarshalCompact(parts)
 	if err != nil {

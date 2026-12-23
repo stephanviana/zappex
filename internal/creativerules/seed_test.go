@@ -23,11 +23,12 @@ func TestSeedBehaviorAndPreservation(t *testing.T) {
 	if err != nil || !seeded {
 		t.Fatalf("seed fresh dir failed: seeded=%v err=%v", seeded, err)
 	}
-	store, err := library.NewStore(dest)
-	if err != nil {
-		t.Fatalf("open seeded store: %v", err)
+	for _, path := range []string{library.MetadataFile, ".historico", "formatos/full-pov.json"} {
+		if _, err := os.Stat(filepath.Join(dest, path)); !os.IsNotExist(err) {
+			t.Fatalf("seed wrote auxiliary file %s: %v", path, err)
+		}
 	}
-	status, err := store.Status()
+	status, err := library.MarkdownStatus(dest)
 	if err != nil || !status.Configured || status.Problem != nil {
 		t.Fatalf("seeded library should be valid and configured, got %#v err=%v", status, err)
 	}
@@ -39,7 +40,7 @@ func TestSeedBehaviorAndPreservation(t *testing.T) {
 
 	// 3. Empty modular scaffold without captures CAN be seeded cleanly.
 	scaffoldDir := filepath.Join(t.TempDir(), "scaffold-lib")
-	if err := library.WriteDraft(scaffoldDir, library.EmptyModules()); err != nil {
+	if err := library.WriteDraft(scaffoldDir, map[string]string{library.BaseDocument: ""}); err != nil {
 		t.Fatalf("write empty scaffold: %v", err)
 	}
 	seeded3, err := Seed(scaffoldDir)

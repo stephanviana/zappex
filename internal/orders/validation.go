@@ -56,6 +56,12 @@ func ValidateAndNormalizeDraft(draft OrderDraft, catalogue []library.CatalogueEn
 		return OrderDraft{}, fmt.Errorf("adicione entre 1 e %d produtos", MaxProductsPerOrder)
 	}
 
+	if draft.PreparationMode == "" {
+		draft.PreparationMode = AgentPreparation
+	}
+	if draft.PreparationMode != AgentPreparation {
+		return OrderDraft{}, fmt.Errorf("modalidade de preparação desconhecida")
+	}
 	byFormat := make(map[string]library.CatalogueEntry, len(catalogue))
 	for _, entry := range catalogue {
 		byFormat[entry.ID] = entry
@@ -130,22 +136,11 @@ func ValidateAndNormalizeDraft(draft OrderDraft, catalogue []library.CatalogueEn
 				return OrderDraft{}, fmt.Errorf("clonar formato exige um vídeo dos materiais deste produto; os demais formatos não usam vídeo de referência")
 			}
 
-			entry, ok := byFormat[group.Format]
+			_, ok := byFormat[group.Format]
 			if !ok {
 				return OrderDraft{}, fmt.Errorf("formato não encontrado nas instruções locais: %s. Atualize os formatos", group.Format)
 			}
-			if group.ImageSources != nil {
-				if err := library.ValidateTakeImageSources(*group.ImageSources); err != nil {
-					return OrderDraft{}, err
-				}
-				if *group.ImageSources != entry.ImageSources {
-					return OrderDraft{}, fmt.Errorf("o mapa de imagens de %s mudou. Atualize os formatos", group.Format)
-				}
-			}
-			if entry.MetadataPath != "" && group.Format != "clone" {
-				copySources := entry.ImageSources
-				group.ImageSources = &copySources
-			}
+			group.ImageSources = nil
 			normalizedGroups = append(normalizedGroups, group)
 		}
 		product.Groups = normalizedGroups

@@ -1,7 +1,6 @@
 package library
 
 import (
-	"encoding/json"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -247,100 +246,4 @@ func WriteDraft(root string, files map[string]string) error {
 		}
 	}
 	return nil
-}
-
-func ReadMetadata(root string) (InstructionMetadata, error) {
-	raw, err := ReadText(filepath.Join(root, MetadataFile), MaxModularFileSize)
-	if err != nil {
-		return InstructionMetadata{}, err
-	}
-	var meta InstructionMetadata
-	if err := json.Unmarshal([]byte(raw), &meta); err != nil {
-		return InstructionMetadata{}, err
-	}
-	if err := validateMetadata(meta); err != nil {
-		return InstructionMetadata{}, err
-	}
-	return meta, nil
-}
-
-func validateMetadata(meta InstructionMetadata) error {
-	if meta.Version != 1 {
-		return fmt.Errorf("versão de metadados incompatível")
-	}
-	if _, err := uuid.Parse(meta.LibraryID); err != nil {
-		return fmt.Errorf("libraryId inválido nos metadados")
-	}
-	if meta.Current != nil && !shaHexPattern.MatchString(*meta.Current) {
-		return fmt.Errorf("revisão atual inválida nos metadados")
-	}
-	return nil
-}
-
-func InitializeMetadata(root string) (bool, error) {
-	canonical := filepath.Join(root, MetadataFile)
-	legacy := filepath.Join(root, LegacyMetadataFile)
-	_, hasCanonical := os.Lstat(canonical)
-	_, hasLegacy := os.Lstat(legacy)
-
-	if hasCanonical == nil {
-		current, err := ReadMetadata(root)
-		if err != nil {
-			return false, err
-		}
-		if hasLegacy == nil {
-			rawLegacy, err := ReadText(legacy, MaxModularFileSize)
-			if err != nil {
-				return false, err
-			}
-			var previous InstructionMetadata
-			if err := json.Unmarshal([]byte(rawLegacy), &previous); err != nil {
-				return false, err
-			}
-			if err := validateMetadata(previous); err != nil {
-				return false, err
-			}
-			if current.LibraryID != previous.LibraryID || !equalStrPtr(current.Current, previous.Current) {
-				return false, fmt.Errorf("conflito entre instrucoes.json e biblioteca.json. Preserve os arquivos e revise a identidade e a revisão")
-			}
-			_ = os.Remove(legacy)
-		}
-		return false, nil
-	}
-	if hasLegacy == nil {
-		rawLegacy, err := ReadText(legacy, MaxModularFileSize)
-		if err != nil {
-			return false, err
-		}
-		var previous InstructionMetadata
-		if err := json.Unmarshal([]byte(rawLegacy), &previous); err != nil {
-			return false, err
-		}
-		if err := validateMetadata(previous); err != nil {
-			return false, err
-		}
-		if err := os.Rename(legacy, canonical); err != nil {
-			return false, err
-		}
-		return false, nil
-	}
-	encoded, err := marshalPrettyJSON(InstructionMetadata{
-		Version:   1,
-		LibraryID: uuid.NewString(),
-		Current:   nil,
-	})
-	if err != nil {
-		return false, err
-	}
-	if err := AtomicWrite(canonical, encoded+"\n"); err != nil {
-		return false, err
-	}
-	return true, nil
-}
-
-func equalStrPtr(a, b *string) bool {
-	if a == nil || b == nil {
-		return a == b
-	}
-	return *a == *b
 }

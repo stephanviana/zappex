@@ -13,7 +13,7 @@ import {
   assertSavedOrderMaterials,
 } from './scripts/test-order-materials.mjs';
 
-const temporary = await mkdtemp(join(tmpdir(), 'flow-wails-browser-'));
+const temporary = await mkdtemp(join(tmpdir(), 'flashflow-browser-'));
 await mkdir('.cache', { recursive: true });
 
 async function startServer(port, envOverrides) {

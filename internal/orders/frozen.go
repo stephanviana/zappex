@@ -65,11 +65,7 @@ func approvedCommands(order Summary, raw string, store *library.Store, client st
 	if p.Contract != "" {
 		return nil, security.Conflict("Contrato histórico não reconhecido. Preserve o manifesto original.")
 	}
-	rev, err := store.Revision(p.LibraryRevision)
-	if err != nil {
-		return nil, security.Conflict("Captura da biblioteca da preparação não encontrada.")
-	}
-	return CompileDispatchChunks(order, p.OrderPublication, rev, client, now)
+ return nil, security.Conflict("A preparação histórica não contém manifesto executável. Preserve o registro e cadastre um pedido na arquitetura atual.")
 }
 
 func dispatchTx(ctx context.Context, tx *sql.Tx, orderID, hash, clientID string, commands []batches.DispatchCommand, nowMs int64) error {

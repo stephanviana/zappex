@@ -8,7 +8,7 @@ apresentado. Este documento rege `seller`.
 
 ## Imagem e takes
 
-Prepare somente `hookImage`, com a apresentadora em ambiente comercial ou de uso
+Prepare somente `scenes[hook].imagePrompt`, com a apresentadora em ambiente comercial ou de uso
 compatível com a categoria do produto (como loja, showroom, bancada de
 atendimento ou espaço cotidiano/profissional pertinente ao item), assim como no
 Body e CTA dos demais formatos. Body e CTA reutilizam diretamente essa imagem.

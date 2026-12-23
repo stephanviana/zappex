@@ -9,8 +9,7 @@ caminhão baú aberto lotado atrás; no Body e no CTA, transição para uma das
 vendedoras em plano médio-fechado bem próximo atrás de um balcão preto baixo e
 reto em stand comercial escuro minimalista com iluminação neutra de estúdio e
 filetes finos de LED azul-ciano nas prateleiras atrás. Este documento rege
-`factory-trio` e fornece os três templates específicos vinculados em
-`formatos/factory-trio.json`.
+`factory-trio` e fornece as orientações dos três takes neste documento.
 
 ## Imagens, fala e animação
 
@@ -18,12 +17,12 @@ Prepare duas imagens por variação no objeto `prompt`/`negative_prompt` seguind
 o guia do Nano Banana (`[Reference images] + [Relationship instruction] +
 [New scenario]`), mantendo formulação exclusivamente positiva no campo `prompt`:
 
-- `hookImage`: trio bem próximo da cintura para cima diretamente atrás da
+- `scenes[hook].imagePrompt`: trio bem próximo da cintura para cima diretamente atrás da
   esteira horizontal na base do quadro e diante do caminhão baú aberto lotado.
-- `presenterImage`: uma das vendedoras do trio em plano médio-fechado próximo no
+- `scenes[body].imagePrompt`: uma das vendedoras do trio em plano médio-fechado próximo no
   stand escuro minimalista atrás do balcão preto reto paralelo à lente.
 
-O CTA reutiliza diretamente `presenterImage`. Use os templates
+O CTA reutiliza diretamente `scenes[body].imagePrompt`. Use os templates
 `Gancho Fábrica Trio`, `Body Fábrica Trio` e `CTA Fábrica Trio` definidos abaixo.
 
 ## Composição e estilo visual do gancho
@@ -143,7 +142,7 @@ Visual exclusions: pure uninterrupted single-camera smartphone footage preservin
 ## Regras compartilhadas e exclusões de imagem
 
 Aplique `base.md`, seções `[copy]` e `[image]`, escrevendo o campo `prompt` de
-`hookImage` e `presenterImage` em **formulação 100% positiva** (incluindo o
+`scenes[hook].imagePrompt` e `scenes[body].imagePrompt` em **formulação 100% positiva** (incluindo o
 corte exato da esteira na borda inferior, a moldura superior escura do caminhão,
 as mãos segurando apenas o meio estrutural do produto, acessórios flexíveis
 acomodados rentes ao corpo, todas as extremidades e faces externas descritas e

@@ -10,9 +10,9 @@ rege `factory-cascade`.
 
 ## Imagens, fala e animação
 
-Prepare duas imagens por variação: `hookImage` (Gancho na calha com montanha de
-produtos) e `presenterImage` (Body no balcão branco em corredor alto do
-warehouse). O CTA reutiliza diretamente `presenterImage`.
+Prepare duas imagens por variação: `scenes[hook].imagePrompt` (Gancho na calha com montanha de
+produtos) e `scenes[body].imagePrompt` (Body no balcão branco em corredor alto do
+warehouse). O CTA reutiliza diretamente `scenes[body].imagePrompt`.
 
 Use o template `Fábrica Cascata` no Gancho (voz individual da apresentadora
 sentada na pilha com calha em movimento e push-in suave da câmera) e o template
@@ -53,7 +53,7 @@ vibrante de roupa sem crachás nem lanyards nos três takes.
   flexíveis dobrados rentes ao corpo e todas as extremidades 100% visíveis no
   ar livre (com as mãos da apresentadora apoiadas ao lado nas bordas do balcão),
   acompanhada por réplicas idênticas espaçadas nas laterais do balcão.
-- **Continuidade no CTA:** o CTA reutiliza diretamente `presenterImage` e aplica
+- **Continuidade no CTA:** o CTA reutiliza diretamente `scenes[body].imagePrompt` e aplica
   o template `Vendedora`, mantendo pessoa, roupa, balcão, corredor e produto
   rígido com gestos sutis ao lado da peça apoiada.
 

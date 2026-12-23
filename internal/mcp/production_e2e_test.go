@@ -22,7 +22,10 @@ import (
 	"github.com/google/uuid"
 )
 
-func TestProductionMCPToThreeConfirmedDownloads(t *testing.T) {
+func TestProductionMCPToThreeConfirmedDownloads(t *testing.T) { runProductionDownloads(t, false) }
+func TestPanelMCPToThreeConfirmedDownloads(t *testing.T)      { runProductionDownloads(t, true) }
+
+func runProductionDownloads(t *testing.T, panel bool) {
 	if os.Getenv("FLASHFLOW_BROWSER_TEST") != "1" {
 		t.Skip("Use pnpm test:production para o teste integrado sintético.")
 	}
@@ -116,11 +119,16 @@ func TestProductionMCPToThreeConfirmedDownloads(t *testing.T) {
 		t.Fatal(err)
 	}
 	productionID := uuid.NewString()
-	created := rpc.callTool("flashflow_create_production", map[string]any{"production": orders.Production{ID: productionID, Name: "E2E", ReferenceID: material.Material.ID, Scenes: []orders.Scene{
-		{ID: "first", Name: "Gancho", ImagePrompt: "Synthetic image prompt", VideoPrompt: "Synthetic video prompt"},
-		{ID: "second", Name: "Body", ReuseImageFrom: "first", VideoPrompt: "Synthetic video prompt"},
-		{ID: "third", Name: "CTA", ReuseImageFrom: "first", VideoPrompt: "Synthetic video prompt"},
-	}}})
+	var created map[string]any
+	if panel {
+		created = createPanelFixture(t, ctx, rpc, srv.BaseURL(), configuration.Paths.LibraryDir, productionID, material.Material.ID)
+	} else {
+		created = rpc.callTool("flashflow_create_production", map[string]any{"production": orders.Production{ID: productionID, Name: "E2E", ReferenceID: material.Material.ID, Scenes: []orders.Scene{
+			{ID: "first", Name: "Gancho", ImagePrompt: "Synthetic image prompt", VideoPrompt: "Synthetic video prompt"},
+			{ID: "second", Name: "Body", ReuseImageFrom: "first", VideoPrompt: "Synthetic video prompt"},
+			{ID: "third", Name: "CTA", ReuseImageFrom: "first", VideoPrompt: "Synthetic video prompt"},
+		}}})
+	}
 	if created["isError"] == true {
 		t.Fatal(created)
 	}

@@ -61,9 +61,6 @@ func runCLI(ctx context.Context, args []string, stdin io.Reader, stdout, stderr 
 	fs.StringVar(&offline.Action, "library", "", "Manutenção offline da biblioteca")
 	fs.StringVar(&offline.Directory, "directory", "", "Pasta da biblioteca")
 	fs.StringVar(&offline.File, "file", "", "Arquivo de origem ou destino")
-	fs.StringVar(&offline.Revision, "revision", "", "Revisão a restaurar")
-	fs.StringVar(&offline.ExpectedHash, "expected-hash", "", "Hash do rascunho lido antes da alteração")
-	fs.BoolVar(&offline.ArchiveAuthorized, "archive-authorized", false, "Autoriza arquivar o rascunho antes de importar ou restaurar")
 	if err := fs.Parse(args); err != nil {
 		return true, err
 	}

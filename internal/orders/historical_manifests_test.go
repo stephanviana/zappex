@@ -34,26 +34,21 @@ func TestHistoricalManifestRemainsUnchangedWithoutLibrary(t *testing.T) {
 		t.Fatal("unavailable historical material accepted")
 	}
 }
-func TestLegacyCloneImageStrategies(t *testing.T) {
-	for _, strategy := range []string{"", "hook-body", "shared"} {
-		t.Run(strategy, func(t *testing.T) {
-			v := PreparedVariation{Format: "clone", HookImage: &CreativeImage{Prompt: "hook"}, PresenterImage: &CreativeImage{Prompt: "body"}, Copy: TakeCopy{Hook: "h", Body: "b", CTA: "c"},
-				CloneVideo: &CloneVideoPlan{Analysis: "análise", ImageStrategy: strategy}}
-			if strategy == "shared" {
-				v.PresenterImage = nil
-			}
-			ids := [3]string{"h", "b", "c"}
-			stages, err := legacyCloneStages(VariationPlanItem{}, v, ids)
-			if err != nil {
-				t.Fatal(err)
-			}
-			if strategy == "shared" {
-				if stages[1].reuseFrom != "h" || stages[2].reuseFrom != "h" {
-					t.Fatal(stages)
-				}
-			} else if stages[1].reuseFrom != "" || stages[2].reuseFrom != "b" {
-				t.Fatal(stages)
-			}
-		})
+
+func TestHistoricalPreparationCannotBeRecompiled(t *testing.T) {
+	raw, err := MarshalCompactJSON(map[string]any{"products": []PreparedProduct{}, "libraryRevision": strings.Repeat("a", 64)})
+	if err != nil {
+		t.Fatal(err)
+	}
+	hash, err := ContentHash(map[string]any{"products": []PreparedProduct{}, "libraryRevision": strings.Repeat("a", 64)})
+	if err != nil {
+		t.Fatal(err)
+	}
+	order := Summary{ID: uuid.NewString(), PreparationHash: &hash}
+	if _, err := approvedCommands(order, raw, nil, uuid.NewString(), 1000); err == nil {
+		t.Fatal("historical preparation without manifest was recompiled")
+	}
+	if _, err := compileAgentPreparation(order, OrderPublication{}, uuid.NewString(), 1000); err == nil {
+		t.Fatal("historical order accepted a scene publication")
 	}
 }

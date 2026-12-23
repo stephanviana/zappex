@@ -2,7 +2,6 @@ package server
 
 import (
 	"flashflow/internal/library"
-	"flashflow/internal/orders"
 	"net/http"
 )
 
@@ -13,7 +12,7 @@ func (s *Server) handleCreativeContext(w http.ResponseWriter, r *http.Request) {
 		writeError(w, err)
 		return
 	}
-	hash, err := orders.ContentHash(files)
+	hash, err := library.FilesHash(files)
 	if err != nil {
 		writeError(w, err)
 		return

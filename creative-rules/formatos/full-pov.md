@@ -7,7 +7,7 @@ adulta demonstrando e falando fora de câmera. Este documento rege `full-pov`.
 
 ## Imagem e takes
 
-Prepare somente `hookImage`. Body e CTA reutilizam diretamente a imagem do
+Prepare somente `scenes[hook].imagePrompt`. Body e CTA reutilizam diretamente a imagem do
 Gancho. Os três takes usam o template POV, a mesma demonstradora e a mesma voz.
 Cada take recomeça no frame compartilhado e desenvolve sua própria fala e gesto.
 

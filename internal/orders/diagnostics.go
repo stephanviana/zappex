@@ -349,7 +349,7 @@ func ReviewTake(ctx context.Context, dbPath string, libStore *library.Store, tas
 		var pub OrderPublication
 		if json.Unmarshal([]byte(prepRaw), &pub) == nil && pub.LibraryRevision != "" {
 			revID = pub.LibraryRevision
-			if rev, rErr := libStore.Revision(revID); rErr == nil {
+			if rev, rErr := CapturedRevision(ctx, dbPath, libStore, revID); rErr == nil {
 				for p, txt := range rev.Files {
 					instructions = append(instructions, InstructionFile{Path: p, Text: txt})
 				}

@@ -8,7 +8,7 @@ Este documento rege `factory`.
 
 ## Imagens, fala e animação
 
-Prepare `hookImage` com a equipe e `presenterImage` com uma vendedora em ambiente
+Prepare `scenes[hook].imagePrompt` com a equipe e `scenes[body].imagePrompt` com uma vendedora em ambiente
 comercial plausível. CTA reutiliza a imagem do Body. Gancho usa o template
 Fábrica e coro da equipe; Body e CTA usam Vendedora. A apresentadora mantém
 pessoa, voz, roupa, apoio e cenário entre Body e CTA.

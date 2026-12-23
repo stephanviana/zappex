@@ -71,7 +71,7 @@ func (c *stdioRPCClient) callTool(name string, args any) map[string]any {
 	return res
 }
 
-func TestFlowBatchMCPStdioEndToEnd(t *testing.T) {
+func TestFlashFlowMCPStdioEndToEnd(t *testing.T) {
 	source, _ := filepath.Abs("../../creative-rules")
 	t.Setenv("FLASHFLOW_RULES_PACKAGE", source)
 	ctx, cancel := context.WithCancel(context.Background())
@@ -228,8 +228,11 @@ func TestFlowBatchMCPStdioEndToEnd(t *testing.T) {
 	rawPrep, _ := os.ReadFile(chk.PreparationFile)
 	var prep orders.OrderPublication
 	_ = json.Unmarshal(rawPrep, &prep)
-	prep.Products[0].Variations[0].HookImage.Prompt = "Mão segurando frasco iluminado"
-	prep.Products[0].Variations[0].Copy = orders.TakeCopy{Hook: "Pare agora", Body: "Veja o brilho", CTA: "Garanta já"}
+	prep.Products[0].Variations[0].Scenes = []orders.Scene{
+		{ID: "hook", ImagePrompt: "Mão segurando frasco iluminado", Copy: "Pare agora", VideoPrompt: "Fala Pare agora"},
+		{ID: "body", ReuseImageFrom: "hook", Copy: "Veja o brilho", VideoPrompt: "Fala Veja o brilho"},
+		{ID: "cta", ReuseImageFrom: "hook", Copy: "Garanta já", VideoPrompt: "Fala Garanta já"},
+	}
 	updatedRaw, _ := json.MarshalIndent(prep, "", "  ")
 	_ = os.WriteFile(chk.PreparationFile, updatedRaw, 0o600)
 

@@ -232,13 +232,11 @@ pessoas e associe cada take à composição necessária. Registre a análise e a
 associação em `cloneVideo.analysis`; a quantidade de imagens resulta dessa
 análise, sem impor uma imagem contínua ou o par fixo Gancho/Body.
 
-Preencha `cloneVideo.scenePlan.scenes` com um `id` distinto e um JSON `image`
-por cena usada. Associe `scenePlan.takes.hook`, `.body` e `.cta` a esses IDs.
-Use o mesmo ID quando os takes compartilham a composição; use IDs distintos
-quando precisam de imagens próprias. Não preencher `hookImage`, `presenterImage`
-ou `imageStrategy` junto desse plano. O checkout entrega o mapa vazio, sem
-escolher previamente a quantidade de imagens. Todas as cenas definidas precisam
-ser usadas; cada variação mantém suas próprias cenas e imagens.
+Preencha scenes com os IDs hook, body e cta. Cada take que precisa de uma
+imagem própria recebe imagePrompt. Takes que compartilham uma composição usam
+reuseImageFrom apontando diretamente ao take gerador original da mesma variação.
+Registre a associação em cloneVideo.analysis. Não envie scenePlan nem campos
+legados de imagens. Cada variação mantém suas próprias cenas e imagens.
 
 Uma demonstração contínua de roupa de cama pode usar a mesma cena nos três
 takes. Fábrica seguida de vendedora pode ter duas cenas. Gancho, Body e CTA podem
@@ -268,9 +266,9 @@ combinar com o ambiente. Confira todos os materiais do produto.
 Preencha `cloneVideo.analysis` com uma síntese verificável da estrutura observada
 e das escolhas feitas para o novo produto. Depois prepare uma imagem por cena
 usada, as falas de
-gancho/Body/CTA e `cloneVideo.directions.hook`, `.body` e `.cta` em cada variação.
+gancho/Body/CTA e os prompts finais em scenes[].videoPrompt em cada variação.
 As direções, em inglês, descrevem ação, enquadramento, câmera, quem fala e gestos;
-a fala exata em português fica apenas em `copy` e é inserida pelo compilador.
+a fala exata em português fica em scenes[].copy e também no prompt final escrito pelo agente.
 Não deixar placeholders ou copiar os campos vazios do checkout.
 
 Preserve a lógica comercial e o estilo da referência, criando falas próprias a
