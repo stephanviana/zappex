@@ -6,7 +6,6 @@ release/
 .env.*
 !.env.example
 data/
-/copys.txt
 *.sqlite
 *.sqlite-wal
 *.sqlite-shm
@@ -20,9 +19,4 @@ data/
 
 /frontend/dist/
 /build/bin/
-.cache/
-node_modules/
 bin/
-
-# Resíduos locais do checkout anterior, sem código versionado.
-/packages/
