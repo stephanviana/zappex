@@ -35,7 +35,7 @@ func MarkdownCatalogue(files map[string]string) ([]CatalogueEntry, error) {
 				break
 			}
 		}
-		entries = append(entries, CatalogueEntry{Version: 2, ID: id, Name: name, Format: id, Label: name, Path: path, Videos: 3})
+		entries = append(entries, CatalogueEntry{Version: 2, ID: id, Name: name, Format: id, Label: name, Path: path})
 	}
 	sort.Slice(entries, func(i, j int) bool { return entries[i].ID < entries[j].ID })
 	return entries, nil

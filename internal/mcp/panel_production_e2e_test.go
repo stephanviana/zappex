@@ -9,7 +9,7 @@ import (
 	"testing"
 )
 
-func createPanelFixture(t *testing.T, ctx context.Context, rpc *stdioRPCClient, url, rules, id, reference string) map[string]any {
+func createPanelFixture(t *testing.T, ctx context.Context, rpc *stdioRPCClient, url, rules, id, reference string, sizes ...int) map[string]any {
 	t.Helper()
 	if err := library.WriteDraft(rules, map[string]string{"base.md": "Escreva prompts finais.", "formatos/inedito.md": "# Novo formato\nUma imagem, três vídeos."}); err != nil {
 		t.Fatal(err)
@@ -36,5 +36,8 @@ func createPanelFixture(t *testing.T, ctx context.Context, rpc *stdioRPCClient, 
 		{ID: "body", ReuseImageFrom: "hook", Copy: "Body", VideoPrompt: "Synthetic video prompt Body"},
 		{ID: "cta", ReuseImageFrom: "hook", Copy: "CTA", VideoPrompt: "Synthetic video prompt CTA"},
 	}}}}}}
+	if len(sizes) > 0 && sizes[0] == 1 {
+		pub.Products[0].Variations[0].Scenes = []orders.Scene{{ID: "produto", Name: "Produto", ImagePrompt: "Synthetic image prompt", VideoPrompt: "Som ambiente. Sem fala ou narração."}}
+	}
 	return rpc.callTool("flashflow_publish", map[string]any{"number": id, "preparation": pub, "execute": false})
 }

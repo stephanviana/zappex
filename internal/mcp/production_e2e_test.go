@@ -25,7 +25,13 @@ import (
 func TestProductionMCPToThreeConfirmedDownloads(t *testing.T) { runProductionDownloads(t, false) }
 func TestPanelMCPToThreeConfirmedDownloads(t *testing.T)      { runProductionDownloads(t, true) }
 
-func runProductionDownloads(t *testing.T, panel bool) {
+func TestPanelMCPSingleSilentDownload(t *testing.T) { runProductionDownloads(t, true, 1) }
+
+func runProductionDownloads(t *testing.T, panel bool, sizes ...int) {
+	expected := 3
+	if len(sizes) > 0 {
+		expected = sizes[0]
+	}
 	if os.Getenv("FLASHFLOW_BROWSER_TEST") != "1" {
 		t.Skip("Use pnpm test:production para o teste integrado sintético.")
 	}
@@ -121,7 +127,7 @@ func runProductionDownloads(t *testing.T, panel bool) {
 	productionID := uuid.NewString()
 	var created map[string]any
 	if panel {
-		created = createPanelFixture(t, ctx, rpc, srv.BaseURL(), configuration.Paths.LibraryDir, productionID, material.Material.ID)
+		created = createPanelFixture(t, ctx, rpc, srv.BaseURL(), configuration.Paths.LibraryDir, productionID, material.Material.ID, expected)
 	} else {
 		created = rpc.callTool("flashflow_create_production", map[string]any{"production": orders.Production{ID: productionID, Name: "E2E", ReferenceID: material.Material.ID, Scenes: []orders.Scene{
 			{ID: "first", Name: "Gancho", ImagePrompt: "Synthetic image prompt", VideoPrompt: "Synthetic video prompt"},
@@ -155,7 +161,7 @@ func runProductionDownloads(t *testing.T, panel bool) {
 			t.Fatal(err)
 		}
 		if snapshot.Status == "completed" {
-			if len(snapshot.Files) != 3 || snapshot.ExpectedDownloads != 3 {
+			if len(snapshot.Files) != expected || snapshot.ExpectedDownloads != expected {
 				t.Fatal(snapshot)
 			}
 			for _, file := range snapshot.Files {
@@ -191,11 +197,11 @@ func runProductionDownloads(t *testing.T, panel bool) {
 		t.Fatal(err)
 	}
 	var videos []map[string]any
-	if err := client.GetJSON(ctx, "/manage/videos", &videos); err != nil || len(videos) != 3 {
+	if err := client.GetJSON(ctx, "/manage/videos", &videos); err != nil || len(videos) != expected {
 		t.Fatal("restart lost outputs", videos, err)
 	}
 	var count int
-	if err := database.QueryRow("SELECT COUNT(*) FROM queue_tasks").Scan(&count); err != nil || count != 3 {
+	if err := database.QueryRow("SELECT COUNT(*) FROM queue_tasks").Scan(&count); err != nil || count != expected {
 		t.Fatal("restart duplicated tasks", count, err)
 	}
 

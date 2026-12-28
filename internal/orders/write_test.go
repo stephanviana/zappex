@@ -85,7 +85,7 @@ func TestCreateIdempotentGetCancelAndClearCycleRestart(t *testing.T) {
 	if created.Number != 1 || created.Cycle != 0 || !created.Clearable || len(created.Materials) != 2 {
 		t.Fatalf("unexpected created order: %#v", created)
 	}
-	if created.PreparationMode != AgentPreparation || created.ProductItems[0].Groups[0].ImageSources != nil {
+	if created.PreparationMode != FlexiblePreparation || created.ProductItems[0].Groups[0].ImageSources != nil {
 		t.Fatalf("expected agent-authored image planning: %#v", created.ProductItems[0].Groups[0])
 	}
 

@@ -67,12 +67,14 @@ FLASHFLOW_DEV_API_PORT permite coexistir com outra instância em loopback.
 Reinícios de teste usam restart.request da própria sessão; não editar fontes
 compartilhadas para reiniciar uma instância de validação.
 
-Novos pedidos cadastrados no painel usam preparationMode=agent-scenes/1.
+Novos pedidos cadastrados no painel usam preparationMode=agent-scenes/2.
+Pedidos existentes agent-scenes/1 mantêm seu contrato de três cenas com fala.
 O catálogo lê formatos/<id>.md por nome e primeiro título. A reserva captura
 base.md e os formatos selecionados no SQLite em creative_snapshots, sem
-metadados ou histórico na pasta editável. O agente fornece scenes hook/body/cta
-com copy e videoPrompt finais e imagePrompt ou reuseImageFrom. Clonagem mantém
-materialId, mode, analysis e transcript em preserve-copy. Não renderizar
+metadados ou histórico na pasta editável. O agente fornece entre 1 e 18 scenes por variação, conforme o Markdown, com
+id, name, videoPrompt final, copy opcional e imagePrompt ou reuseImageFrom.
+Clonagem mantém materialId, mode e analysis. Preserve-copy usa sceneTranscript
+com id e copy por cena, inclusive sem fala; agent-scenes/1 mantém transcript. Não renderizar
 prompts desse contrato nem converter pedidos existentes automaticamente.
 
 ## Desenvolvimento e preservação

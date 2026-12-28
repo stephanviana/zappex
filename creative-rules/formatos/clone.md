@@ -18,9 +18,12 @@ escolhido pelo usuário nem o `materialId` do vídeo.
 
 ## Manter copy original e mudar cenário e avatar
 
-No modo `preserve-copy`, confira toda a fala no áudio do MP4 e registre-a em
-`cloneVideo.transcript.hook`, `.body` e `.cta`, respeitando a ordem original.
-Divida a transcrição entre os três takes sem acrescentar, omitir, resumir,
+No modo `preserve-copy`, confira toda a fala no áudio do MP4.
+Em pedidos `agent-scenes/2`, registre `cloneVideo.sceneTranscript` com id e copy
+para cada cena, na ordem original. Use copy vazia nas cenas sem fala.
+Em pedidos `agent-scenes/1`, mantenha `cloneVideo.transcript.hook`, `.body`
+e `.cta` e a estrutura original de três takes.
+Divida a transcrição entre os takes sem acrescentar, omitir, resumir,
 substituir palavras, corrigir expressões ou trocar nomes, números e ofertas.
 Copie cada trecho exatamente para o campo correspondente de `copy`. A fala
 preservada tem prioridade sobre orientações editoriais de reescrita da base.
@@ -39,7 +42,7 @@ reproduzir a identidade ou a voz da pessoa do vídeo. A ferramenta preserva o
 texto e gera um novo vídeo; não reutiliza a gravação de áudio do MP4.
 
 Em `cloneVideo.analysis`, registre a conferência do áudio, a divisão em takes e
-as mudanças visuais. Se a fala não couber em três takes com a duração suportada,
+as mudanças visuais. Se a fala não couber nos takes planejados com a duração suportada,
 não reescreva nem acelere artificialmente para ajustar. Informe a limitação e
 peça uma referência compatível ou orientação sobre a duração antes de publicar.
 Confira a compatibilidade da copy com o produto e a oferta atuais; divergências
@@ -78,8 +81,7 @@ A extração segue esta sequência:
 Identifique os blocos, sua função e a ordem real: como prende atenção, introduz
 o produto, encadeia argumentos e leva à ação, quando houver. Não forçar a
 referência a conter gancho, desenvolvimento e CTA se essa não for sua organização.
-Os três takes do executor são uma adaptação posterior, não cenas presumidas do
-vídeo de origem.
+A divisão em takes segue a referência analisada e o contrato do pedido.
 
 ### B. Mapeamento frase por frase
 
@@ -232,7 +234,8 @@ pessoas e associe cada take à composição necessária. Registre a análise e a
 associação em `cloneVideo.analysis`; a quantidade de imagens resulta dessa
 análise, sem impor uma imagem contínua ou o par fixo Gancho/Body.
 
-Preencha scenes com os IDs hook, body e cta. Cada take que precisa de uma
+Defina em scenes os IDs, nomes e a ordem conforme a análise. Em pedidos antigos
+agent-scenes/1, preserve os IDs hook, body e cta. Cada take que precisa de uma
 imagem própria recebe imagePrompt. Takes que compartilham uma composição usam
 reuseImageFrom apontando diretamente ao take gerador original da mesma variação.
 Registre a associação em cloneVideo.analysis. Não envie scenePlan nem campos

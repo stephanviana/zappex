@@ -22,7 +22,7 @@ type CatalogueEntry struct {
 	Format  string `json:"format"`
 	Label   string `json:"label"`
 	Path    string `json:"path"`
-	Videos  int    `json:"videos"`
+	Videos  int    `json:"videos,omitempty"`
 }
 
 type Status struct {

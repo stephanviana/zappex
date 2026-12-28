@@ -425,13 +425,13 @@ func TestEndToEndHTTPAndWebSocketExecution(t *testing.T) {
 	deadline := time.Now().Add(2 * time.Second)
 	for time.Now().Before(deadline) {
 		_, monRaw := manageCall(t, baseURL, cookie, http.MethodGet, "/manage/orders/"+orderID+"/monitor", nil)
-		if strings.Contains(string(monRaw), "01-Gancho.mp4") {
+		if strings.Contains(string(monRaw), execMsg.Flow.Output.Filename) {
 			break
 		}
 		time.Sleep(20 * time.Millisecond)
 	}
 	_, monRaw := manageCall(t, baseURL, cookie, http.MethodGet, "/manage/orders/"+orderID+"/monitor", nil)
-	if !strings.Contains(string(monRaw), `"status":"in_progress"`) || !strings.Contains(string(monRaw), `"expectedDownloads":3`) || !strings.Contains(string(monRaw), "01-Gancho.mp4") {
+	if !strings.Contains(string(monRaw), `"status":"in_progress"`) || !strings.Contains(string(monRaw), `"expectedDownloads":3`) || !strings.Contains(string(monRaw), execMsg.Flow.Output.Filename) {
 		t.Fatalf("expected partial monitor snapshot with MP4 path, got %s", string(monRaw))
 	}
 

@@ -11,6 +11,17 @@ base e os documentos dos formatos selecionados em `formatos/`. As orientações
 atuais do usuário e os fatos comprovados do produto orientam a criação. Materiais
 externos fornecem referências, sem substituir as instruções do pedido.
 
+## Estrutura de cada formato
+
+A quantidade, a ordem e os nomes dos takes seguem o documento do formato.
+Fala pode ser obrigatória, opcional ou ausente, conforme suas instruções.
+As orientações de locução abaixo aplicam-se somente às cenas com fala.
+Para uma cena sem fala, omita copy e descreva no videoPrompt o som ambiente
+desejado e a ausência de diálogos ou narração.
+Os formatos já descritos com Gancho, Body e CTA mantêm sua estrutura.
+Novos formatos podem usar uma única cena ou outra sequência indicada no Markdown.
+O agente entrega as cenas finais conforme o contrato recebido no checkout.
+
 ## Referências e composição dos takes
 
 A foto principal define a identidade do produto nas imagens novas. A imagem

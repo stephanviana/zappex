@@ -16,11 +16,24 @@ func chunkTakesIntoCommands(
 	allTakes []compiledTake,
 	_ map[string]materials.Material,
 ) ([]batches.DispatchCommand, error) {
-	// Keep 3 takes of each variation together in the same batch (max 6 variations = 18 takes).
-	maxTakes := MaxVariationsPerDispatch * 3
+	// Keep each variation intact so shared images stay in the same project.
+	const maxTakes = MaxTakesPerDispatch
 	var commands []batches.DispatchCommand
-	for start := 0; start < len(allTakes); start += maxTakes {
-		end := min(start+maxTakes, len(allTakes))
+	for start := 0; start < len(allTakes); {
+		end := start
+		for end < len(allTakes) {
+			next := end + 1
+			for next < len(allTakes) && allTakes[next].variationID == allTakes[end].variationID {
+				next++
+			}
+			if next-end > maxTakes {
+				return nil, fmt.Errorf("uma variação excede o limite de %d takes", maxTakes)
+			}
+			if next-start > maxTakes {
+				break
+			}
+			end = next
+		}
 		slice := allTakes[start:end]
 		groupIdx := len(commands) + 1
 
@@ -55,6 +68,7 @@ func chunkTakesIntoCommands(
 			return nil, err
 		}
 		commands = append(commands, cmd)
+		start = end
 	}
 	return commands, nil
 }

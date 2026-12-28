@@ -9,8 +9,8 @@ const (
 	LeaseTTLMs int64 = 30 * 60 * 1000
 	// AuthTTLMs is the 24-hour authorization window matching dispatchCommandSchema.
 	AuthTTLMs int64 = 86_400_000
-	// MaxVariationsPerDispatch caps takes at 18 (<=20 limit) per Flow project batch.
-	MaxVariationsPerDispatch = 6
+	// MaxTakesPerDispatch is a technical limit per Flow project batch.
+	MaxTakesPerDispatch = 18
 )
 
 // VariationPlanItem describes one expected creative variation within a product order.
@@ -57,14 +57,20 @@ type CloneScenePlan struct {
 }
 
 // CloneVideoPlan captures audio transcript, analysis, scene plan, and directions for clone format.
+type SceneTranscript struct {
+	ID   string `json:"id"`
+	Copy string `json:"copy"`
+}
+
 type CloneVideoPlan struct {
-	ImageStrategy string          `json:"imageStrategy,omitempty"`
-	MaterialID    string          `json:"materialId"`
-	Mode          string          `json:"mode"`
-	ScenePlan     *CloneScenePlan `json:"scenePlan,omitempty"`
-	Transcript    *TakeCopy       `json:"transcript,omitempty"`
-	Analysis      string          `json:"analysis"`
-	Directions    TakeCopy        `json:"directions"`
+	SceneTranscript []SceneTranscript `json:"sceneTranscript,omitempty"`
+	ImageStrategy   string            `json:"imageStrategy,omitempty"`
+	MaterialID      string            `json:"materialId"`
+	Mode            string            `json:"mode"`
+	ScenePlan       *CloneScenePlan   `json:"scenePlan,omitempty"`
+	Transcript      *TakeCopy         `json:"transcript,omitempty"`
+	Analysis        string            `json:"analysis"`
+	Directions      TakeCopy          `json:"directions"`
 }
 
 // PreparedVariation is the authored creative payload for one video variation.

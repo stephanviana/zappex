@@ -111,6 +111,19 @@ autorização específica no chat. Uma revisão ou recuperação não repete ger
 anteriores. `flashflow_browser_recover_download` consome uma autorização de
 recuperação existente e baixa somente o vídeo já registrado.
 
+### Formatos com cenas livres
+
+Novos pedidos do painel usam `agent-scenes/2`. A biblioteca Markdown orienta
+o agente sobre quantidade, ordem das cenas e presença de fala. Cada variação
+aceita de 1 a 18 cenas. É possível preparar um único take sem copy.
+No cadastro, a quantidade representa variações. O total de takes e imagens
+é calculado a partir das cenas finais na publicação.
+
+Pedidos anteriores `agent-scenes/1` mantêm seus três takes com fala.
+Na clonagem `preserve-copy`, a transcrição por cena protege também trechos sem
+fala. A revisão aceita copy vazia e mantém as verificações da imagem e dos recibos.
+Veja o [contrato de preparação](docs/preparacao-pelo-agente.md).
+
 O painel registra o próprio executável do FlashFlow (`--mcp`) no Antigravity ou
 Codex somente quando o usuário aciona a instalação e o aplicativo compilado
 está disponível. Preserva os demais servidores e não cria backups por padrão.

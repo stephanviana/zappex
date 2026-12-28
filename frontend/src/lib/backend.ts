@@ -127,7 +127,7 @@ export interface FormatCatalogueEntry {
   format: string;
   label: string;
   path: string;
-  videos: number;
+  videos?: number;
 }
 
 export interface LibraryStatus {

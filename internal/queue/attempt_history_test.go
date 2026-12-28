@@ -11,6 +11,10 @@ import (
 )
 
 func TestRevisionPreservesInputAndAttemptHistory(t *testing.T) {
+	t.Run("speech", func(t *testing.T) { testRevisionHistory(t, false) })
+	t.Run("silent", func(t *testing.T) { testRevisionHistory(t, true) })
+}
+func testRevisionHistory(t *testing.T, silent bool) {
 	ctx := context.Background()
 	path := filepath.Join(t.TempDir(), "app.sqlite")
 	clientID, batchID := seedClientBatchAndQueueControl(t, path)
@@ -28,6 +32,10 @@ func TestRevisionPreservesInputAndAttemptHistory(t *testing.T) {
 	transport := &fakeTransport{connected: map[string]string{clientID: "conn-1"}}
 	engine := NewEngine(q, transport)
 	initial := sampleTask(batchID, projectID, uuid.NewString(), "")
+	if silent {
+		initial.Original.Copy = ""
+		initial.Original.VideoPrompt = "Som ambiente sem narração"
+	}
 	tasks, err := mutations.EnqueueApproved(ctx, clientID, uuid.NewString(), []TaskInput{initial}, 1000)
 	if err != nil {
 		t.Fatal(err)
@@ -58,6 +66,11 @@ func TestRevisionPreservesInputAndAttemptHistory(t *testing.T) {
 	content.Copy = "Nova fala"
 	content.VideoPrompt = "Direção revisada. Nova fala"
 	content.ImagePrompt = ""
+	if silent {
+		content.Copy = ""
+		content.VideoPrompt = "Plano fixo sem diálogos"
+	}
+	expectedCopy := content.Copy
 	revision, err := store.Prepare(ctx, id, TakeRevisionSubmission{RequestID: uuid.NewString(), ExpectedRevision: failed.Revision, Content: &content}, true, false, 1500)
 	if err != nil {
 		t.Fatal(err)
@@ -74,20 +87,20 @@ func TestRevisionPreservesInputAndAttemptHistory(t *testing.T) {
 		t.Fatal("original input changed")
 	}
 	revised, err := q.GetTask(ctx, id)
-	if err != nil || revised.Input.Original.Copy != "Nova fala" || revised.Input.Flow.Approval.ImageGenerations != 0 {
+	if err != nil || revised.Input.Original.Copy != expectedCopy || revised.Input.Flow.Approval.ImageGenerations != 0 {
 		t.Fatal(revised, err)
 	}
 	if err := engine.Tick(ctx, 1600); err != nil {
 		t.Fatal(err)
 	}
-	if len(transport.sent) != 2 || transport.sent[1].Original.Copy != "Nova fala" || transport.sent[1].SourceImage == nil {
+	if len(transport.sent) != 2 || transport.sent[1].Original.Copy != expectedCopy || transport.sent[1].SourceImage == nil {
 		t.Fatal(transport.sent)
 	}
 	history, err := q.ListAttempts(ctx, id)
 	if err != nil || len(history) != 2 {
 		t.Fatal(history, err)
 	}
-	if history[0].Input == nil || history[0].Input.Original.Copy != initial.Original.Copy || history[1].Input.Original.Copy != "Nova fala" {
+	if history[0].Input == nil || history[0].Input.Original.Copy != initial.Original.Copy || history[1].Input.Original.Copy != expectedCopy {
 		t.Fatal(history)
 	}
 	if _, err := database.Exec("UPDATE queue_input_versions SET input='{}' WHERE task_id=?", id); err == nil {

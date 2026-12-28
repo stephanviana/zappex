@@ -1,6 +1,6 @@
 # Preparação de pedidos com Markdown e cenas prontas
 
-Novos pedidos do painel usam preparationMode=agent-scenes/1. O usuário cria um
+Novos pedidos do painel usam preparationMode=agent-scenes/2. O usuário cria um
 formato escrevendo um único Markdown e o agente entrega os textos exatos que o
 FlashFlow enviará ao Flow. Pedidos existentes preservam seus contratos.
 
@@ -16,6 +16,37 @@ Novos pedidos compartilham a validação de cenas com a produção direta e mant
 o ciclo de cadastro, reserva e publicação do painel. O compilador de templates
 foi removido. Capturas e manifestos históricos continuam disponíveis para leitura.
 Preparações antigas sem manifesto executável exigem cadastrar um novo pedido.
+
+## Cenas e fala definidas pelo formato
+
+O Markdown orienta o agente sobre quantidade, nomes, ordem, imagens e fala.
+O motor aceita entre 1 e 18 cenas por variação como limite técnico.
+O catálogo não atribui uma quantidade fixa a cada formato. O preparo congela as
+cenas finais e calcula o total exato de imagens e vídeos a executar.
+
+Cada cena contém id único, name, videoPrompt e imagePrompt ou reuseImageFrom.
+Copy é opcional. Quando presente, precisa aparecer literalmente no videoPrompt.
+Omitir copy indica ausência de fala no plano. O prompt deve explicitar o áudio
+desejado, pois a qualidade do resultado depende do gerador.
+Revisões também aceitam copy vazia e preservam a imagem confirmada.
+
+Os pedidos existentes com agent-scenes/1 preservam hook, body e cta com fala.
+O sistema não migra seus dados. A clonagem preserve-copy em agent-scenes/2 usa
+cloneVideo.sceneTranscript com id e copy por cena, inclusive sem fala.
+As falas ficam protegidas entre variações e revisões.
+
+Por exemplo, um formato pessoal pode conter apenas Markdown livre.
+
+```markdown
+# Produto Cinemático
+
+Crie uma única cena chamada Produto, com uma imagem nova.
+Mostre o produto em movimento suave sobre a bancada.
+Use som ambiente, sem falas ou narração.
+```
+
+O agente converte essas instruções para uma cena final no preparo.
+O aplicativo não interpreta campos, títulos ou templates desse documento.
 
 ## Da escolha do formato ao download
 
@@ -53,7 +84,7 @@ Preparações antigas sem manifesto executável exigem cadastrar um novo pedido.
 
 Em `formatos/full-pov.md`, o usuário pode escrever em linguagem natural que os
 três takes começam na mesma foto, com voz fora da câmera. O agente traduz essa
-orientação em três cenas com IDs fixos para o pedido do painel.
+orientação em três cenas, identificadas neste formato como hook, body e cta.
 
 | Cena   | Imagem inicial                      | Conteúdo enviado pelo agente           |
 | ------ | ----------------------------------- | -------------------------------------- |
@@ -73,11 +104,11 @@ app contabiliza as gerações do plano e vincula o orçamento à autorização.
   anteriores continuam usando seus contratos. A presença ou ausência de um
   JSON no disco não deve mudar o significado de um pedido existente.
 - Manter produtos e variações em `flashflow_publish`. Cada variação nova leva
-  uma lista `scenes` com `id`, `copy`, `videoPrompt` e exatamente um entre
+  uma lista `scenes` com `id`, `name`, `videoPrompt`, `copy` opcional e exatamente um entre
   `imagePrompt` e `reuseImageFrom`. A referência aponta diretamente para um
   gerador anterior da mesma variação. O servidor define os IDs de execução,
   nomes dos arquivos e vínculos com os materiais a partir do pedido.
-- Conferir cobertura exata dos produtos e variações, ordem dos três takes,
+- Conferir cobertura exata dos produtos e variações, ordem e quantidade das cenas previstas pelo formato,
   fala literal no prompt, limites de tamanho e campos pendentes. Preservar o
   vínculo do MP4, a análise e a transcrição conferida de `preserve-copy`,
   inclusive nas revisões e entre variações do mesmo vídeo no produto.

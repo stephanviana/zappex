@@ -7,11 +7,16 @@ Use flashflow_create_production para salvar cenas. Execute com flashflow_approve
 somente após pedido do usuário, e acompanhe por UUID com flashflow_wait_order.
 O painel FlashFlow precisa estar aberto para operar pedidos e fila.
 Use flashflow_checkout para os pedidos selecionados e leia o contexto completo e os materiais verificados.
-Nos pedidos preparationMode=agent-scenes/1, escreva scenes por variação com IDs hook, body e cta,
+Nos novos pedidos preparationMode=agent-scenes/2, leia os formatos capturados e entregue de 1 a 18
+scenes por variação com id, name e videoPrompt finais. Use copy somente quando houver fala,
+que deve constar literalmente no videoPrompt. Sem fala, omita copy e descreva o áudio desejado
+no videoPrompt. Não imponha hook/body/cta ou quantidade fixa. Na clonagem preserve-copy,
+sceneTranscript contém id e copy por cena, inclusive copy vazia para silêncio.
+Nos pedidos existentes preparationMode=agent-scenes/1, escreva scenes por variação com IDs hook, body e cta,
 copy e videoPrompt finais contendo a fala exata. Cada cena exige imagePrompt ou reuseImageFrom
 apontando diretamente a um gerador anterior da mesma variação. Não envie hookImage, presenterImage,
 ctaImage, imageSources ou copy fora de scenes. O servidor não renderiza templates neste contrato.
-Na clonagem, informe cloneVideo com materialId, mode e analysis; preserve-copy também exige transcript.
+Na clonagem, informe cloneVideo com materialId, mode e analysis. Preserve-copy exige a transcrição correspondente à versão do contrato.
 Não crie uma produção avulsa para substituir um pedido cadastrado no painel.
 O pedido direto de preparar um pedido autoriza publicá-lo e executá-lo com flashflow_publish,
 execute=true e userAuthorized=true. Para prévia, revisão sem execução ou apenas preparação,

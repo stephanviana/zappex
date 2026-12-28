@@ -35,7 +35,7 @@ func registerTakeAndRevisionTools(srv *StdioServer, api *AgentClient) {
 			"requestId":        map[string]any{"type": "string"},
 			"expectedRevision": map[string]any{"type": "integer", "minimum": 0},
 			"content": schemaObject([]string{"copy", "videoPrompt", "reason"}, map[string]any{
-				"copy": map[string]any{"type": "string"}, "videoPrompt": map[string]any{"type": "string"}, "reason": map[string]any{"type": "string"},
+				"copy": map[string]any{"type": "string", "description": "Fala exata. Use string vazia para uma cena sem fala."}, "videoPrompt": map[string]any{"type": "string"}, "reason": map[string]any{"type": "string"},
 			}),
 			"execute":        map[string]any{"type": "boolean"},
 			"userAuthorized": map[string]any{"type": "boolean"},

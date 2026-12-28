@@ -60,7 +60,7 @@ func (s *Server) handleOrdersCreate(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	cat, err := s.libStore.OrderFormats()
-	draft.PreparationMode = orders.AgentPreparation
+	draft.PreparationMode = orders.FlexiblePreparation
 	if err != nil {
 		writeError(w, security.BadRequest(err.Error()))
 		return

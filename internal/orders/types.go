@@ -61,6 +61,11 @@ type OrderProduct struct {
 }
 
 const AgentPreparation = "agent-scenes/1"
+const FlexiblePreparation = "agent-scenes/2"
+
+func IsScenePreparation(mode string) bool {
+	return mode == AgentPreparation || mode == FlexiblePreparation
+}
 
 type OrderDraft struct {
 	PreparationMode string         `json:"preparationMode,omitempty"`

@@ -5,7 +5,7 @@ finais ao motor Go. O aplicativo persiste o plano antes de receber autorização
 de execução. A fila conserva os recibos do Chrome e os arquivos confirmados.
 
 Novos pedidos do painel usam [preparação pelo agente](preparacao-pelo-agente.md)
-com três cenas por variação e captura dos MDs no SQLite. O motor recebe
+com 1 a 18 cenas por variação, fala opcional e captura dos MDs no SQLite. O motor recebe
 prompts completos e não renderiza templates.
 
 ```mermaid

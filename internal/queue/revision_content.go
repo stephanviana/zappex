@@ -21,10 +21,10 @@ func revisionContent(ctx context.Context, db *sql.DB, task TaskRecord, sub TakeR
 		return content, security.BadRequest("Revisão não altera o prompt de imagem.")
 	}
 	content.ImagePrompt = task.Input.Original.ImagePrompt
-	if strings.Contains(content.VideoPrompt, "{{") || strings.Contains(content.VideoPrompt, "[INSERIR") || strings.TrimSpace(content.Copy) == "" || strings.TrimSpace(content.Reason) == "" ||
+	if strings.Contains(content.VideoPrompt, "{{") || strings.Contains(content.VideoPrompt, "[INSERIR") || strings.TrimSpace(content.VideoPrompt) == "" || strings.TrimSpace(content.Reason) == "" ||
 		len(utf16.Encode([]rune(content.Copy))) > 4096 || len(utf16.Encode([]rune(content.VideoPrompt))) > 4096 || len([]rune(content.Reason)) > 1000 ||
 		!strings.Contains(content.VideoPrompt, content.Copy) {
-		return content, security.BadRequest("Informe fala, motivo e prompt contendo exatamente a fala, dentro dos limites.")
+		return content, security.BadRequest("Informe motivo e prompt final, contendo exatamente a fala quando houver, dentro dos limites.")
 	}
 	if task.Input.Flow != nil && task.Input.Flow.Output != nil {
 		var protected int

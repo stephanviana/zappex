@@ -33,7 +33,8 @@ export function ProductFormats({
         <div>
           <h4 className="text-sm font-bold">Criação dos vídeos</h4>
           <p className="text-xs text-muted-foreground">
-            Cada variação contém gancho, body e CTA.
+            As cenas e a fala seguem as instruções do formato. O total de takes
+            será definido no preparo.
           </p>
         </div>
         <Button

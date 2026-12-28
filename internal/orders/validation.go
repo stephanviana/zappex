@@ -57,9 +57,9 @@ func ValidateAndNormalizeDraft(draft OrderDraft, catalogue []library.CatalogueEn
 	}
 
 	if draft.PreparationMode == "" {
-		draft.PreparationMode = AgentPreparation
+		draft.PreparationMode = FlexiblePreparation
 	}
-	if draft.PreparationMode != AgentPreparation {
+	if !IsScenePreparation(draft.PreparationMode) {
 		return OrderDraft{}, fmt.Errorf("modalidade de preparação desconhecida")
 	}
 	byFormat := make(map[string]library.CatalogueEntry, len(catalogue))

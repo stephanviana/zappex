@@ -57,7 +57,7 @@ func Claim(ctx context.Context, dbPath string, libStore *library.Store, idOrNumb
 		return ClaimResult{}, security.Conflict("O pedido não pode ser reservado no estado atual: " + orderRow.State)
 	}
 
-	if order.PreparationMode == AgentPreparation {
+	if IsScenePreparation(order.PreparationMode) {
 		raw, err := MarshalCompactJSON(capture.Files)
 		if err != nil {
 			return ClaimResult{}, err

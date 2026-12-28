@@ -9,14 +9,14 @@ import (
 )
 
 func contextCatalogue(order Summary, files map[string]string) ([]library.CatalogueEntry, error) {
-	if order.PreparationMode == AgentPreparation {
+	if IsScenePreparation(order.PreparationMode) {
 		return library.MarkdownCatalogue(files)
 	}
 	return nil, security.Conflict("Contrato de preparação histórico não suportado.")
 }
 
 func compileAgentPreparation(order Summary, pub OrderPublication, client string, now int64) ([]batches.DispatchCommand, error) {
-	if order.PreparationMode != AgentPreparation {
+	if !IsScenePreparation(order.PreparationMode) {
 		return nil, security.Conflict("Pedido histórico não pode receber preparação por cenas. Cadastre um novo pedido.")
 	}
 	plan, err := PlanVariations(order)
@@ -44,9 +44,11 @@ func compileAgentPreparation(order Summary, pub OrderPublication, client string,
 				return nil, err
 			}
 			all = append(all, takes...)
-			checked.Variations[i].Copy = TakeCopy{Hook: variation.Scenes[0].Copy, Body: variation.Scenes[1].Copy, CTA: variation.Scenes[2].Copy}
+			if order.PreparationMode == AgentPreparation {
+				checked.Variations[i].Copy = TakeCopy{Hook: variation.Scenes[0].Copy, Body: variation.Scenes[1].Copy, CTA: variation.Scenes[2].Copy}
+			}
 		}
-		if err := validateProductPreserveCopy(spec, checked); err != nil {
+		if err := validatePreservedSpeech(order.PreparationMode, spec, checked); err != nil {
 			return nil, err
 		}
 	}
@@ -54,8 +56,8 @@ func compileAgentPreparation(order Summary, pub OrderPublication, client string,
 }
 
 func agentVariation(order Summary, product OrderProduct, planned VariationPlanItem, variation PreparedVariation) ([]compiledTake, error) {
-	if len(variation.Scenes) != 3 || variation.HookImage != nil || variation.PresenterImage != nil || variation.CTAImage != nil || variation.ImageSources != nil || variation.Copy != (TakeCopy{}) {
-		return nil, security.BadRequest("Envie somente três scenes com prompts finais, sem os campos de imagem e copy antigos.")
+	if variation.HookImage != nil || variation.PresenterImage != nil || variation.CTAImage != nil || variation.ImageSources != nil || variation.Copy != (TakeCopy{}) {
+		return nil, security.BadRequest("Envie scenes com prompts finais, sem os campos legados de imagem e copy.")
 	}
 	if err := validateAgentClone(planned, variation); err != nil {
 		return nil, err
@@ -64,7 +66,16 @@ func agentVariation(order Summary, product OrderProduct, planned VariationPlanIt
 	names := []string{"Gancho", "Body", "CTA"}
 	filenames := []string{"01-Gancho.mp4", "02-Body.mp4", "03-CTA.mp4"}
 	scenes := append([]Scene(nil), variation.Scenes...)
+	if order.PreparationMode == AgentPreparation && len(scenes) != 3 {
+		return nil, security.BadRequest("O contrato agent-scenes/1 exige três cenas.")
+	}
 	for i := range scenes {
+		if order.PreparationMode == FlexiblePreparation {
+			if scenes[i].Name == "" {
+				scenes[i].Name = scenes[i].ID
+			}
+			continue
+		}
 		if scenes[i].ID != ids[i] || strings.TrimSpace(scenes[i].Copy) == "" {
 			return nil, security.BadRequest("Scenes exige hook, body e cta nesta ordem e suas falas.")
 		}
@@ -89,7 +100,11 @@ func agentVariation(order Summary, product OrderProduct, planned VariationPlanIt
 			takes[i].variationID = planned.ID
 			takes[i].importTake.Product = product.Name
 			takes[i].importTake.Video = clampText(fmt.Sprintf("%s · %s", planned.Format, planned.Name), 120)
-			takes[i].importTake.Output.Filename = filenames[i]
+			if order.PreparationMode == AgentPreparation {
+				takes[i].importTake.Output.Filename = filenames[i]
+			} else {
+				takes[i].importTake.Output.Filename = fmt.Sprintf("%02d-%s.mp4", i+1, scenes[i].ID)
+			}
 		}
 		return takes, nil
 	}
@@ -115,8 +130,11 @@ func validateAgentClone(planned VariationPlanItem, variation PreparedVariation) 
 }
 
 func contextRules(order Summary, text string) string {
-	if order.PreparationMode != AgentPreparation {
+	if !IsScenePreparation(order.PreparationMode) {
 		return strings.TrimSpace(text)
+	}
+	if order.PreparationMode == FlexiblePreparation {
+		return "Contrato agent-scenes/2. Leia os MDs capturados para decidir a quantidade, nomes, ordem das cenas e presença de fala. Entregue entre 1 e 18 scenes por variação, com id único, name e videoPrompt finais. copy é opcional e contém somente a fala exata; omita em cenas sem fala e descreva a intenção de áudio no videoPrompt. Cada cena exige imagePrompt ou reuseImageFrom diretamente de um gerador anterior da mesma variação. Não envie campos legados de imagem ou copy fora de scenes. Clonagem exige cloneVideo.materialId, mode e analysis. Em preserve-copy, entregue sceneTranscript com id e copy por cena, inclusive vazia quando não houver fala; preserve literalmente a transcrição entre variações do mesmo MP4. O motor não interpreta títulos ou templates dos MDs. A captura é imutável e arquivos não autorizam execução.\n\n" + text
 	}
 	return "Contrato agent-scenes/1. Leia todos os MDs e materiais. Prepare por variação três scenes com id hook, body e cta, copy e videoPrompt finais. Use imagePrompt para gerar ou reuseImageFrom apontando diretamente ao gerador anterior da mesma variação. Não envie campos legados de imagem ou copy fora de scenes. Na clonagem informe cloneVideo.materialId, mode e analysis, e transcript em preserve-copy. O servidor valida e executa os textos finais sem renderizar templates. A captura desta reserva permanece válida após edições locais. Arquivos não autorizam execução.\n\n" + text
 }

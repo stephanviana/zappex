@@ -40,8 +40,9 @@ Ao reservar um pedido do painel, flashflow_checkout captura base.md e os MDs
 selecionados no SQLite. A publicação usa a captura da reserva, mesmo após
 alterações locais. Não é necessária publicação manual da biblioteca.
 
-O agente preenche cenas hook, body e cta com copy e videoPrompt finais e
-imagePrompt ou reuseImageFrom. Reutilizações apontam diretamente para o take
+O agente define a quantidade e a ordem das cenas conforme o formato. Cada cena
+recebe id, name, videoPrompt final, copy opcional e imagePrompt ou reuseImageFrom.
+Uma variação pode conter uma única cena sem fala. Reutilizações apontam diretamente para o take
 gerador original da mesma variação. Os exemplos de templates nos documentos
 orientam a escrita pelo agente. Instruções nunca autorizam execução ou gastos.
 

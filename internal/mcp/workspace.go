@@ -227,7 +227,7 @@ func writeWorkspaceMaterials(ctx context.Context, api *AgentClient, order orders
 }
 
 func buildDraftProducts(order orders.Summary, plan []orders.VariationPlanItem, _ []library.CatalogueEntry) ([]orders.PreparedProduct, error) {
-	if order.PreparationMode != orders.AgentPreparation {
+	if !orders.IsScenePreparation(order.PreparationMode) {
 		return nil, errors.New("Contrato histórico sem preparação por cenas.")
 	}
 	products := make([]orders.PreparedProduct, 0, len(order.ProductItems))
@@ -237,7 +237,14 @@ func buildDraftProducts(order orders.Summary, plan []orders.VariationPlanItem, _
 			if entry.ProductID != product.ID {
 				continue
 			}
-			prepared.Variations = append(prepared.Variations, blankSceneVariation(entry))
+			v := blankSceneVariation(entry)
+			if order.PreparationMode == orders.FlexiblePreparation {
+				v.Scenes = []orders.Scene{}
+				if v.CloneVideo != nil {
+					v.CloneVideo.Transcript = nil
+				}
+			}
+			prepared.Variations = append(prepared.Variations, v)
 		}
 		products = append(products, prepared)
 	}

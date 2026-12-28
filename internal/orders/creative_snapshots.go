@@ -37,7 +37,7 @@ func CapturedRevision(ctx context.Context, dbPath string, store *library.Store, 
 }
 
 func preparationCapture(store *library.Store, order Summary) (library.Revision, error) {
-	if order.PreparationMode == AgentPreparation {
+	if IsScenePreparation(order.PreparationMode) {
 		var selected []string
 		for _, product := range order.ProductItems {
 			for _, group := range product.Groups {

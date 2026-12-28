@@ -223,6 +223,17 @@ func TestFlashFlowMCPStdioEndToEnd(t *testing.T) {
 		t.Fatalf("unexpected checkout result: %#v", chk)
 	}
 
+	var initialDraft orders.OrderPublication
+	draftBytes, err := os.ReadFile(chk.PreparationFile)
+	if err != nil || json.Unmarshal(draftBytes, &initialDraft) != nil {
+		t.Fatal(err)
+	}
+	if len(initialDraft.Products[0].Variations[0].Scenes) != 0 {
+		t.Fatal("draft imposed fixed scenes")
+	}
+	if chk.Order.PreparationMode != orders.FlexiblePreparation {
+		t.Fatal(chk.Order.PreparationMode)
+	}
 	if err := library.WriteDraft(source, map[string]string{"base.md": "Regras atualizadas"}); err != nil {
 		t.Fatal(err)
 	}
@@ -295,4 +306,5 @@ func TestFlashFlowMCPStdioEndToEnd(t *testing.T) {
 	if len(contents) != 1 {
 		t.Fatalf("expected library resource content, got %#v", contents)
 	}
+
 }

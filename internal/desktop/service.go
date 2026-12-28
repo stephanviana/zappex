@@ -105,7 +105,7 @@ func (s *Service) CreateOrder(draft orders.OrderDraft) (orders.Summary, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
 	catalogue, err := creativerules.Store(s.paths.LibraryDir).OrderFormats()
-	draft.PreparationMode = orders.AgentPreparation
+	draft.PreparationMode = orders.FlexiblePreparation
 	if err != nil {
 		return orders.Summary{}, err
 	}
