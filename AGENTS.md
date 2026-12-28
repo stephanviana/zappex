@@ -26,8 +26,10 @@ Comandos na raiz — `pnpm build:ui`, `pnpm lint`, `pnpm test`,
 `pnpm test` usa GTK 3 no Linux. Testes de navegador usam Chromium isolado e
 respostas sintéticas, sem validar integração real com Google Flow.
 
-Gerar executáveis de distribuição apenas mediante pedido explícito. Não criar
-instaladores nesta etapa. Quando autorizado, `pnpm build:win` compila
+Gerar executáveis e instaladores de distribuição apenas mediante pedido explícito.
+Quando autorizado, `pnpm build:win:installer` gera o instalador por usuário com
+NSIS portátil fixado e verificado, sem limpeza automática de dados ou legado.
+`pnpm build:win` compila
 `bin/flashflow.exe` com Go nativo, sem CGO.
 `pnpm dev:win` abre a ponte WSL/Windows, Vite/HMR e reinício após mudanças Go.
 `pnpm check:win`, `pnpm test:win:hmr` e `pnpm test:win:reload` validam uma sessão

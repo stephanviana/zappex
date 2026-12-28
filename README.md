@@ -217,6 +217,20 @@ A distribuição usa o subsistema gráfico do Windows para abrir sem terminal.
 Os modos CLI e MCP mantêm os canais de entrada e saída redirecionados; comandos
 interativos podem usar o console existente do processo pai.
 
+Quando solicitado, `pnpm build:win:installer` gera
+`release/FlashFlow-Setup-0.1.0.exe`, seu SHA-256 e o manifesto dos arquivos.
+O empacotamento usa NSIS 3.12 portátil, baixado para `.cache/installer-tools`
+com SHA-256 fixado, sem instalar ferramentas globais. Requer Windows ou WSL
+com interoperabilidade Windows. O instalador por usuário oferece atalhos,
+desinstalação e o pacote opcional Creative Rules ao lado do executável.
+Os atalhos usam um arquivo de ícone com nome derivado do conteúdo para evitar
+que o launcher do Windows mantenha a imagem de uma versão anterior em cache.
+A biblioteca editável em `~/.flashflow/biblioteca` permanece preservada;
+instalar as instruções nela usa `flashflow --seed DESTINO`, somente quando nova
+ou scaffold vazio. O desinstalador preserva os dados do usuário e arquivos
+adicionados à pasta de instalação. A remoção de instalações legadas é uma
+operação separada, com autorização explícita para os dados envolvidos.
+
 ## Limite da validação
 
 Os testes sintéticos verificam os contratos implementados. A aceitação do login,

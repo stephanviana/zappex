@@ -9,6 +9,7 @@
     "dev": "pnpm build:ui && FLASHFLOW_RULES_PACKAGE=\"${FLASHFLOW_RULES_PACKAGE:-./creative-rules}\" go run -tags gtk3 .",
     "dev:win": "pnpm build:ui && node scripts/dev-windows.mjs",
     "build:win": "pnpm build:ui && node scripts/build-windows.mjs",
+    "build:win:installer": "pnpm build:win && node scripts/build-installer-windows.mjs",
     "test": "pnpm build:ui && go test -tags gtk3 ./...",
     "test:browser": "pnpm build:ui && node validate-browser.mjs",
     "test:executor": "FLASHFLOW_BROWSER_TEST=1 go test -count=1 -v ./internal/flowexec -run TestNativeTakeInIsolatedChrome",
