@@ -82,7 +82,7 @@ O aplicativo não interpreta campos, títulos ou templates desse documento.
 
 ## Exemplo de uma variação Full POV
 
-Em `formatos/full-pov.md`, o usuário pode escrever em linguagem natural que os
+Em `formatos/pov.md`, o usuário pode escrever em linguagem natural que os
 três takes começam na mesma foto, com voz fora da câmera. O agente traduz essa
 orientação em três cenas, identificadas neste formato como hook, body e cta.
 

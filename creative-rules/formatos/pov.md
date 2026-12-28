@@ -1,70 +1,63 @@
-# POV + Vendedora
+# Full POV
 
 ## Objetivo e aplicação
 
-Abrir com uma demonstração próxima em primeira pessoa e continuar com uma
-vendedora apresentando o mesmo produto. Este documento rege o formato `pov`.
+Apresentar o produto em primeira pessoa nos três takes, com uma única mulher
+adulta demonstrando e falando fora de câmera. Este documento rege `pov`.
 
-## Imagens e takes
+## Imagem e takes
 
-- Gancho usa `scenes[hook].imagePrompt`, em POV estrito, com as mãos de uma única mulher adulta.
-- Body usa `scenes[body].imagePrompt`, com vendedora e produto em ambiente comercial
-  plausível. CTA reutiliza diretamente essa imagem e a mesma apresentadora.
-- O gancho usa o template POV e voz fora de câmera. Body e CTA usam o template
-  Vendedora e fala para a câmera, continuando o argumento.
+Prepare somente `scenes[hook].imagePrompt`. Body e CTA reutilizam diretamente a imagem do
+Gancho. Os três takes usam o template POV, a mesma demonstradora e a mesma voz.
+Cada take recomeça no frame compartilhado e desenvolve sua própria fala e gesto.
 
-## Composição POV do gancho
+## Pessoa, mãos e enquadramento
 
 Aplique a [continuidade das mãos](../base.md#continuidade-das-mãos-em-pov).
-A câmera é o olhar da demonstradora. Sua única mão esquerda e sua única mão
-direita entram pelo lado da câmera, sem ajudante ou pessoa oposta. Descreva
-atributos concretos e constantes de pele, dedos, unhas naturais e punhos visíveis.
-Mantenha anatomia adulta feminina, dedos proporcionais e pegada natural.
+A câmera corresponde ao olhar de uma única mulher. Apenas sua mão esquerda e
+sua mão direita entram pelas bordas inferiores do lado da câmera, com punhos
+e antebraços anatomicamente contínuos. Nenhuma pessoa do lado oposto apresenta
+ou recebe o produto.
 
-Produto fica central ou levemente deslocado, em escala humana, com descrição
-positiva de todas as partes, cores, extremidades fechadas e acessórios
-flexíveis dobrados rentes ao corpo, sobre fundo comercial discretamente
-desfocado com eventuais réplicas idênticas do mesmo `PRODUCT UNIT`. Uma mão
-sustenta o meio estrutural e a outra aponta ou toca suavemente uma superfície
-central aberta mantendo todas as extremidades visíveis no ar; se o produto
-exigir duas mãos, ambas sustentam o meio. Kit amplo permanece estável no
-balcão, com todo o perímetro livre de cobertura pelas mãos. Escolha a
-configuração final e não misture apoios.
+Descreva concretamente pele, dedos, unhas naturais e discretas e punhos das
+mangas quando visíveis. Esses atributos permanecem iguais na imagem e nos três
+vídeos. Não acrescente joias ou marcas para criar identidade. Mantenha os dois
+antebraços continuamente visíveis e ancorados nas bordas inferiores do lado da
+câmera, sem saída e reentrada ou oclusão que induza mãos extras no vídeo.
 
-A animação preserva esse mesmo par de mãos continuamente ancorado nas bordas
-inferiores esquerda e direita durante todo o take, sem saída e reentrada no
-quadro e mantendo as bordas superior e laterais livres. Uma única voz feminina
-vem da própria demonstradora fora do enquadramento. Não acrescentar rosto, boca,
-reflexo facial, lip-sync visível ou mãos/braços extras. Use gesto mínimo no
-mesmo lugar, sem passar o produto para alguém ou mudar a pegada repetidamente.
+Produto em primeiro plano e escala realista, central ou levemente deslocado,
+com descrição positiva de todo o perímetro, cores por peça, extremidades
+fechadas e acessórios flexíveis dobrados rentes ao corpo, sobre fundo comercial
+plausível e discretamente desfocado contendo eventuais réplicas idênticas do
+mesmo `PRODUCT UNIT`. Uma mão sustenta o meio estrutural e a outra toca ou
+aponta suavemente uma área central aberta mantendo todas as extremidades livres
+no ar; ambas podem sustentar pelo meio quando necessário. Kits amplos
+permanecem inteiros e estáveis no balcão com as duas mãos apoiadas ao lado do
+meio tocando ou apontando sem cobrir pontas nem cantos. Defina a configuração
+concreta de apoio no prompt.
 
-## Composição da vendedora
+## Movimento e áudio
 
-Uma mulher adulta, com aparência de atendente real, apresenta o produto com
-expressão amigável e confiante. Use roupa funcional de varejo escolhida da base
-(polo, camiseta funcional, camisa ou blusa simples, jaqueta leve, sobrecamisa
-ou uniforme discreto de atendimento), cor contextual e cenário comercial
-compatível com a categoria. Mantenha o estilo de roupa definido sem crachás,
-prendedores ou cordões/lanyards de identificação no Body e no CTA.
+Escolha um gesto simples e localizado por take e preserve estritamente o mesmo
+par de mãos continuamente ancorado nas bordas inferiores esquerda e direita. Não
+encadeie trocas de pegada, saída e reentrada das mãos, passagens entre pessoas
+ou revelações de áreas não documentadas. Mantenha câmera estável durante o
+contato e bordas superior e laterais desobstruídas, com oscilação natural
+mínima.
 
-Enquadre em plano médio ou médio-aberto na altura dos olhos e perspectiva de
-35–50 mm. Produto segurado firme pelo meio estrutural próximo ao tronco com
-braços relaxados ou apoiado em orientação estável diretamente no balcão fixo,
-com acessórios dobrados rentes ao corpo e todas as extremidades e cantos 100%
-livres no ar (mãos apoiadas ao lado no balcão). Kits grandes ficam no balcão,
-com cenário comercial contendo apenas réplicas idênticas do mesmo `PRODUCT UNIT`.
-Defina um único apoio. Preserve apresentadora, roupa, produto e cenário entre
-Body e CTA.
+A demonstradora fala fora de câmera em português brasileiro. Preserve timbre,
+estilo e distância aparente da voz nos três takes. Rosto, boca, lip-sync visível,
+coro, fala de ajudante, braços extras e pessoa ao fundo não pertencem à cena,
+inclusive em espelhos, vitrines ou telas.
 
 ## Revisão e regras positivas
 
-Confira a origem dos dois braços, estritamente um único par de mãos no gancho,
-apoio único estável, produto completo com todas as extremidades descritas e
-livres no ar, escala real e, em Body e CTA, uma única apresentadora com peito e
-pescoço limpos da roupa escolhida e continuidade completa. Descreva positivamente
-todos esses elementos no campo `prompt`, mantendo `negative_prompt` restrito à
-guarda abstrata da base (sem listar substantivos concretos como crachás ou mãos
-extras).
+Confira estritamente um único par de mãos com cinco dedos por mão, origem dos
+braços nos cantos inferiores do lado da câmera e identidade constante, além de
+unidade comercial completa, acessórios acomodados rentes ao corpo, apoio estável
+e todas as extremidades expostas no ar livre. Descreva positivamente todos esses
+elementos no campo `prompt` (sem listar mãos extras, rosto ou objetos concretos
+em `negative_prompt`, mantendo apenas a guarda abstrata da base).
 
 ## Regras compartilhadas
 

@@ -30,11 +30,11 @@ nesse frame, independentemente do último frame do vídeo anterior.
 
 | Formato | Imagens novas por variação | Composição e voz |
 | --- | --- | --- |
-| Cinco formatos de fábrica em equipe (`factory`, `factory-group`, `factory-truck`, `factory-inclined`, `factory-trio`) | `scenes[hook].imagePrompt` e `scenes[body].imagePrompt`; CTA reutiliza Body | Equipe em coro no gancho; vendedora no Body e CTA |
-| Fábrica Cascata (`factory-cascade`) | `scenes[hook].imagePrompt` e `scenes[body].imagePrompt`; CTA reutiliza Body | A mesma apresentadora nos três takes (calha e montanha no gancho; corredor no Body e CTA) |
-| POV + Vendedora (`pov`) | `scenes[hook].imagePrompt` e `scenes[body].imagePrompt`; CTA reutiliza Body | Mãos e voz fora de câmera no gancho; vendedora no Body e CTA |
-| Full POV (`full-pov`) | Somente `scenes[hook].imagePrompt`; Body e CTA reutilizam Gancho | Uma demonstradora, o mesmo par de mãos e voz fora de câmera nos três takes |
-| Full Vendedora (`seller`) | Somente `scenes[hook].imagePrompt`; Body e CTA reutilizam Gancho | A mesma apresentadora nos três takes |
+| Cinco formatos de fábrica em equipe (`fabrica-padrao`, `fabrica-grupo`, `fabrica-caminhao`, `esteira-inclinada`, `fabrica-trio`) | `scenes[hook].imagePrompt` e `scenes[body].imagePrompt`; CTA reutiliza Body | Equipe em coro no gancho; vendedora no Body e CTA |
+| Fábrica Cascata (`fabrica-cascata`) | `scenes[hook].imagePrompt` e `scenes[body].imagePrompt`; CTA reutiliza Body | A mesma apresentadora nos três takes (calha e montanha no gancho; corredor no Body e CTA) |
+| POV + Vendedora (`pov-vendedora`) | `scenes[hook].imagePrompt` e `scenes[body].imagePrompt`; CTA reutiliza Body | Mãos e voz fora de câmera no gancho; vendedora no Body e CTA |
+| Full POV (`pov`) | Somente `scenes[hook].imagePrompt`; Body e CTA reutilizam Gancho | Uma demonstradora, o mesmo par de mãos e voz fora de câmera nos três takes |
+| Full Vendedora (`vendedora`) | Somente `scenes[hook].imagePrompt`; Body e CTA reutilizam Gancho | A mesma apresentadora nos três takes |
 | Clonagem (`clone`) | Uma imagem por composição identificada nas cenas | Composição analisada no MP4, conforme `formatos/clone.md` |
 
 Takes que reutilizam imagem preservam pessoa ou mãos, roupa, produto, apoio e
@@ -107,7 +107,7 @@ variações, evitando fórmulas preenchidas com nomes diferentes.
 ## Adequação à pessoa e à cena
 
 Em fábrica, o gancho tem energia coletiva e apresenta volume e operação (com
-exceção de `factory-cascade`, conduzido pela mesma apresentadora nos três
+exceção de `fabrica-cascata`, conduzido pela mesma apresentadora nos três
 takes). Body e CTA usam a autoridade prática da vendedora e detalhes reais do
 produto.
 Em POV, a fala acompanha a percepção da única demonstradora e o gesto das suas
@@ -225,8 +225,8 @@ do formato. Varie ambiente e aparência entre variações independentes.
 
 Descreva a roupa em termos positivos e concretos. Em varejo/apresentação, escolha
 polo, camiseta funcional, camisa ou blusa simples, jaqueta leve, sobrecamisa ou
-uniforme discreto de atendimento. Em Full Vendedora (`seller`) e nos takes de
-Body e CTA de POV + Vendedora (`pov`), remova crachás, prendedores e cordões
+uniforme discreto de atendimento. Em Full Vendedora (`vendedora`) e nos takes de
+Body e CTA de POV + Vendedora (`pov-vendedora`), remova crachás, prendedores e cordões
 (`lanyards`), mantendo apenas o estilo de roupa definido e o peito/pescoço
 livres de identificação.
 
@@ -246,7 +246,7 @@ uma única paleta permanente.
 
 Nos cinco formatos de fábrica em equipe, use elenco adulto misto, próximo de
 equilíbrio entre homens e mulheres ou leve maioria feminina, incluindo mulheres
-no primeiro plano. Em `factory-cascade`, mantenha apenas a apresentadora no
+no primeiro plano. Em `fabrica-cascata`, mantenha apenas a apresentadora no
 gancho e no corredor do Body e CTA. Preserve rostos e corpos legíveis conforme
 o enquadramento do formato.
 
@@ -359,7 +359,7 @@ demonstradora e voz nos três takes.
 
 A fala pertence à pessoa identificada na cena. Em POV, é a única demonstradora
 fora de câmera; em vendedora, a apresentadora visível; em fábrica, a equipe em
-coro (exceto `factory-cascade`, conduzido pela apresentadora única). Use ritmo
+coro (exceto `fabrica-cascata`, conduzido pela apresentadora única). Use ritmo
 natural, entrada pronta e pausa final breve. Preserve a mesma voz nos takes da
 mesma pessoa.
 
@@ -404,7 +404,7 @@ Visual exclusions: pure uninterrupted single-camera smartphone footage preservin
 
 ## Esteira inclinada — gancho com descarga no recipiente
 
-Usar este template somente no gancho de `factory-inclined`. A correia avança para a saída inferior; os produtos completos acompanham a correia e caem por gravidade no recipiente transparente existente, durante a fala. Não aplicar esta mecânica aos outros formatos de fábrica.
+Usar este template somente no gancho de `esteira-inclinada`. A correia avança para a saída inferior; os produtos completos acompanham a correia e caem por gravidade no recipiente transparente existente, durante a fala. Não aplicar esta mecânica aos outros formatos de fábrica.
 
 ```text
 Cinematography: Continuous {{duracao_segundos}}-second vertical 9:16 single-camera live-action smartphone shot recorded as one unbroken real-time take with a fully locked static camera, preserving the exact framing, perspective, and viewing angle of the reference image.
@@ -422,8 +422,8 @@ Visual exclusions: pure uninterrupted single-camera smartphone footage preservin
 
 ## Fábrica Trio — gancho com trio, esteira horizontal e caminhão
 
-Usar este template como referência legada para o gancho de `factory-trio` (o
-formato modular atual usa os blocos dedicados de `formatos/factory-trio.md`).
+Usar este template como referência legada para o gancho de `fabrica-trio` (o
+formato modular atual usa os blocos dedicados de `formatos/fabrica-trio.md`).
 
 ```text
 Cinematography: Continuous {{duracao_segundos}}-second vertical 9:16 single-camera live-action smartphone shot recorded as one unbroken real-time take with a locked, tight medium waist-up crop directly in front of the conveyor, keeping constant perspective throughout.
@@ -441,7 +441,7 @@ Visual exclusions: pure uninterrupted single-camera smartphone footage preservin
 
 ## Fábrica Cascata — gancho na calha com montanha de produtos
 
-Usar este template somente no gancho de `factory-cascade`. A única apresentadora
+Usar este template somente no gancho de `fabrica-cascata`. A única apresentadora
 sentada na pilha segura o produto rígido pelo meio com as duas mãos firmes à frente
 enquanto a câmera realiza um push-in suave até o plano próximo e unidades descem
 pela calha metálica atrás.

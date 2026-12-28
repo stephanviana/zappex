@@ -4,7 +4,7 @@
 
 Criar um gancho de grande operação logística, com produtos expostos ao longo de
 uma mesa industrial central e trabalhadores em duas fileiras laterais.
-Este documento rege `factory`.
+Este documento rege `fabrica-padrao`.
 
 ## Imagens, fala e animação
 

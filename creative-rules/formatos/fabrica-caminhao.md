@@ -4,7 +4,7 @@
 
 Criar um gancho de volume logístico com mesa longa apontando para um caminhão
 aberto e cheio do mesmo produto, emoldurada por equipe nas laterais.
-Este documento rege `factory-truck`.
+Este documento rege `fabrica-caminhao`.
 
 ## Imagens, fala e animação
 

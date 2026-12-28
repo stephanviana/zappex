@@ -9,7 +9,7 @@ caminhão baú aberto lotado atrás; no Body e no CTA, transição para uma das
 vendedoras em plano médio-fechado bem próximo atrás de um balcão preto baixo e
 reto em stand comercial escuro minimalista com iluminação neutra de estúdio e
 filetes finos de LED azul-ciano nas prateleiras atrás. Este documento rege
-`factory-trio` e fornece as orientações dos três takes neste documento.
+`fabrica-trio` e fornece as orientações dos três takes neste documento.
 
 ## Imagens, fala e animação
 

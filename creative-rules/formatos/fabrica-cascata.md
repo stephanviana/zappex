@@ -6,7 +6,7 @@ Criar um gancho de impacto visual com uma única apresentadora sentada em uma
 montanha de unidades na boca de uma calha metálica inclinada com aproximação da
 câmera, seguido pela apresentação no balcão branco em corredor alto do warehouse
 no Body e no CTA (que reutiliza diretamente a imagem do Body). Este documento
-rege `factory-cascade`.
+rege `fabrica-cascata`.
 
 ## Imagens, fala e animação
 

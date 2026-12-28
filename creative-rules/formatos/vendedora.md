@@ -4,7 +4,7 @@
 
 Uma única apresentadora conduz Gancho, Body e CTA olhando para a câmera e
 mostrando o mesmo produto em um ambiente que faça sentido com o produto
-apresentado. Este documento rege `seller`.
+apresentado. Este documento rege `vendedora`.
 
 ## Imagem e takes
 

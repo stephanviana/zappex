@@ -4,7 +4,7 @@
 
 Criar um gancho coletivo de estoque abundante, com exposição curta e larga em
 primeiro plano e grupo compacto imediatamente atrás. Este documento rege
-`factory-group`.
+`fabrica-grupo`.
 
 ## Imagens, fala e animação
 

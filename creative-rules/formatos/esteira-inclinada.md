@@ -4,7 +4,7 @@
 
 Criar um gancho com uma única esteira central fortemente inclinada, duas fileiras
 de produtos completos e descarga direta em recipiente transparente, com equipe
-próxima nas laterais. Este documento rege `factory-inclined`.
+próxima nas laterais. Este documento rege `esteira-inclinada`.
 
 ## Imagens, fala e animação
 
