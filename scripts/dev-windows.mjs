@@ -12,6 +12,7 @@ import { createServer } from 'vite';
 import { buildWindows, projectRoot } from './build-windows.mjs';
 import {
   windowsCommand,
+  windowsPath,
   windowsLiteral,
   launchWindows,
   stopWindows,
@@ -140,6 +141,12 @@ try {
       if (path === 'restart.request') void controlledRestart();
     }),
   );
+  const rulesPackage =
+    process.env.FLASHFLOW_RULES_PACKAGE ||
+    resolve(projectRoot, 'creative-rules');
+  environment.FLASHFLOW_RULES_PACKAGE = /^[a-z]:[\\/]|^\\\\/i.test(rulesPackage)
+    ? rulesPackage
+    : await windowsPath(resolve(rulesPackage));
   if (isolated) {
     const nativeRoot = await windowsCommand(
       `Join-Path $env:TEMP ${windowsLiteral('flashflow-validation-' + randomUUID())}`,

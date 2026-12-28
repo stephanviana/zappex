@@ -41,7 +41,13 @@ export function OrderForm({
   onError,
   onNotice,
 }: OrderFormProps): React.JSX.Element {
-  const draft = useOrderDraft({ formats, onCreated, onError, onNotice });
+  const draft = useOrderDraft({
+    formats,
+    onCreated,
+    onError,
+    onNotice,
+    onRefreshFormats,
+  });
   const {
     orderName,
     setOrderName,
@@ -117,8 +123,8 @@ export function OrderForm({
               'Biblioteca criativa ainda não configurada.'}
           </span>
           <span>
-            Peça ao agente conectado para configurar as instruções locais e
-            depois atualize os formatos.
+            Confira o pacote Creative Rules ou adicione a base e os formatos na
+            pasta pessoal. Depois clique em Atualizar formatos.
           </span>
         </div>
       )}
@@ -227,7 +233,15 @@ export function OrderForm({
             type="submit"
             disabled={
               submitting ||
+              formatsLoading ||
+              !libraryStatus?.configured ||
               formats.length === 0 ||
+              products.some((product) =>
+                product.groups.some(
+                  (group) =>
+                    !formats.some((entry) => entry.id === group.format),
+                ),
+              ) ||
               (models !== undefined &&
                 (!imageOptions.some((option) => option.id === imageModel) ||
                   !videoOptions.some((option) => option.id === videoModel)))

@@ -220,7 +220,12 @@ func (s *Server) handleManageExecutorControl(w http.ResponseWriter, r *http.Requ
 }
 
 func (s *Server) handleLibraryStatus(w http.ResponseWriter, _ *http.Request) {
-	status, err := library.MarkdownStatus(s.cfg.Paths.LibraryDir)
+	catalog, err := s.libStore.Catalog()
+	if err != nil {
+		writeError(w, security.BadRequest(err.Error()))
+		return
+	}
+	status, err := catalog.Status()
 	if err != nil {
 		writeError(w, security.BadRequest(err.Error()))
 		return
@@ -281,7 +286,7 @@ func (s *Server) handleLibrarySaveFile(w http.ResponseWriter, r *http.Request) {
 		writeError(w, security.BadRequest("Invalid JSON"))
 		return
 	}
-	status, err := library.SaveMarkdown(s.cfg.Paths.LibraryDir, body.Path, body.Text, body.ExpectedDraftHash)
+	status, err := s.libStore.SaveMarkdown(body.Path, body.Text, body.ExpectedDraftHash)
 	if err != nil {
 		writeError(w, security.Conflict(err.Error()))
 		return

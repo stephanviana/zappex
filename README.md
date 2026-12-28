@@ -41,8 +41,8 @@ próprio. Para instalar o navegador de desenvolvimento, use
 
 ## Execução e dados
 
-O painel oferece pedidos, materiais, vídeos e conexões. A biblioteca criativa
-é gerenciada externamente. O backend Go possui SQLite v20, validador de
+O painel oferece pedidos, materiais, vídeos e conexões. O cadastro permite
+personalizar formatos da biblioteca Markdown externa. O backend Go possui SQLite v20, validador de
 preparações, pareamento P-256, HTTP/WS local,
 fila persistente, revisão de takes e recuperação autorizada de downloads.
 
@@ -65,10 +65,28 @@ e interrupções exigem ação explícita, sem reconexão ou reenvio automático
 
 Atualizar modelos consulta o catálogo RPC da sessão sem modificar o rascunho.
 Um modelo retirado permanece identificado no rascunho; nenhum substituto é
-escolhido automaticamente. Atualizar formatos relê os arquivos formatos/<id>.md. O nome do arquivo define
-o ID e o primeiro título define o rótulo. Novos pedidos usam prompts finais
-do agente e capturam os MDs no SQLite, sem JSON auxiliar na biblioteca. Veja a
-[preparação pelo agente](docs/preparacao-pelo-agente.md).
+escolhido automaticamente.
+
+### Formatos oficiais e pessoais
+
+O FlashFlow lê o pacote opcional `creative-rules/` ao lado do executável ou o
+caminho de `FLASHFLOW_RULES_PACKAGE` (pasta ou ZIP com checksums). Em desenvolvimento,
+`pnpm dev` e `pnpm dev:win` usam o pacote do repositório por padrão. Guarde as
+instruções pessoais em uma pasta separada, definida por `FLASHFLOW_LIBRARY_DIR`
+ou `LIBRARY_DIR`. O aplicativo não incorpora formatos ou prompts no executável.
+
+- **Atualizar formatos** relê as duas origens. Cada arquivo pessoal prevalece
+  sobre o oficial de mesmo caminho. Um `base.md` pessoal vazio usa a base oficial.
+- **Personalizar** cria um Markdown pessoal com um ID novo e seleciona a cópia
+  no grupo atual. **Editar formato** salva as mudanças no arquivo pessoal.
+- O nome de `formatos/<id>.md` define o ID. Altere o título de nível 1 para mudar
+  o rótulo sem trocar o ID. A reserva captura os textos no SQLite e preserva
+  os pedidos em andamento.
+
+`flashflow --library catalog`, `status` e `validate` consultam o conjunto usado
+pelo painel. Com `--directory PASTA`, consultam somente essa pasta. Os comandos
+`init` e `package` trabalham sempre em uma única pasta. Consulte a
+[biblioteca](creative-rules/README.md) e a [preparação pelo agente](docs/preparacao-pelo-agente.md).
 
 ## MCP único embutido em Go
 

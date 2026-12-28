@@ -10,11 +10,19 @@ adicionar um formato, crie um MD e clique em Atualizar formatos. Não há defini
 JSON por formato nem templates interpretados pelo motor.
 
 Configure FLASHFLOW_LIBRARY_DIR no ambiente nativo do aplicativo. O padrão é
-~/.flashflow/biblioteca. A instalação opcional usa o pacote em creative-rules ao
-lado do executável ou o caminho definido em FLASHFLOW_RULES_PACKAGE. Instale
-somente em uma pasta nova ou scaffold vazio.
+`~/.flashflow/biblioteca`. O FlashFlow lê os formatos oficiais diretamente de
+`creative-rules/` ao lado do executável ou de `FLASHFLOW_RULES_PACKAGE` (pasta
+ou ZIP). Reserve outra pasta para as edições pessoais. Um arquivo pessoal
+substitui o oficial de mesmo caminho no catálogo, exceto quando a base pessoal
+estiver vazia. **Personalizar** cria uma cópia com novo ID. Mudanças posteriores
+no pacote ficam visíveis nos arquivos que continuam oficiais.
+
+A cópia integral via `--seed` é opcional e exige pasta nova ou estrutura
+inicial vazia. As consultas sem `--directory` usam o mesmo catálogo do
+aplicativo. O empacotamento lê apenas a pasta indicada ou a pasta pessoal.
 
 ```sh
+flashflow --library catalog
 flashflow --seed CAMINHO_DA_BIBLIOTECA
 flashflow --library status --directory BIBLIOTECA
 flashflow --library validate --directory BIBLIOTECA

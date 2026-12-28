@@ -15,6 +15,7 @@ type TakeImageSources struct {
 }
 
 type CatalogueEntry struct {
+	Source  string `json:"source,omitempty"`
 	Version int    `json:"version"`
 	ID      string `json:"id"`
 	Name    string `json:"name"`
@@ -25,14 +26,15 @@ type CatalogueEntry struct {
 }
 
 type Status struct {
-	LibraryID  string   `json:"libraryId"`
-	Revision   *string  `json:"revision"`
-	DraftHash  string   `json:"draftHash"`
-	Changed    bool     `json:"changed"`
-	Files      []string `json:"files"`
-	Configured bool     `json:"configured"`
-	Problem    *string  `json:"problem"`
-	Format     string   `json:"format"`
+	Sources    map[string]string `json:"sources,omitempty"`
+	LibraryID  string            `json:"libraryId"`
+	Revision   *string           `json:"revision"`
+	DraftHash  string            `json:"draftHash"`
+	Changed    bool              `json:"changed"`
+	Files      []string          `json:"files"`
+	Configured bool              `json:"configured"`
+	Problem    *string           `json:"problem"`
+	Format     string            `json:"format"`
 }
 
 type Revision struct {

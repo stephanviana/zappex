@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"flashflow/internal/browser"
+	"flashflow/internal/creativerules"
 	"flashflow/internal/db"
 	"flashflow/internal/flowexec"
 	"flashflow/internal/library"
@@ -103,11 +104,7 @@ func (s *Service) GetOrder(idOrNumber string) (orders.Summary, error) {
 func (s *Service) CreateOrder(draft orders.OrderDraft) (orders.Summary, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
-	files, err := library.DraftFiles(s.paths.LibraryDir)
-	if err != nil {
-		return orders.Summary{}, err
-	}
-	catalogue, err := library.MarkdownCatalogue(files)
+	catalogue, err := creativerules.Store(s.paths.LibraryDir).OrderFormats()
 	draft.PreparationMode = orders.AgentPreparation
 	if err != nil {
 		return orders.Summary{}, err
@@ -128,16 +125,16 @@ func (s *Service) CancelOrder(id string) (orders.Summary, error) {
 }
 
 func (s *Service) ListFormats() (FormatsSnapshot, error) {
-	files, err := library.DraftFiles(s.paths.LibraryDir)
+	catalog, err := creativerules.Store(s.paths.LibraryDir).Catalog()
 	if err != nil {
 		return FormatsSnapshot{}, err
 	}
-	status, err := library.MarkdownState(files)
+	status, err := catalog.Status()
 	if err != nil {
 		return FormatsSnapshot{}, err
 	}
 	hash := status.DraftHash
-	catalogue, err := library.MarkdownCatalogue(files)
+	catalogue, err := catalog.Entries()
 	if err != nil {
 		problem := err.Error()
 		status.Problem = &problem

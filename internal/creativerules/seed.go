@@ -21,11 +21,15 @@ var ErrExistingLibrary = errors.New("a pasta da biblioteca já contém regras, l
 
 // BundledFiles returns all seed instruction files (path -> text) from the separately installed creative-rules package.
 func BundledFiles() (map[string]string, error) {
-	files := make(map[string]string)
 	source, err := packageDirectory()
 	if err != nil {
 		return nil, err
 	}
+	return packageFiles(source)
+}
+
+func packageFiles(source string) (map[string]string, error) {
+	files := make(map[string]string)
 	requiresChecksums := false
 	var sourceFS fs.FS = os.DirFS(source)
 	if info, err := os.Stat(source); err == nil && info.Mode().IsRegular() {
@@ -36,43 +40,67 @@ func BundledFiles() (map[string]string, error) {
 		defer archive.Close()
 		var total uint64
 		for _, entry := range archive.File {
-			total += entry.UncompressedSize64
-			if total > uint64(library.MaxLibraryTotalSize)+65536 {
+			if entry.UncompressedSize64 > uint64(library.MaxLibraryTotalSize)+65536-total {
 				return nil, errors.New("Pacote Creative Rules excede o limite.")
 			}
+			total += entry.UncompressedSize64
 		}
 		requiresChecksums = true
 		sourceFS = archive
 	}
-	err = fs.WalkDir(sourceFS, ".", func(p string, d fs.DirEntry, err error) error {
-		if err != nil || d.IsDir() {
+	remaining := int64(library.MaxLibraryTotalSize)
+	err := fs.WalkDir(sourceFS, ".", func(p string, d fs.DirEntry, err error) error {
+		if err != nil {
 			return err
+		}
+		if d.IsDir() {
+			if p == "." || p == "formatos" {
+				return nil
+			}
+			if strings.HasPrefix(p, "formatos/") {
+				return errors.New("Cada formato precisa estar diretamente em formatos/.")
+			}
+			return fs.SkipDir
+		}
+		if p == "formatos" || (p == "checksums.json" && !d.Type().IsRegular()) {
+			return errors.New("Estrutura inválida no pacote Creative Rules.")
 		}
 		if p != library.BaseDocument && !strings.HasPrefix(p, "formatos/") {
 			return nil
 		}
-		if d.Type()&os.ModeSymlink != 0 {
+		if !d.Type().IsRegular() {
 			return errors.New("O pacote deve conter arquivos regulares.")
+		}
+		if len(files) >= library.MaxLibraryFileCount {
+			return errors.New("O pacote excede o limite de arquivos.")
 		}
 		file, err := sourceFS.Open(p)
 		if err != nil {
 			return err
 		}
-		raw, err := io.ReadAll(io.LimitReader(file, library.MaxLibraryTotalSize+1))
+		limit := min(remaining, int64(library.MaxModularFileSize))
+		raw, err := io.ReadAll(io.LimitReader(file, limit+1))
 		file.Close()
-		if len(raw) > library.MaxLibraryTotalSize {
+		if int64(len(raw)) > limit {
 			return errors.New("Arquivo do pacote excede o limite.")
 		}
 		if err != nil {
 			return err
 		}
+		remaining -= int64(len(raw))
 		files[p] = string(raw)
 		return nil
 	})
 	if err != nil {
 		return nil, err
 	}
+	if info, err := fs.Stat(sourceFS, "checksums.json"); err == nil && info.Size() > 65536 {
+		return nil, errors.New("Manifesto de checksums excede o limite.")
+	}
 	checksumRaw, checksumErr := fs.ReadFile(sourceFS, "checksums.json")
+	if checksumErr != nil && !errors.Is(checksumErr, fs.ErrNotExist) {
+		return nil, checksumErr
+	}
 	if requiresChecksums && checksumErr != nil {
 		return nil, errors.New("O ZIP da Creative Rules precisa incluir checksums.json.")
 	}

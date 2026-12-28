@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { Buffer } from 'node:buffer';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
-import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
@@ -241,7 +241,15 @@ CREATE TABLE production_orders(number INTEGER PRIMARY KEY,id TEXT,public_number 
     ]),
   );
 
-  const rwChild = await startServer(4399, { FLASHFLOW_HOME: writeHome });
+  const official = join(temporary, 'rules');
+  await mkdir(join(official, 'formatos'), { recursive: true });
+  await writeFile(join(official, 'base.md'), 'Base externa');
+  const originalFormat = join(official, 'formatos', 'modelo.md');
+  await writeFile(originalFormat, '# Modelo oficial\nTexto original');
+  const rwChild = await startServer(4399, {
+    FLASHFLOW_HOME: writeHome,
+    FLASHFLOW_RULES_PACKAGE: official,
+  });
   try {
     const page = await browser.newPage();
     await page.goto('http://127.0.0.1:4399');
@@ -250,6 +258,43 @@ CREATE TABLE production_orders(number INTEGER PRIMARY KEY,id TEXT,public_number 
       .waitFor({ timeout: 15000 });
 
     await page.getByLabel('Nome do pedido').fill('Rascunho preservado');
+    const format = page
+      .getByRole('combobox', { name: 'Formato', exact: true })
+      .first();
+    await format.selectOption('modelo');
+    await page
+      .getByRole('button', { name: 'Personalizar', exact: true })
+      .click();
+    const dialog = page.getByRole('dialog', { name: 'Formato pessoal' });
+    await dialog.getByLabel('Identificador da cópia').fill('modelo-local');
+    assert.equal(
+      await dialog.getByLabel('Instruções em Markdown').inputValue(),
+      await readFile(originalFormat, 'utf8'),
+    );
+    await dialog
+      .getByLabel('Instruções em Markdown')
+      .fill('# Modelo pessoal\nInstruções específicas');
+    await dialog.getByRole('button', { name: 'Salvar cópia' }).click();
+    await page
+      .getByRole('button', { name: 'Editar formato' })
+      .waitFor({ timeout: 5000 });
+    assert.equal(await format.inputValue(), 'modelo-local');
+    await page.getByRole('button', { name: 'Editar formato' }).click();
+    await dialog
+      .getByLabel('Instruções em Markdown')
+      .fill('# Modelo pessoal\nEditado');
+    await dialog.getByRole('button', { name: 'Salvar alterações' }).click();
+    await dialog.waitFor({ state: 'hidden', timeout: 5000 });
+    assert.equal(
+      await readFile(join(libDir, 'formatos', 'modelo-local.md'), 'utf8'),
+      '# Modelo pessoal\nEditado',
+    );
+    assert.equal(
+      await readFile(originalFormat, 'utf8'),
+      '# Modelo oficial\nTexto original',
+    );
+    assert.equal(await page.getByRole('alert').count(), 0);
+    await format.selectOption('factory');
     await page.getByRole('button', { name: 'Conexões', exact: true }).click();
     await page.getByLabel('Nome do novo perfil').fill('fixture-profile');
     await page

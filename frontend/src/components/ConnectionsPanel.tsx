@@ -366,19 +366,18 @@ export function ConnectionsPanel({
             )}
 
             <div className="border-t border-border pt-4">
-              <h2 className="mb-2 text-sm font-medium">
-                Regras criativas iniciais (creative-rules)
-              </h2>
+              <h2 className="mb-2 text-sm font-medium">Biblioteca pessoal</h2>
               <p className="mb-3 text-xs text-muted-foreground whitespace-normal">
-                Preenche apenas uma pasta nova ou com scaffold modular vazio sem
-                capturas, preservando regras existentes.
+                Os formatos oficiais já aparecem no cadastro quando o pacote
+                está instalado. Copiar tudo para uma pasta pessoal vazia dá
+                prioridade a essas cópias nas próximas atualizações.
               </p>
               <Button
                 size="sm"
                 variant="outline"
                 onClick={() => void handleSeedRules()}
               >
-                Inicializar creative-rules se vazia
+                Copiar regras para a pasta pessoal
               </Button>
             </div>
           </div>

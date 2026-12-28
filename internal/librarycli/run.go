@@ -2,9 +2,10 @@ package librarycli
 
 import (
 	"errors"
+	"flashflow/internal/creativerules"
 	"flashflow/internal/library"
+	"flashflow/internal/paths"
 	"os"
-	"path/filepath"
 )
 
 type Options struct {
@@ -14,18 +15,17 @@ type Options struct {
 }
 
 func Run(options Options) (any, error) {
-	if options.Directory == "" {
-		options.Directory = os.Getenv("FLASHFLOW_LIBRARY_DIR")
-	}
-	if options.Directory == "" {
-		options.Directory = os.Getenv("LIBRARY_DIR")
-	}
-	if options.Directory == "" {
-		home, err := os.UserHomeDir()
+	explicit := options.Directory != ""
+	if !explicit {
+		resolved, err := paths.Resolve()
 		if err != nil {
 			return nil, err
 		}
-		options.Directory = filepath.Join(home, ".flashflow", "biblioteca")
+		options.Directory = resolved.LibraryDir
+	}
+	store := &library.Store{Root: options.Directory}
+	if !explicit && options.Action != "init" && options.Action != "package" {
+		store = creativerules.Store(options.Directory)
 	}
 	switch options.Action {
 	case "init":
@@ -40,18 +40,20 @@ func Run(options Options) (any, error) {
 			return nil, err
 		}
 		return library.MarkdownStatus(options.Directory)
-	case "status":
-		return library.MarkdownStatus(options.Directory)
-	case "validate", "catalog", "package":
-		files, err := library.DraftFiles(options.Directory)
+	case "validate", "catalog", "status", "package":
+		catalog, err := store.Catalog()
 		if err != nil {
 			return nil, err
 		}
+		if options.Action == "status" {
+			return catalog.Status()
+		}
+		files := catalog.Files
 		if err := library.ValidateMarkdown(files); err != nil {
 			return nil, err
 		}
 		if options.Action == "catalog" {
-			return library.MarkdownCatalogue(files)
+			return catalog.Entries()
 		}
 		if options.Action == "package" {
 			return Package(files, options.File)

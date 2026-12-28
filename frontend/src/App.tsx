@@ -51,7 +51,10 @@ export default function App(): React.JSX.Element {
       const result = await listFormats();
       setFormats(result.formats);
       setLibraryStatus(result.status);
+      setNotice('');
     } catch (caught) {
+      setLibraryStatus(null);
+      setFormats([]);
       setNotice(
         caught instanceof Error
           ? caught.message
@@ -202,10 +205,7 @@ export default function App(): React.JSX.Element {
               imageModels={env?.imageModels}
               videoModels={env?.videoModels}
               cloneModes={env?.cloneModes}
-              onRefreshFormats={async () => {
-                await refreshFormats();
-                setNotice('Catálogo de formatos atualizado.');
-              }}
+              onRefreshFormats={refreshFormats}
               onCreated={async () => {
                 await refreshOrders();
               }}

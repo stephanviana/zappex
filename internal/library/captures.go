@@ -12,7 +12,10 @@ import (
 	"strings"
 )
 
-type Store struct{ Root string }
+type Store struct {
+	Root     string
+	Defaults func() (map[string]string, error)
+}
 
 func marshalCompactJSON(value any) (string, error) {
 	var buffer bytes.Buffer
@@ -49,7 +52,8 @@ func RevisionHash(libraryID string, createdAt int64, message, filesDigest string
 }
 
 func (s *Store) Draft() (map[string]string, string, error) {
-	files, err := DraftFiles(s.Root)
+	c, err := s.Catalog()
+	files := c.Files
 	if err != nil {
 		return nil, "", err
 	}
@@ -97,11 +101,14 @@ func (s *Store) ReadFile(path, revision string) (string, string, error) {
 	if !IsInstructionPath(path) {
 		return "", "", fmt.Errorf("caminho de instrução inválido")
 	}
-	files, err := DraftFiles(s.Root)
+	var files map[string]string
+	var err error
 	if revision != "" {
 		var captured Revision
 		captured, err = s.Revision(revision)
 		files = captured.Files
+	} else {
+		files, _, err = s.Draft()
 	}
 	if err != nil {
 		return "", "", err

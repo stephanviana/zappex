@@ -44,7 +44,7 @@ func preparationCapture(store *library.Store, order Summary) (library.Revision, 
 				selected = append(selected, group.Format)
 			}
 		}
-		files, err := library.SelectedMarkdown(store.Root, selected)
+		files, err := store.SelectedMarkdown(selected)
 		if err != nil {
 			return library.Revision{}, err
 		}

@@ -43,10 +43,10 @@ func MarkdownCatalogue(files map[string]string) ([]CatalogueEntry, error) {
 
 // SelectedMarkdown retains the exact bytes required by a preparation.
 func SelectedMarkdown(root string, selected []string) (map[string]string, error) {
-	files, err := DraftFiles(root)
-	if err != nil {
-		return nil, err
-	}
+	return (Store{Root: root}).SelectedMarkdown(selected)
+}
+
+func selectDocuments(files map[string]string, selected []string) (map[string]string, error) {
 	result := map[string]string{}
 	paths := []string{BaseDocument}
 	for _, id := range selected {

@@ -22,12 +22,14 @@ import {
 } from '../lib/order-draft';
 
 export interface DraftOptions {
+  onRefreshFormats: () => Promise<void>;
   formats: FormatCatalogueEntry[];
   onCreated: (order: OrderSummary) => Promise<void>;
   onError: (message: string) => void;
   onNotice: (message: string) => void;
 }
 export function useOrderDraft({
+  onRefreshFormats,
   formats,
   onCreated,
   onError,
@@ -354,6 +356,7 @@ export function useOrderDraft({
     products,
     submitting,
     standardFormats,
+    onRefreshFormats,
     firstStandardId,
     hasCloneFormat,
     updateProduct,
@@ -367,6 +370,7 @@ export function useOrderDraft({
   };
 }
 export interface OrderDraftController {
+  onRefreshFormats: () => Promise<void>;
   orderName: string;
   setOrderName: React.Dispatch<React.SetStateAction<string>>;
   imageModel: string;

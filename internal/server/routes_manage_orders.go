@@ -7,7 +7,6 @@ import (
 	"net/http"
 	"time"
 
-	"flashflow/internal/library"
 	"flashflow/internal/orders"
 	"flashflow/internal/queue"
 	"flashflow/internal/security"
@@ -60,12 +59,7 @@ func (s *Server) handleOrdersCreate(w http.ResponseWriter, r *http.Request) {
 		writeError(w, security.BadRequest("Invalid JSON"))
 		return
 	}
-	files, err := library.DraftFiles(s.cfg.Paths.LibraryDir)
-	if err != nil {
-		writeError(w, err)
-		return
-	}
-	cat, err := library.MarkdownCatalogue(files)
+	cat, err := s.libStore.OrderFormats()
 	draft.PreparationMode = orders.AgentPreparation
 	if err != nil {
 		writeError(w, security.BadRequest(err.Error()))

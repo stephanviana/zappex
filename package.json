@@ -6,7 +6,7 @@
   "packageManager": "pnpm@12.15.0",
   "scripts": {
     "build:ui": "pnpm --dir frontend build",
-    "dev": "pnpm build:ui && go run -tags gtk3 .",
+    "dev": "pnpm build:ui && FLASHFLOW_RULES_PACKAGE=\"${FLASHFLOW_RULES_PACKAGE:-./creative-rules}\" go run -tags gtk3 .",
     "dev:win": "pnpm build:ui && node scripts/dev-windows.mjs",
     "build:win": "pnpm build:ui && node scripts/build-windows.mjs",
     "test": "pnpm build:ui && go test -tags gtk3 ./...",

@@ -1,21 +1,18 @@
 package server
 
-import (
-	"flashflow/internal/library"
-	"net/http"
-)
+import "net/http"
 
 func (s *Server) handleCreativeContext(w http.ResponseWriter, r *http.Request) {
 	// Reading the external directory does not publish or rewrite the library.
-	files, err := library.DraftFiles(s.cfg.Paths.LibraryDir)
+	catalog, err := s.libStore.Catalog()
 	if err != nil {
 		writeError(w, err)
 		return
 	}
-	hash, err := library.FilesHash(files)
+	status, err := catalog.Status()
 	if err != nil {
 		writeError(w, err)
 		return
 	}
-	writeJSON(w, http.StatusOK, map[string]any{"files": files, "hash": hash, "configured": len(files) > 0})
+	writeJSON(w, http.StatusOK, map[string]any{"files": catalog.Files, "hash": status.DraftHash, "configured": status.Configured, "sources": catalog.Sources, "problem": status.Problem})
 }

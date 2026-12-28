@@ -25,6 +25,20 @@ func TestIndependentPackageInstallAndRestore(t *testing.T) {
 		t.Fatal("archive overwritten")
 	}
 	t.Setenv("FLASHFLOW_RULES_PACKAGE", archive)
+	t.Setenv("FLASHFLOW_HOME", root)
+	t.Setenv("FLASHFLOW_LIBRARY_DIR", "")
+	t.Setenv("LIBRARY_DIR", "")
+	result, err := Run(Options{Action: "catalog"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	formats := result.([]library.CatalogueEntry)
+	if len(formats) == 0 || formats[0].Source != "official" {
+		t.Fatal(formats)
+	}
+	if _, err := os.Stat(filepath.Join(root, "biblioteca")); !os.IsNotExist(err) {
+		t.Fatal("catalog created library")
+	}
 	installed := filepath.Join(root, "installed")
 	if _, err := seed.Seed(installed); err != nil {
 		t.Fatal(err)

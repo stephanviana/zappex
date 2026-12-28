@@ -59,8 +59,11 @@ criativo configurado pelo usuário e para preparar pedidos de formatos antigos.
 
 A inicialização da API não cria nem atualiza as Creative Rules. Pedidos antigos
 continuam com as capturas existentes. As ferramentas de leitura e edição de
-arquivos permanecem para o agente. A biblioteca é gerenciada externamente,
-sem aba própria no aplicativo.
+arquivos permanecem para o agente. O cadastro permite personalizar um formato
+oficial com um novo ID e editar formatos pessoais. O painel, o MCP e a
+reserva leem o mesmo catálogo. Arquivos pessoais têm prioridade pelo caminho
+completo, com exceção da base vazia de uma pasta recém-inicializada. A origem
+é informativa e não participa do hash dos textos.
 
 ## Compatibilidade
 

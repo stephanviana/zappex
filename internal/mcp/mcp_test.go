@@ -17,7 +17,7 @@ import (
 	"testing"
 	"time"
 
-	creativerules "flashflow/internal/creativerules"
+	"flashflow/internal/library"
 	"flashflow/internal/orders"
 	"flashflow/internal/paths"
 	"flashflow/internal/security"
@@ -72,15 +72,15 @@ func (c *stdioRPCClient) callTool(name string, args any) map[string]any {
 }
 
 func TestFlashFlowMCPStdioEndToEnd(t *testing.T) {
-	source, _ := filepath.Abs("../../creative-rules")
+	source := t.TempDir()
 	t.Setenv("FLASHFLOW_RULES_PACKAGE", source)
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
 
 	tmp := t.TempDir()
 	libDir := filepath.Join(tmp, "biblioteca")
-	if _, err := creativerules.Seed(libDir); err != nil {
-		t.Fatalf("seed creative-rules: %v", err)
+	if err := library.WriteDraft(source, map[string]string{"base.md": "Regras externas", "formatos/full-pov.md": "# Full POV"}); err != nil {
+		t.Fatal(err)
 	}
 
 	srv, err := server.New(ctx, server.Config{
@@ -221,6 +221,21 @@ func TestFlashFlowMCPStdioEndToEnd(t *testing.T) {
 	_ = json.Unmarshal([]byte(chkText), &chk)
 	if chk.PreparationFile == "" || len(chk.VariationPlan) != 1 {
 		t.Fatalf("unexpected checkout result: %#v", chk)
+	}
+
+	if err := library.WriteDraft(source, map[string]string{"base.md": "Regras atualizadas"}); err != nil {
+		t.Fatal(err)
+	}
+	captured := rpc.callTool("flashflow_library_read", map[string]any{"path": "base.md", "revision": chk.Context.Revision})
+	if !strings.Contains(captured["content"].([]any)[0].(map[string]any)["text"].(string), "Regras externas") {
+		t.Fatal("checkout lost its original rules")
+	}
+	current := rpc.callTool("flashflow_library_read", map[string]any{"path": "base.md"})
+	if !strings.Contains(current["content"].([]any)[0].(map[string]any)["text"].(string), "Regras atualizadas") {
+		t.Fatal("new package not visible")
+	}
+	if _, err := os.Stat(libDir); !os.IsNotExist(err) {
+		t.Fatal("checkout initialized personal directory")
 	}
 
 	rpc.callTool("flashflow_renew", map[string]any{"orderId": chk.Order.ID, "leaseId": chk.LeaseID})

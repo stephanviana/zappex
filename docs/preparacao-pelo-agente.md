@@ -19,7 +19,10 @@ Preparações antigas sem manifesto executável exigem cadastrar um novo pedido.
 
 ## Da escolha do formato ao download
 
-1. O painel lista `formatos/<id>.md`. O nome do arquivo fornece o ID estável.
+1. O painel lista `formatos/<id>.md` do pacote e da pasta pessoal. Em caso
+   de IDs iguais, o arquivo pessoal prevalece. Personalizar cria uma cópia
+   com ID próprio e preserva a seleção dos outros grupos.
+   O nome do arquivo fornece o ID estável.
    O primeiro título de nível 1 fornece o nome de exibição, com o ID como
    alternativa. Alterar o título preserva o ID. O cadastro guarda o formato,
    as quantidades, os materiais, a referência principal e os modelos escolhidos.

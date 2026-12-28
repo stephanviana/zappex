@@ -31,7 +31,7 @@ func registerLibraryAndDispatchTools(srv *StdioServer, api *AgentClient) {
 
 	srv.RegisterTool(ToolDef{
 		Name:        "flashflow_library_status",
-		Description: "Consulta a pasta local de instruções criativas, última captura e eventuais problemas.",
+		Description: "Consulta o catálogo de instruções oficiais e pessoais, origens, hash e problemas.",
 		InputSchema: schemaObject(nil, map[string]any{}),
 		Annotations: &ToolAnnotations{ReadOnlyHint: boolPtr(true)},
 		Handler: func(ctx context.Context, _ json.RawMessage) (CallResult, error) {
@@ -66,7 +66,7 @@ func registerLibraryAndDispatchTools(srv *StdioServer, api *AgentClient) {
 
 	srv.RegisterTool(ToolDef{
 		Name:        "flashflow_library_save",
-		Description: "Atualiza um arquivo de instruções da biblioteca local preservando capturas anteriores.",
+		Description: "Grava na biblioteca pessoal com o draftHash do catálogo. O mesmo caminho tem prioridade sobre a versão oficial. Capturas anteriores são preservadas.",
 		InputSchema: schemaObject([]string{"text", "expectedDraftHash"}, map[string]any{
 			"path":              map[string]any{"type": "string"},
 			"text":              map[string]any{"type": "string"},

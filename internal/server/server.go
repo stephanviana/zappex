@@ -13,6 +13,7 @@ import (
 	"time"
 
 	"flashflow/internal/batches"
+	"flashflow/internal/creativerules"
 	"flashflow/internal/db"
 	"flashflow/internal/library"
 	"flashflow/internal/paths"
@@ -77,7 +78,7 @@ func New(ctx context.Context, cfg Config) (*Server, error) {
 	if err != nil {
 		return nil, err
 	}
-	libStore := &library.Store{Root: cfg.Paths.LibraryDir}
+	libStore := creativerules.Store(cfg.Paths.LibraryDir)
 
 	clients := security.NewClientStore(database)
 	sigs := security.NewSignatureService(database, clients)
