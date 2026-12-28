@@ -17,6 +17,9 @@ import (
 //go:embed all:frontend/dist
 var assets embed.FS
 
+//go:embed branding/flashflow.png
+var appIcon []byte
+
 func main() {
 	cliCtx, stopCLI := signal.NotifyContext(context.Background(), os.Interrupt)
 	handled, cliErr := runCLI(cliCtx, os.Args[1:], os.Stdin, os.Stdout, os.Stderr, "")
@@ -42,6 +45,7 @@ func main() {
 	materialService := materials.NewHTTPService(service.DatabasePath(), service.MaterialsDir())
 	options := application.Options{
 		Name: "FlashFlow",
+		Icon: appIcon,
 		Services: []application.Service{
 			application.NewService(service),
 			application.NewServiceWithOptions(materialService, application.ServiceOptions{

@@ -2,6 +2,7 @@ import { spawn } from 'node:child_process';
 import { mkdir } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { applyWindowsResources } from './windows-resources.mjs';
 
 export const projectRoot = resolve(
   dirname(fileURLToPath(import.meta.url)),
@@ -28,6 +29,7 @@ export async function buildWindows(
         : reject(Error(`Windows cross compilation failed (${code})`)),
     );
   });
+  if (!development) await applyWindowsResources(destination, projectRoot);
   return destination;
 }
 

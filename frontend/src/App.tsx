@@ -1,4 +1,5 @@
 import * as React from 'react';
+import appIcon from '../../branding/flashflow.png';
 import {
   cancelOrder,
   clearOrders,
@@ -117,12 +118,7 @@ export default function App(): React.JSX.Element {
       <header className="border-b border-border bg-card/60 backdrop-blur-sm">
         <div className="mx-auto flex max-w-[1680px] flex-wrap items-center justify-between gap-4 px-4 py-3 sm:px-8">
           <div className="flex items-center gap-3">
-            <span
-              aria-hidden="true"
-              className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-[#075d4c] to-[#003c34] text-base font-extrabold text-primary"
-            >
-              F
-            </span>
+            <img aria-hidden="true" src={appIcon} alt="" className="h-8 w-8" />
             <span className="text-base font-bold tracking-tight">
               FlashFlow
             </span>

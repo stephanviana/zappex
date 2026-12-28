@@ -211,6 +211,8 @@ compartilhado. `FLASHFLOW_DEV_SESSION` seleciona o session.json para esse teste.
 
 `pnpm build:win` gera o executável único `bin/flashflow.exe` para Windows amd64,
 sem criar instalador. `pnpm dev` abre a aplicação no Linux.
+O build incorpora o ícone e a versão do FlashFlow nos recursos do executável.
+Os arquivos de identidade visual e sua origem ficam em `branding/`.
 
 ## Limite da validação
 
