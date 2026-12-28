@@ -15,7 +15,8 @@ export async function buildWindows(
 ) {
   await mkdir(dirname(destination), { recursive: true });
   const args = ['build', '-trimpath'];
-  if (!development) args.push('-tags', 'production');
+  if (!development)
+    args.push('-tags', 'production', '-ldflags', '-s -w -H=windowsgui');
   const child = spawn('go', [...args, '-o', destination, '.'], {
     cwd: projectRoot,
     env: { ...process.env, GOOS: 'windows', GOARCH: 'amd64', CGO_ENABLED: '0' },

@@ -21,6 +21,10 @@ var assets embed.FS
 var appIcon []byte
 
 func main() {
+	if hasCLIMode(os.Args[1:]) {
+		prepareCLIConsole()
+		log.SetOutput(os.Stderr)
+	}
 	cliCtx, stopCLI := signal.NotifyContext(context.Background(), os.Interrupt)
 	handled, cliErr := runCLI(cliCtx, os.Args[1:], os.Stdin, os.Stdout, os.Stderr, "")
 	stopCLI()

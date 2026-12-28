@@ -213,6 +213,9 @@ compartilhado. `FLASHFLOW_DEV_SESSION` seleciona o session.json para esse teste.
 sem criar instalador. `pnpm dev` abre a aplicação no Linux.
 O build incorpora o ícone e a versão do FlashFlow nos recursos do executável.
 Os arquivos de identidade visual e sua origem ficam em `branding/`.
+A distribuição usa o subsistema gráfico do Windows para abrir sem terminal.
+Os modos CLI e MCP mantêm os canais de entrada e saída redirecionados; comandos
+interativos podem usar o console existente do processo pai.
 
 ## Limite da validação
 
