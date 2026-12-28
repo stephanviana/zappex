@@ -14,6 +14,7 @@ import (
 )
 
 func (s *Server) registerManageRoutes(mux *http.ServeMux) {
+	mux.HandleFunc("POST /manage/mcp/presence", s.withManage(s.handleAgentPresence))
 	mux.HandleFunc("POST /manage/productions", s.withManage(s.handleProductionCreate))
 	mux.HandleFunc("GET /manage/creative-context", s.withManage(s.handleCreativeContext))
 	mux.HandleFunc("GET /manage/videos", s.withManage(s.handleVideosList))

@@ -318,6 +318,7 @@ export interface QueueSnapshot {
 }
 
 export interface ConnectionOverview {
+  agents?: { id: string; name: string; version?: string; lastSeen: number }[];
   apiListening: boolean;
   apiBaseUrl: string;
   apiError?: string;

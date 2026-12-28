@@ -188,12 +188,19 @@ func TestFlashFlowMCPStdioEndToEnd(t *testing.T) {
 	scanner.Buffer(make([]byte, 64*1024), 8*1024*1024)
 	rpc := &stdioRPCClient{t: t, writer: inW, reader: scanner}
 
-	initRes := rpc.call("initialize", map[string]any{"protocolVersion": "2024-11-05"})
+	initRes := rpc.call("initialize", map[string]any{"protocolVersion": "2024-11-05", "clientInfo": map[string]any{"name": "Cliente genérico", "version": "1.0"}})
 	if initRes["protocolVersion"] != "2024-11-05" {
 		t.Fatalf("unexpected protocolVersion: %#v", initRes)
 	}
 	if instructions, _ := initRes["instructions"].(string); !strings.Contains(instructions, "flashflow_wait_order") {
 		t.Fatal("missing order monitoring instructions")
+	}
+	deadline := time.Now().Add(5 * time.Second)
+	for len(srv.MCPAgents()) == 0 && time.Now().Before(deadline) {
+		time.Sleep(10 * time.Millisecond)
+	}
+	if agents := srv.MCPAgents(); len(agents) != 1 || agents[0].Name != "Cliente genérico" {
+		t.Fatal(agents)
 	}
 	toolsRes := rpc.call("tools/list", map[string]any{})
 	toolsList := toolsRes["tools"].([]any)
@@ -305,6 +312,14 @@ func TestFlashFlowMCPStdioEndToEnd(t *testing.T) {
 	contents := resRead["contents"].([]any)
 	if len(contents) != 1 {
 		t.Fatalf("expected library resource content, got %#v", contents)
+	}
+	_ = inW.Close()
+	deadline = time.Now().Add(5 * time.Second)
+	for len(srv.MCPAgents()) > 0 && time.Now().Before(deadline) {
+		time.Sleep(10 * time.Millisecond)
+	}
+	if len(srv.MCPAgents()) != 0 {
+		t.Fatal("closed MCP still shown")
 	}
 
 }

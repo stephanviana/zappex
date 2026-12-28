@@ -27,6 +27,7 @@ type ClientOverview struct {
 
 // ConnectionOverview aggregates API server state, clients, pairing queue, and executor queue.
 type ConnectionOverview struct {
+	Agents          []server.MCPAgent         `json:"agents"`
 	APIListening    bool                      `json:"apiListening"`
 	APIBaseURL      string                    `json:"apiBaseUrl"`
 	APIError        string                    `json:"apiError,omitempty"`
@@ -97,6 +98,7 @@ func (s *Service) ConnectionStatus() (ConnectionOverview, error) {
 		APIError:        apiErr,
 	}
 	if srv != nil {
+		overview.Agents = srv.MCPAgents()
 		overview.APIListening = true
 		overview.APIBaseURL = srv.BaseURL()
 	}

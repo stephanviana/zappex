@@ -59,13 +59,14 @@ type ResourceDef struct {
 
 // StdioServer implements the JSON-RPC 2.0 MCP stdio protocol cleanly without external runtime dependencies.
 type StdioServer struct {
-	onClose   func()
-	name      string
-	version   string
-	tools     map[string]ToolDef
-	toolOrder []string
-	resources map[string]ResourceDef
-	resOrder  []string
+	onInitialize func(context.Context, string, string)
+	onClose      func()
+	name         string
+	version      string
+	tools        map[string]ToolDef
+	toolOrder    []string
+	resources    map[string]ResourceDef
+	resOrder     []string
 
 	writeMu  sync.Mutex
 	cancelMu sync.Mutex
@@ -198,8 +199,15 @@ func (s *StdioServer) handleRequest(ctx context.Context, req rpcRequest) rpcResp
 	case "initialize":
 		var p struct {
 			ProtocolVersion string `json:"protocolVersion"`
+			ClientInfo      struct {
+				Name    string `json:"name"`
+				Version string `json:"version"`
+			} `json:"clientInfo"`
 		}
 		_ = json.Unmarshal(req.Params, &p)
+		if s.onInitialize != nil {
+			s.onInitialize(ctx, p.ClientInfo.Name, p.ClientInfo.Version)
+		}
 		pv := "2024-11-05"
 		if p.ProtocolVersion != "" {
 			pv = p.ProtocolVersion

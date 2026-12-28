@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { assertAgentSetup } from './scripts/test-mcp-setup.mjs';
 import { Buffer } from 'node:buffer';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
@@ -438,6 +439,7 @@ CREATE TABLE production_orders(number INTEGER PRIMARY KEY,id TEXT,public_number 
       .getByRole('heading', { name: 'Conexões e fila local' })
       .waitFor();
     await page.getByText('API ativa', { exact: true }).waitFor();
+    await assertAgentSetup(page);
     const review = page.getByRole('region', { name: 'Revisar take incerto' });
     await review.getByText('Projeto projeto-teste').waitFor({ timeout: 5000 });
     await page.getByText('O Flow sinalizou atividade incomum').waitFor();

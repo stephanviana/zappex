@@ -39,6 +39,7 @@ type Config struct {
 
 // Server exposes the local /api/* executor routes, /manage/* management API, and /ws hub.
 type Server struct {
+	agents     agentPresence
 	cfg        Config
 	db         *sql.DB
 	libStore   *library.Store

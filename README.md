@@ -88,6 +88,19 @@ pelo painel. Com `--directory PASTA`, consultam somente essa pasta. Os comandos
 `init` e `package` trabalham sempre em uma única pasta. Consulte a
 [biblioteca](creative-rules/README.md) e a [preparação pelo agente](docs/preparacao-pelo-agente.md).
 
+## Agentes conectados
+
+Em Conexões, o painel lista as sessões MCP ativas pelo nome informado pelo
+cliente. A instalação da configuração não indica uma conexão ativa. O painel
+atualiza a lista a cada 10 segundos; sessões sem sinal de vida expiram após
+60 segundos. Mais de um agente pode estar conectado.
+
+Use **Conectar outro agente** para instalar automaticamente em Codex ou
+Antigravity, ou gerar uma configuração para outro cliente MCP local por stdio.
+A configuração manual fornece command, args e env do executável permanente.
+O formato do arquivo de destino depende do agente. A API precisa estar aberta.
+Esse fluxo não registra provedores remotos.
+
 ## MCP único embutido em Go
 
 O MCP atende clientes locais por stdio, com validação prioritária no Codex e

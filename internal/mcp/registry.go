@@ -13,7 +13,9 @@ func NewFlashFlowServer(apiURL, defaultWorkspace string) (*StdioServer, error) {
 	}
 	srv := NewStdioServer("flashflow", "0.2.0")
 	runtime := flowexec.NewRuntime(browser.LoadConfig, func() string { return client.baseURL })
-	srv.onClose = runtime.Close
+	presence := &agentPresence{api: client}
+	srv.onInitialize = presence.start
+	srv.onClose = func() { presence.close(); runtime.Close() }
 	registerBrowserTools(srv, runtime, client)
 	registerProductionTools(srv, client)
 	registerOrderTools(srv, client, defaultWorkspace)

@@ -1,3 +1,4 @@
+import { McpAgentsPanel } from './McpAgentsPanel';
 import { QueueReview } from './QueueReview';
 import { BrowserPanel } from './BrowserPanel';
 import * as React from 'react';
@@ -5,12 +6,10 @@ import {
   approvePairing,
   cancelPairing,
   getConnectionStatus,
-  installMcp,
   revokeClient,
   seedCreativeRules,
   type ConnectionOverview,
   type QueueTaskSummary,
-  type McpInstallResult,
 } from '../lib/backend';
 import { Icon } from './icons';
 import { Badge } from './ui/badge';
@@ -32,28 +31,30 @@ export function ConnectionsPanel({
   const [status, setStatus] = React.useState<ConnectionOverview | null>(null);
   const [loading, setLoading] = React.useState(false);
   const [codes, setCodes] = React.useState<Record<string, string>>({});
-  const [workspacePath, setWorkspacePath] = React.useState('');
-  const [lastInstall, setLastInstall] = React.useState<McpInstallResult | null>(
-    null,
+  const load = React.useCallback(
+    async (quiet = false): Promise<void> => {
+      setLoading(true);
+      try {
+        const next = await getConnectionStatus();
+        setStatus(next);
+        if (!quiet) onError('');
+      } catch (err) {
+        setStatus(null);
+        if (!quiet)
+          onError(
+            err instanceof Error ? err.message : 'Falha ao consultar conexões.',
+          );
+      } finally {
+        setLoading(false);
+      }
+    },
+    [onError],
   );
-
-  const load = React.useCallback(async (): Promise<void> => {
-    setLoading(true);
-    try {
-      const next = await getConnectionStatus();
-      setStatus(next);
-      onError('');
-    } catch (err) {
-      onError(
-        err instanceof Error ? err.message : 'Falha ao consultar conexões.',
-      );
-    } finally {
-      setLoading(false);
-    }
-  }, [onError]);
 
   React.useEffect(() => {
     void load();
+    const timer = window.setInterval(() => void load(true), 10000);
+    return (): void => window.clearInterval(timer);
   }, [load]);
 
   const handleApprove = async (requestId: string): Promise<void> => {
@@ -95,25 +96,6 @@ export function ConnectionsPanel({
       await load();
     } catch (err) {
       onError(err instanceof Error ? err.message : 'Erro ao revogar cliente.');
-    }
-  };
-
-  const handleInstallMcp = async (
-    client: 'antigravity' | 'codex',
-  ): Promise<void> => {
-    try {
-      onError('');
-      const res = await installMcp(client, workspacePath.trim());
-      setLastInstall(res);
-      onNotice(
-        res.updated
-          ? `Conector MCP configurado para ${client === 'codex' ? 'Codex' : 'Antigravity'}.`
-          : `Configuração ${client === 'codex' ? 'Codex' : 'Antigravity'} já está atualizada.`,
-      );
-    } catch (err) {
-      onError(
-        err instanceof Error ? err.message : 'Erro ao instalar conector MCP.',
-      );
     }
   };
 
@@ -347,62 +329,12 @@ export function ConnectionsPanel({
         </Card>
 
         <Card className="min-w-0 p-5">
-          <div className="mb-4">
-            <h2 className="flex items-center gap-2 text-lg font-semibold">
-              <Icon name="terminal" />
-              Conectores MCP e Biblioteca Inicial
-            </h2>
-            <p className="text-sm text-muted-foreground whitespace-normal">
-              Configure o servidor MCP embutido no FlashFlow (`--mcp`) para
-              Antigravity ou Codex sem alterar demais servidores nem apagar
-              arquivos existentes.
-            </p>
-          </div>
+          <McpAgentsPanel
+            agents={status?.agents ?? []}
+            onError={onError}
+            onNotice={onNotice}
+          />
           <div className="space-y-4">
-            <div className="space-y-2">
-              <label
-                htmlFor="mcp-workspace"
-                className="text-xs font-medium text-muted-foreground"
-              >
-                Workspace de checkout (opcional)
-              </label>
-              <Input
-                id="mcp-workspace"
-                value={workspacePath}
-                onChange={(e) => setWorkspacePath(e.target.value)}
-                placeholder="Padrão: ~/.flashflow/pedidos"
-              />
-            </div>
-            <div className="flex flex-wrap gap-2">
-              <Button
-                size="sm"
-                onClick={() => void handleInstallMcp('antigravity')}
-              >
-                Instalar MCP no Antigravity
-              </Button>
-              <Button
-                size="sm"
-                variant="outline"
-                onClick={() => void handleInstallMcp('codex')}
-              >
-                Instalar MCP no Codex
-              </Button>
-            </div>
-            {lastInstall && (
-              <div className="space-y-1 rounded-lg border border-border bg-muted/40 p-3 text-xs">
-                <p className="font-medium">Última configuração aplicada:</p>
-                <p className="break-all font-mono">{lastInstall.configFile}</p>
-                <p className="break-all font-mono text-muted-foreground">
-                  Binário: {lastInstall.commandPath}
-                </p>
-                {lastInstall.backupFile && (
-                  <p className="break-all font-mono text-muted-foreground">
-                    Backup: {lastInstall.backupFile}
-                  </p>
-                )}
-              </div>
-            )}
-
             <div className="border-t border-border pt-4">
               <h2 className="mb-2 text-sm font-medium">Biblioteca pessoal</h2>
               <p className="mb-3 text-xs text-muted-foreground whitespace-normal">
