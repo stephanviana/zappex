@@ -9,6 +9,7 @@ import {
   revokeClient,
   seedCreativeRules,
   type ConnectionOverview,
+  type QueueTaskSummary,
   type McpInstallResult,
 } from '../lib/backend';
 import { Icon } from './icons';
@@ -132,6 +133,17 @@ export function ConnectionsPanel({
   };
 
   const queue = status?.queue;
+  const lastAttempt = queue?.tasks.reduce<QueueTaskSummary | undefined>(
+    (last, task) => {
+      if (task.state === 'queued' || task.state === 'cancelled') return last;
+      return !last || task.updatedAt >= last.updatedAt ? task : last;
+    },
+    undefined,
+  );
+  const activityWarning =
+    queue?.operatorPaused &&
+    lastAttempt?.lastError?.code === 'flow_unusual_activity' &&
+    lastAttempt;
   const activeClientId = status?.activeClientId ?? '';
 
   return (
@@ -181,6 +193,27 @@ export function ConnectionsPanel({
                     )}
                   </div>
                 </div>
+                {activityWarning && (
+                  <div
+                    role="alert"
+                    className="rounded-lg border border-warning/40 bg-warning/10 p-3 text-sm"
+                  >
+                    <p className="font-semibold text-warning">
+                      O Flow sinalizou atividade incomum
+                    </p>
+                    <p className="mt-1 break-words">
+                      {activityWarning.product} · {activityWarning.video} ·{' '}
+                      {activityWarning.take}
+                    </p>
+                    <p className="mt-2 text-xs">
+                      Confira a sessão e o resultado no projeto do Flow.{' '}
+                      {activityWarning.state === 'uncertain'
+                        ? 'O envio ainda precisa de revisão. '
+                        : ''}
+                      A fila aguarda sua decisão para retomar.
+                    </p>
+                  </div>
+                )}
                 <div className="grid grid-cols-2 gap-2 text-xs text-muted-foreground sm:grid-cols-4">
                   <span>Na fila: {queue.counts.queued ?? 0}</span>
                   <span>

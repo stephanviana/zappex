@@ -325,7 +325,10 @@ func (m *QueueMutations) ApplyProgress(ctx context.Context, clientID, connection
 			return err
 		}
 
-		if msg.State == "uncertain" {
+		// Activity warnings require an explicit operator start, including after
+		// reconnect. Persist the hold together with the affected attempt.
+		activityHold := msg.Error != nil && msg.Error.Code == "flow_unusual_activity"
+		if activityHold || msg.State == "uncertain" {
 			if err := stopForReview(ctx, tx, clientID); err != nil {
 				return err
 			}
@@ -333,7 +336,7 @@ func (m *QueueMutations) ApplyProgress(ctx context.Context, clientID, connection
 
 		// Automatic pre-send retry once in 24h when order auto-retry is enabled and no video/image blocking applies.
 		autoRetried := false
-		if msg.State == "failed" && safe == 1 && batchID.Valid {
+		if !activityHold && msg.State == "failed" && safe == 1 && batchID.Valid {
 			autoRetried = tryApplyAutoRetryTx(ctx, tx, msg.TaskID, clientID, batchID.String, errJSON, nowMs)
 		}
 		if !autoRetried {

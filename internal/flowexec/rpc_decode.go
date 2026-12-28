@@ -151,12 +151,13 @@ func DecodeEnvelope(text, rpcID string) ([]any, error) {
 				errBlob, _ = json.Marshal(entry[5])
 			}
 			errStr := string(errBlob)
+			activity := strings.ToUpper(errStr)
+			if strings.Contains(activity, "UNUSUAL_ACTIVITY") || strings.Contains(activity, "UNUSUAL ACTIVITY") {
+				confirmed := strings.Contains(errStr, "PUBLIC_ERROR_UNUSUAL_ACTIVITY") && entry[2] == nil && (rpcID == "maseQ" || rpcID == "ogiZ0b" || rpcID == "eb1hJf")
+				return nil, NewExecutionError("flow_unusual_activity", "O Flow sinalizou atividade incomum. Confira a sessão e o resultado no projeto antes de decidir sobre a retomada.", false, confirmed)
+			}
 			if strings.Contains(errStr, "PUBLIC_ERROR_UNSAFE_GENERATION") {
 				return nil, NewExecutionError("flow_unsafe_generation", "O Flow recusou o conteúdo deste take. Solicite revisão no chat.", false, true)
-			}
-			if strings.Contains(errStr, "PUBLIC_ERROR_UNUSUAL_ACTIVITY") {
-				confirmed := entry[2] == nil && (rpcID == "maseQ" || rpcID == "ogiZ0b" || rpcID == "eb1hJf")
-				return nil, NewExecutionError("flow_unusual_activity", "O Flow recusou a atividade. Confira o navegador antes de outra tentativa.", false, confirmed)
 			}
 			innerJSON, ok := entry[2].(string)
 			if !ok {

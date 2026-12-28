@@ -298,6 +298,7 @@ export interface QueueTaskSummary {
   take: string;
   state: string;
   revision: number;
+  updatedAt: number;
   result?: { filePath?: string; fileSize?: number } | null;
   lastError?: { code?: string; message?: string } | null;
 }

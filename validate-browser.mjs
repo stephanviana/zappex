@@ -440,6 +440,7 @@ CREATE TABLE production_orders(number INTEGER PRIMARY KEY,id TEXT,public_number 
     await page.getByText('API ativa', { exact: true }).waitFor();
     const review = page.getByRole('region', { name: 'Revisar take incerto' });
     await review.getByText('Projeto projeto-teste').waitFor({ timeout: 5000 });
+    await page.getByText('O Flow sinalizou atividade incomum').waitFor();
     const resume = page.getByRole('button', { name: 'Retomar fila' });
     assert.equal(await resume.isDisabled(), true);
     assert.equal(await review.getByText('Recuperar vídeo').count(), 0);

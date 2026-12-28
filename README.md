@@ -127,7 +127,7 @@ Veja o [contrato de preparação](docs/preparacao-pelo-agente.md).
 ### Revisar uma interrupção
 
 Em **Conexões**, clique em **Atualizar** para ver o take e os recibos da tentativa
-atual.
+atual. Um alerta de atividade incomum durante o take pausa os próximos envios.
 A pausa persiste ao reconectar. Os cookies e o perfil permanecem intactos.
 
 - Com recibos da imagem e da operação, **Recuperar vídeo** acompanha a operação
