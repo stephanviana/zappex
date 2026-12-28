@@ -403,11 +403,74 @@ CREATE TABLE production_orders(number INTEGER PRIMARY KEY,id TEXT,public_number 
       .waitFor();
     assert.equal(await page.getByRole('alert').count(), 0);
 
+    const reviewDb = new DatabaseSync(
+      join(writeHome, 'data', 'flashflow.sqlite'),
+    );
+    reviewDb.exec('PRAGMA busy_timeout=5000');
+    const taskId = '22222222-2222-4222-8222-222222222222';
+    reviewDb
+      .prepare(
+        'INSERT OR REPLACE INTO queue_controls(client_id,running,operator_paused) VALUES(?,0,1)',
+      )
+      .run(galleryClient);
+    reviewDb
+      .prepare(
+        "INSERT INTO queue_tasks(id,client_id,task_key,input,input_hash,state,attempt_count,max_attempts,revision,created_at,updated_at,next_attempt_at,last_error) VALUES(?,?,'review-key',?,'fixture','uncertain',1,1,2,1,2,1,?)",
+      )
+      .run(
+        taskId,
+        galleryClient,
+        JSON.stringify({
+          product: 'Produto incerto',
+          video: 'Vídeo A',
+          take: 'Cena inicial',
+          flow: { projectId: 'projeto-teste' },
+        }),
+        JSON.stringify({ code: 'flow_unusual_activity' }),
+      );
+    reviewDb
+      .prepare(
+        "INSERT INTO queue_attempts(id,task_id,number,connection_id,started_at,finished_at,state) VALUES('attempt-test',?,1,'synthetic',1,2,'uncertain')",
+      )
+      .run(taskId);
     await page.getByRole('button', { name: 'Conexões' }).click();
     await page
       .getByRole('heading', { name: 'Conexões e fila local' })
       .waitFor();
     await page.getByText('API ativa', { exact: true }).waitFor();
+    const review = page.getByRole('region', { name: 'Revisar take incerto' });
+    await review.getByText('Projeto projeto-teste').waitFor({ timeout: 5000 });
+    const resume = page.getByRole('button', { name: 'Retomar fila' });
+    assert.equal(await resume.isDisabled(), true);
+    assert.equal(await review.getByText('Recuperar vídeo').count(), 0);
+    await assertNoOverflow(page);
+    await review.getByText('Não enviado').click();
+    await review.getByText('Voltar').click();
+    await review.getByText('Encerrar como falha').click();
+    await review.getByText('Confirmar decisão').click();
+    await review.waitFor({ state: 'hidden', timeout: 5000 });
+    assert.equal(
+      reviewDb.prepare('SELECT state FROM queue_tasks WHERE id=?').get(taskId)
+        .state,
+      'failed',
+    );
+    assert.equal(
+      reviewDb
+        .prepare('SELECT operator_paused FROM queue_controls WHERE client_id=?')
+        .get(galleryClient).operator_paused,
+      1,
+    );
+    await resume.click();
+    await page
+      .getByRole('button', { name: 'Pausar fila' })
+      .waitFor({ timeout: 5000 });
+    assert.equal(
+      reviewDb
+        .prepare('SELECT COUNT(*) AS n FROM queue_attempts WHERE task_id=?')
+        .get(taskId).n,
+      1,
+    );
+    reviewDb.close();
     await assertNoOverflow(page);
     assert.equal(await page.getByRole('alert').count(), 0);
     await page.close();

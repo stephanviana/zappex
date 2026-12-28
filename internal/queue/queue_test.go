@@ -263,6 +263,13 @@ func TestDownloadRecoveryAndCompletedRevision(t *testing.T) {
 	}
 
 	taskUncert, _ := qDB.GetTask(ctx, sums[0].ID)
+	info, err := NewQueueRepository(qDB).SummaryByID(ctx, taskUncert.ID)
+	if err != nil || info.Review == nil || !info.Review.CanRecover || !info.Review.HasReceipt || info.Review.OperationID != "OP_OK_1" || info.Review.AttemptID != attID || info.Review.ProjectID != projectID {
+		t.Fatal(info.Review, err)
+	}
+	if _, err := mut.Action(ctx, clientID, QueueActionRequest{RequestID: uuid.NewString(), ExpectedRevision: info.Revision, TaskID: info.ID, Action: "resolve", Outcome: "not_submitted"}, 1450, "desktop", nil); err == nil {
+		t.Fatal("contradiction with recorded generation accepted")
+	}
 	recov, err := dl.Authorize(ctx, sums[0].ID, DownloadRecoveryApproval{
 		RequestID:        uuid.NewString(),
 		ExpectedRevision: taskUncert.Revision,

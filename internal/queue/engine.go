@@ -162,7 +162,9 @@ func (e *Engine) OnDisconnect(ctx context.Context, connectionID string, nowMs in
 				nowMs, string(errPayload), it.attemptID,
 			)
 		}
-		_, _ = tx.ExecContext(ctx, `UPDATE queue_controls SET running=0 WHERE client_id=?`, it.clientID)
+		if err := stopForReview(ctx, tx, it.clientID); err != nil {
+			return err
+		}
 		_ = AppendEventTx(ctx, tx, it.id, "uncertain", nowMs, it.attemptID, "connection_lost", "WebSocket disconnected")
 	}
 	return tx.Commit()
@@ -220,7 +222,9 @@ func (e *Engine) expireTimedOutTasks(ctx context.Context, nowMs int64) error {
 				nowMs, string(errPayload), it.attemptID,
 			)
 		}
-		_, _ = tx.ExecContext(ctx, `UPDATE queue_controls SET running=0 WHERE client_id=?`, it.clientID)
+		if err := stopForReview(ctx, tx, it.clientID); err != nil {
+			return err
+		}
 		_ = AppendEventTx(ctx, tx, it.id, "uncertain", nowMs, it.attemptID, "timeout", "15 minute deadline expired")
 	}
 	return tx.Commit()

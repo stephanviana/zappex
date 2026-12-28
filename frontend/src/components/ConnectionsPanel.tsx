@@ -1,3 +1,4 @@
+import { QueueReview } from './QueueReview';
 import { BrowserPanel } from './BrowserPanel';
 import * as React from 'react';
 import {
@@ -179,9 +180,6 @@ export function ConnectionsPanel({
                       <Badge variant="destructive">Revisão necessária</Badge>
                     )}
                   </div>
-                  <p className="text-xs text-muted-foreground">
-                    Controle a fila pelo agente conectado ao MCP.
-                  </p>
                 </div>
                 <div className="grid grid-cols-2 gap-2 text-xs text-muted-foreground sm:grid-cols-4">
                   <span>Na fila: {queue.counts.queued ?? 0}</span>
@@ -198,6 +196,13 @@ export function ConnectionsPanel({
                     {(queue.counts.uncertain ?? 0) + (queue.counts.failed ?? 0)}
                   </span>
                 </div>
+                <QueueReview
+                  clientId={activeClientId}
+                  queue={queue}
+                  reload={load}
+                  onNotice={onNotice}
+                  onError={onError}
+                />
               </div>
             )}
 

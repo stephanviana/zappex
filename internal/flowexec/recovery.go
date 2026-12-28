@@ -49,15 +49,27 @@ func (r *Runtime) RecoverDownload(ctx context.Context, recoveryID string) (queue
 	if err == nil {
 		err = update(queue.DownloadRecoveryAction{Action: "complete", Result: result})
 	}
-	if err != nil && ctx.Err() == nil {
-		_ = update(queue.DownloadRecoveryAction{Action: "fail", Code: "download_recovery_unconfirmed"})
+	if err != nil {
+		// A cancelled browser wait must not strand the local authorization in claimed.
+		report, cancel := context.WithTimeout(context.WithoutCancel(ctx), 5*time.Second)
+		defer cancel()
+		failure := queue.DownloadRecoveryAction{RecoveryID: recoveryID, Action: "fail", Code: "download_recovery_unconfirmed"}
+		_ = api.CallSigned(report, "POST", "/api/queue/download-recovery", failure, &recovery)
 	}
 	return recovery, err
 }
 
 func recoverVideo(ctx context.Context, page *browser.PageSession, downloads string, command queue.DownloadRecoveryCommand, update func(queue.DownloadRecoveryAction) error) (*queue.QueueResult, error) {
-	if _, err := browser.RequireIdleProject(ctx, page, command.ProjectID); err != nil {
+	// On the correct project, the read RPC verifies the origin, project and
+	// session itself. Recovering an existing operation needs no editor or click.
+	var currentURL string
+	if err := page.Eval(ctx, "location.href", &currentURL); err != nil {
 		return nil, err
+	}
+	if command.ProjectID == "" || browser.ParseProjectID(currentURL) != command.ProjectID {
+		if _, err := browser.RequireIdleProject(ctx, page, command.ProjectID); err != nil {
+			return nil, err
+		}
 	}
 	media, url, err := WaitForRPCVideo(ctx, page, command.ProjectID, command.OperationID)
 	if err != nil {

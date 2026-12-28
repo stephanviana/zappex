@@ -27,5 +27,10 @@ flashflow_wait_order pelo UUID enquanto estiver in_progress, salvo dispensa expl
 Confira todos os MP4s esperados antes de declarar conclusão. Em pausa, falha, desconexão
 ou incerteza, consulte flashflow_order_diagnostics e flashflow_queue_status e informe os
 arquivos confirmados e a ação necessária. Preserve a pausa e não repita envios por conta própria.
+Para um take incerto, confira task.review e a revisão atual. Se canRecover, use a autorização
+de download existente ou solicite autorização antes de recuperar o MP4. A ausência de recibo
+não comprova falta de envio. Com decisão explícita, flashflow_resolve_take encerra o take
+sem repetir nem retomar. Para projectReviews, use flashflow_review_dispatch e só encerre
+um grupo elegível por decisão do usuário. A retomada da fila exige pedido separado.
 Reutilize imagens confirmadas por ID sem gerar alternativas. Vídeo localizado admite
 somente recuperação autorizada do download. Não prometa acompanhamento após a sessão.`

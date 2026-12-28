@@ -124,6 +124,28 @@ Na clonagem `preserve-copy`, a transcrição por cena protege também trechos se
 fala. A revisão aceita copy vazia e mantém as verificações da imagem e dos recibos.
 Veja o [contrato de preparação](docs/preparacao-pelo-agente.md).
 
+### Revisar uma interrupção
+
+Em **Conexões**, clique em **Atualizar** para ver o take e os recibos da tentativa
+atual.
+A pausa persiste ao reconectar. Os cookies e o perfil permanecem intactos.
+
+- Com recibos da imagem e da operação, **Recuperar vídeo** acompanha a operação
+  por RPC e baixa o MP4 pelo Chrome. No projeto já aberto, a consulta funciona
+  mesmo com o editor oculto. A troca de projeto mantém as verificações da interface.
+- Sem confirmação, confira o projeto antes de decidir. **Encerrar como falha**
+  finaliza o take e invalida a recuperação pendente. **Não enviado** exige
+  confirmação do usuário e fica indisponível com recibo de geração.
+- O agente pode consultar `flashflow_queue_status` e `flashflow_order_diagnostics`.
+  A decisão sobre o take usa `flashflow_resolve_take`. Para criação de projeto
+  incerta, o agente revisa o grupo com `flashflow_review_dispatch` e pode
+  encerrá-lo definitivamente com `flashflow_close_dispatch` mediante autorização.
+  O grupo encerrado mantém seu histórico e deixa de bloquear os demais.
+- A resolução não reenvia o take nem libera a fila. Depois de revisar as
+  pendências, use **Retomar fila** ou solicite `flashflow_queue_control` ao agente.
+  A retomada executa o trabalho já autorizado. Takes que dependem de uma imagem
+  ausente não recebem uma imagem substituta automaticamente.
+
 O painel registra o próprio executável do FlashFlow (`--mcp`) no Antigravity ou
 Codex somente quando o usuário aciona a instalação e o aplicativo compilado
 está disponível. Preserva os demais servidores e não cria backups por padrão.

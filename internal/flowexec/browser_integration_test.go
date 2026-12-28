@@ -157,6 +157,13 @@ func TestNativeTakeInIsolatedChrome(t *testing.T) {
 		if len(before) != 4 || before[0] != "maseQ" || before[1] != "ogiZ0b" || before[2] != "eb1hJf" || before[3] != "eb1hJf" {
 			t.Fatalf("generation budgets or reuse changed: %v", before)
 		}
+		var hidden bool
+		if err := page.Eval(ctx, `(()=>{const fields=document.querySelectorAll('textarea,[contenteditable]');fields.forEach(e=>e.style.display='none');return fields.length>0})()`, &hidden); err != nil || !hidden {
+			t.Fatal("fixture did not hide composer", err)
+		}
+		if snap, err := browser.InspectSession(ctx, page); err != nil || snap.State == "ready" {
+			t.Fatal("recovery should not require the editor", err)
+		}
 		var actions []string
 		result, err := recoverVideo(ctx, page, cfg.DownloadsDir, queue.DownloadRecoveryCommand{AttemptID: uuid.NewString(), ProjectID: command.Flow.ProjectID, ImageMediaID: "frame", OperationID: "video-operation", Output: &queue.FlowOutput{Root: "Flow", Directory: "Videos/product--fixture", Filename: "03-CTA.mp4"}}, func(action queue.DownloadRecoveryAction) error { actions = append(actions, action.Action); return nil })
 		_ = page.Eval(ctx, "window.calls", &after)

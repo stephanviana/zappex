@@ -204,7 +204,7 @@ func registerTakeAndRevisionTools(srv *StdioServer, api *AgentClient) {
 
 	srv.RegisterTool(ToolDef{
 		Name:        "flashflow_resolve_take",
-		Description: "Registra decisão do usuário (failed ou not_submitted) para um take incerto.",
+		Description: "Registra a decisão autorizada sobre um take incerto, sem retomar a fila. Confira task.review e prefira recuperar o download se canRecover. Use failed para encerrar e not_submitted apenas após confirmar ausência de envio.",
 		InputSchema: schemaObject([]string{"order", "taskId", "expectedRevision", "outcome", "userAuthorized"}, map[string]any{
 			"order":            schemaOrderRef(),
 			"taskId":           map[string]any{"type": "string"},

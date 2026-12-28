@@ -10,6 +10,7 @@ import (
 	"flashflow/internal/db"
 	"flashflow/internal/library"
 	"flashflow/internal/materials"
+	"flashflow/internal/queue"
 	"flashflow/internal/security"
 	"github.com/google/uuid"
 )
@@ -53,6 +54,10 @@ func setupAuthorizedExecutor(t *testing.T, dbPath string) (*security.ClientStore
 }
 
 func TestCompilerAndDispatchFullLifecycle(t *testing.T) {
+	t.Run("pending", func(t *testing.T) { verifyDispatchLifecycle(t, false) })
+	t.Run("uncertain project", func(t *testing.T) { verifyDispatchLifecycle(t, true) })
+}
+func verifyDispatchLifecycle(t *testing.T, uncertain bool) {
 	ctx := context.Background()
 	tempDir := t.TempDir()
 	dbPath := filepath.Join(tempDir, "app.sqlite")
@@ -223,10 +228,60 @@ func TestCompilerAndDispatchFullLifecycle(t *testing.T) {
 	if err != nil || resumed.State != "pending" {
 		t.Fatalf("resume failed: %#v err=%v", resumed, err)
 	}
-	// Closing the now-pending (0 queue_tasks) dispatch should mark closure without removing body.
+	q := queue.NewQueueDatabase(rwDB)
+	mut := queue.NewQueueMutations(q)
+	var batchID string
+	if uncertain {
+		if err := rwDB.QueryRowContext(ctx, "SELECT batch_id FROM order_dispatches WHERE dispatch_id=?", dispatchID).Scan(&batchID); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := mut.Control(ctx, clientID, "start", true); err != nil {
+			t.Fatal(err)
+		}
+		store := batches.NewBatchStore(rwDB)
+		prep, err := store.Prepare(ctx, clientID, batches.BatchDraft{ID: batchID, Name: "Tentativa", Mode: "new-project"}, 7100)
+		if err != nil {
+			t.Fatal(err)
+		}
+		claim, err := store.ClaimCreation(ctx, clientID, batchID, prep.Batch.Revision, 7200)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, err := store.SettleCreation(ctx, clientID, batches.BatchAction{ID: batchID, AttemptID: claim.AttemptID, Outcome: "uncertain"}, 7300); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := dStore.Update(ctx, clientID, batches.DispatchUpdate{ID: dispatchID, State: "blocked", Failure: &batches.DispatchFailure{Stage: "project-creation", Code: "project_creation_unknown", Sent: true}}); err != nil {
+			t.Fatal(err)
+		}
+		snap, err := queue.NewQueueRepository(q).Snapshot(ctx, clientID)
+		if err != nil || !snap.OperatorPaused || !snap.BlockedByReview || len(snap.ProjectReviews) != 1 || snap.ProjectReviews[0].OrderID != created.ID {
+			t.Fatal(err, snap)
+		}
+		if _, err := mut.Control(ctx, clientID, "start", true); err == nil {
+			t.Fatal("unreviewed project")
+		}
+		resumed, err = ReviewDispatch(ctx, dbPath, clients, created.ID, dispatchID)
+		if err != nil || resumed.Resumable || !resumed.Closable {
+			t.Fatal(err, resumed)
+		}
+	}
+	// Closing preserves the group and its creation history.
 	closedRev, err := CloseDispatch(ctx, dbPath, clients, created.ID, dispatchID, resumed.ReviewHash, resumed.PreparationHash, "Fechado no teste", 8000)
 	if err != nil || closedRev.Closure == nil || closedRev.Closable {
 		t.Fatalf("close dispatch failed: %#v err=%v", closedRev, err)
+	}
+	if uncertain {
+		snap, err := queue.NewQueueRepository(q).Snapshot(ctx, clientID)
+		if err != nil || !snap.OperatorPaused || snap.BlockedByReview || snap.Running {
+			t.Fatal(err, snap)
+		}
+		if running, err := mut.Control(ctx, clientID, "start", true); err != nil || !running {
+			t.Fatal("closed group still blocks other work", err)
+		}
+		var status string
+		if err := rwDB.QueryRowContext(ctx, "SELECT status FROM flow_batches WHERE id=? AND creation_attempt_id IS NOT NULL", batchID).Scan(&status); err != nil || status != "uncertain" {
+			t.Fatal(err, status)
+		}
 	}
 }
 

@@ -224,6 +224,9 @@ func (s *BatchStore) SettleCreation(ctx context.Context, clientID string, action
 			return BatchReply{}, err
 		}
 	case "uncertain":
+		if _, err := tx.ExecContext(ctx, `UPDATE queue_controls SET running=0,operator_paused=1 WHERE client_id=?`, clientID); err != nil {
+			return BatchReply{}, err
+		}
 		if _, err := tx.ExecContext(ctx,
 			`UPDATE flow_batches
 			 SET status='uncertain', revision=revision+1, updated_at=?

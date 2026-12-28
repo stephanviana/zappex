@@ -92,6 +92,9 @@ func (m *QueueMutations) Action(
 		if req.Outcome != "failed" && req.Outcome != "not_submitted" {
 			return TaskSummary{}, security.BadRequest("Desfecho inválido para resolução.")
 		}
+		if err := resolveUncertain(ctx, tx, task, req.Outcome, nowMs); err != nil {
+			return TaskSummary{}, err
+		}
 		safe := 0
 		if req.Outcome == "not_submitted" {
 			safe = 1

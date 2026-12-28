@@ -128,36 +128,38 @@ type QueueCheckpointMessage struct {
 
 // TaskSummary matches taskSummarySchema returned in GET /api/queue.
 type TaskSummary struct {
-	BatchID       *string      `json:"batchId,omitempty"`
-	BatchName     *string      `json:"batchName,omitempty"`
-	ID            string       `json:"id"`
-	TaskKey       string       `json:"taskKey"`
-	Executor      string       `json:"executor"`
-	Step          *string      `json:"step"`
-	Product       string       `json:"product"`
-	Video         string       `json:"video"`
-	Format        string       `json:"format"`
-	Take          string       `json:"take"`
-	State         string       `json:"state"`
-	AttemptCount  int          `json:"attemptCount"`
-	MaxAttempts   int          `json:"maxAttempts"`
-	Revision      int          `json:"revision"`
-	CreatedAt     int64        `json:"createdAt"`
-	UpdatedAt     int64        `json:"updatedAt"`
-	NextAttemptAt int64        `json:"nextAttemptAt"`
-	GenerationID  *string      `json:"generationId"`
-	SafeToRetry   bool         `json:"safeToRetry"`
-	Result        *QueueResult `json:"result"`
-	LastError     *QueueError  `json:"lastError"`
+	Review        *UncertainReview `json:"review,omitempty"`
+	BatchID       *string          `json:"batchId,omitempty"`
+	BatchName     *string          `json:"batchName,omitempty"`
+	ID            string           `json:"id"`
+	TaskKey       string           `json:"taskKey"`
+	Executor      string           `json:"executor"`
+	Step          *string          `json:"step"`
+	Product       string           `json:"product"`
+	Video         string           `json:"video"`
+	Format        string           `json:"format"`
+	Take          string           `json:"take"`
+	State         string           `json:"state"`
+	AttemptCount  int              `json:"attemptCount"`
+	MaxAttempts   int              `json:"maxAttempts"`
+	Revision      int              `json:"revision"`
+	CreatedAt     int64            `json:"createdAt"`
+	UpdatedAt     int64            `json:"updatedAt"`
+	NextAttemptAt int64            `json:"nextAttemptAt"`
+	GenerationID  *string          `json:"generationId"`
+	SafeToRetry   bool             `json:"safeToRetry"`
+	Result        *QueueResult     `json:"result"`
+	LastError     *QueueError      `json:"lastError"`
 }
 
 // QueueSnapshot matches queueSnapshotSchema expected by flow-mcp and UI.
 type QueueSnapshot struct {
-	Running         bool           `json:"running"`
-	OperatorPaused  bool           `json:"operatorPaused,omitempty"`
-	BlockedByReview bool           `json:"blockedByReview"`
-	Tasks           []TaskSummary  `json:"tasks"`
-	Counts          map[string]int `json:"counts"`
+	ProjectReviews  []ProjectReview `json:"projectReviews,omitempty"`
+	Running         bool            `json:"running"`
+	OperatorPaused  bool            `json:"operatorPaused,omitempty"`
+	BlockedByReview bool            `json:"blockedByReview"`
+	Tasks           []TaskSummary   `json:"tasks"`
+	Counts          map[string]int  `json:"counts"`
 }
 
 // TaskRecord mirrors a full queue_tasks database row.

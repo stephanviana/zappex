@@ -47,48 +47,22 @@ func (d *DownloadRecoveries) Authorize(ctx context.Context, taskID string, req D
 		return DownloadRecoveryRecord{}, security.BadRequest("Take sem metadados do Flow.")
 	}
 
-	attempts, err := d.q.ListAttempts(ctx, taskID)
-	if err != nil || len(attempts) == 0 {
-		return DownloadRecoveryRecord{}, security.Conflict("Tentativa anterior não encontrada para recuperação.")
-	}
-	lastAttempt := attempts[len(attempts)-1]
-
-	cps, err := d.q.ListCheckpoints(ctx, taskID)
+	review, err := d.q.reviewAttempt(ctx, task)
 	if err != nil {
 		return DownloadRecoveryRecord{}, err
 	}
-	var opID, imgMediaID, vidMediaID string
-	for _, cp := range cps {
-		if cp.AttemptID != lastAttempt.ID {
-			continue
-		}
-		var body struct {
-			OperationID string `json:"operationId"`
-			MediaID     string `json:"mediaId"`
-		}
-		_ = json.Unmarshal([]byte(cp.Payload), &body)
-		switch cp.Stage {
-		case "image_generated", "image_reused":
-			imgMediaID = body.MediaID
-		case "video_submitted":
-			opID = body.OperationID
-		case "video_ready":
-			vidMediaID = body.MediaID
-		}
+	if !review.CanRecover || review.RecoveryID != "" {
+		return DownloadRecoveryRecord{}, security.Conflict("Recuperação exige recibos da imagem e do vídeo na tentativa atual e nenhuma recuperação ativa.")
 	}
-	if opID == "" || imgMediaID == "" {
-		return DownloadRecoveryRecord{}, security.Conflict("Recuperação exige envio de vídeo e imagem confirmados nos checkpoints.")
-	}
-
 	recoveryID := uuid.NewString()
 	cmd := DownloadRecoveryCommand{
 		RecoveryID:   recoveryID,
 		TaskID:       task.ID,
-		AttemptID:    lastAttempt.ID,
+		AttemptID:    review.AttemptID,
 		ProjectID:    task.Input.Flow.ProjectID,
-		ImageMediaID: imgMediaID,
-		OperationID:  opID,
-		VideoMediaID: vidMediaID,
+		ImageMediaID: review.ImageID,
+		OperationID:  review.OperationID,
+		VideoMediaID: review.VideoID,
 		Output:       task.Input.Flow.Output,
 	}
 	cmdRaw, err := batches.MarshalCompact(cmd)
@@ -100,13 +74,18 @@ func (d *DownloadRecoveries) Authorize(ctx context.Context, taskID string, req D
 		return DownloadRecoveryRecord{}, err
 	}
 
-	if _, err := d.q.DB().ExecContext(ctx,
+	inserted, err := d.q.DB().ExecContext(ctx,
 		`INSERT INTO queue_download_recoveries
 		 (id, client_id, task_id, attempt_id, task_revision, command, body_hash, state, authorized_at, video_media_id)
-		 VALUES (?, ?, ?, ?, ?, ?, ?, 'authorized', ?, ?)`,
-		recoveryID, task.ClientID, task.ID, lastAttempt.ID, task.Revision, string(cmdRaw), bodyHash, nowMs, nullableStr(vidMediaID),
-	); err != nil {
+		 SELECT ?, ?, ?, ?, ?, ?, ?, 'authorized', ?, ? WHERE EXISTS (
+    SELECT 1 FROM queue_tasks WHERE id=? AND revision=? AND state='uncertain')`,
+		recoveryID, task.ClientID, task.ID, review.AttemptID, task.Revision, string(cmdRaw), bodyHash, nowMs, nullableStr(review.VideoID), task.ID, task.Revision,
+	)
+	if err != nil {
 		return DownloadRecoveryRecord{}, security.Conflict("Já existe uma recuperação ativa para este take.")
+	}
+	if n, _ := inserted.RowsAffected(); n != 1 {
+		return DownloadRecoveryRecord{}, security.Conflict("A revisão do take mudou. Atualize o diagnóstico.")
 	}
 	return d.Status(ctx, recoveryID)
 }
@@ -189,7 +168,11 @@ func (d *DownloadRecoveries) Action(ctx context.Context, clientID string, act Do
 
 	switch act.Action {
 	case "claim":
-		if state != "authorized" {
+		var current int
+		if err := tx.QueryRowContext(ctx, "SELECT COUNT(*) FROM queue_tasks WHERE id=? AND revision=? AND state='uncertain'", taskID, expectedTaskRev).Scan(&current); err != nil {
+			return DownloadRecoveryRecord{}, err
+		}
+		if state != "authorized" || current != 1 {
 			return DownloadRecoveryRecord{}, security.Conflict("Recuperação já iniciada ou encerrada.")
 		}
 		if _, err := tx.ExecContext(ctx,
@@ -251,6 +234,9 @@ func (d *DownloadRecoveries) Action(ctx context.Context, clientID string, act Do
 			`UPDATE queue_attempts SET state='completed', finished_at=? WHERE id=?`,
 			nowMs, attemptID,
 		); err != nil {
+			return DownloadRecoveryRecord{}, err
+		}
+		if err := stopForReview(ctx, tx, clientID); err != nil {
 			return DownloadRecoveryRecord{}, err
 		}
 		if err := AppendEventTx(ctx, tx, taskID, "completed", nowMs, attemptID, "download_recovered", ""); err != nil {

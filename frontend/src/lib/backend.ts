@@ -283,6 +283,15 @@ export interface PairingRequest {
 }
 
 export interface QueueTaskSummary {
+  review?: {
+    projectId: string;
+    operationId?: string;
+    videoId?: string;
+    imageId?: string;
+    hasReceipt: boolean;
+    canRecover: boolean;
+    recoveryState?: string;
+  };
   id: string;
   product: string;
   video: string;
@@ -294,6 +303,12 @@ export interface QueueTaskSummary {
 }
 
 export interface QueueSnapshot {
+  projectReviews?: {
+    name: string;
+    batchId: string;
+    orderId?: string;
+    dispatchId?: string;
+  }[];
   running: boolean;
   operatorPaused?: boolean;
   blockedByReview: boolean;

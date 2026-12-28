@@ -175,11 +175,11 @@ func (m *QueueMutations) Control(ctx context.Context, clientID, action string, o
 		if uncertCount > 0 {
 			return false, security.Conflict("Há takes incertos pendentes de revisão antes de iniciar a fila.")
 		}
-		var badBatch int
-		if err := tx.QueryRowContext(ctx, `SELECT COUNT(*) FROM flow_batches WHERE client_id=? AND status='uncertain'`, clientID).Scan(&badBatch); err != nil {
+		projects, err := pendingProjects(ctx, tx, clientID)
+		if err != nil {
 			return false, err
 		}
-		if badBatch > 0 {
+		if len(projects) > 0 {
 			return false, security.Conflict("Há criação de projeto incerta aguardando revisão.")
 		}
 		if _, err := tx.ExecContext(ctx, `UPDATE queue_controls SET running=1, operator_paused=0 WHERE client_id=?`, clientID); err != nil {
@@ -325,6 +325,12 @@ func (m *QueueMutations) ApplyProgress(ctx context.Context, clientID, connection
 			return err
 		}
 
+		if msg.State == "uncertain" {
+			if err := stopForReview(ctx, tx, clientID); err != nil {
+				return err
+			}
+		}
+
 		// Automatic pre-send retry once in 24h when order auto-retry is enabled and no video/image blocking applies.
 		autoRetried := false
 		if msg.State == "failed" && safe == 1 && batchID.Valid {
@@ -343,9 +349,7 @@ func (m *QueueMutations) ApplyProgress(ctx context.Context, clientID, connection
 			if err := AppendEventTx(ctx, tx, msg.TaskID, msg.State, nowMs, msg.AttemptID, msg.State, errMsg); err != nil {
 				return err
 			}
-			if msg.State == "uncertain" {
-				_, _ = tx.ExecContext(ctx, `UPDATE queue_controls SET running=0 WHERE client_id=?`, clientID)
-			}
+
 		}
 	default:
 		return security.BadRequest("Estado de progresso inválido.")

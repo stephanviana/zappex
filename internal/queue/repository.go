@@ -84,16 +84,15 @@ func (r *QueueRepository) Snapshot(ctx context.Context, clientID string) (QueueS
 		tasks = append(tasks, summary)
 	}
 
-	if !blockedByReview {
-		var uncertBatches int
-		_ = r.q.DB().QueryRowContext(ctx, `SELECT COUNT(*) FROM flow_batches WHERE client_id=? AND status='uncertain'`, clientID).Scan(&uncertBatches)
-		blockedByReview = uncertBatches > 0
+	projects, err := pendingProjects(ctx, r.q.DB(), clientID)
+	if err != nil {
+		return QueueSnapshot{}, err
 	}
-
 	return QueueSnapshot{
 		Running:         running,
 		OperatorPaused:  paused,
-		BlockedByReview: blockedByReview,
+		BlockedByReview: blockedByReview || len(projects) > 0,
+		ProjectReviews:  projects,
 		Tasks:           tasks,
 		Counts:          counts,
 	}, nil
@@ -174,7 +173,13 @@ func (r *QueueRepository) toSummary(ctx context.Context, rec TaskRecord, batchNa
 		g := rec.GenerationID
 		genPtr = &g
 	}
-	if rec.ActiveAttemptID != "" || rec.State != "queued" {
+	var review *UncertainReview
+	if rec.State == "uncertain" {
+		review, _ = r.q.reviewAttempt(ctx, rec)
+		if review != nil && review.step != "" {
+			stepPtr = &review.step
+		}
+	} else if rec.ActiveAttemptID != "" || rec.State != "queued" {
 		var latestStage string
 		_ = r.q.DB().QueryRowContext(ctx,
 			`SELECT stage FROM queue_checkpoints WHERE task_id=? ORDER BY sequence DESC LIMIT 1`,
@@ -186,6 +191,7 @@ func (r *QueueRepository) toSummary(ctx context.Context, rec TaskRecord, batchNa
 	}
 
 	return TaskSummary{
+		Review:        review,
 		BatchID:       bIDPtr,
 		BatchName:     bNamePtr,
 		ID:            rec.ID,
