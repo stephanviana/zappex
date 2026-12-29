@@ -11,6 +11,7 @@ import { Icon } from './icons';
 import { Card } from './ui/card';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
+import { Badge } from './ui/badge';
 function Toggle({
   label,
   description,
@@ -45,9 +46,11 @@ export function SettingsPanel({
   preferences,
   savePreferences,
   environment,
+  formats,
   connected,
   onError,
   onNotice,
+  onLibrary,
 }: {
   preferences: Preferences;
   savePreferences: (value: Preferences) => void;
@@ -266,6 +269,50 @@ export function SettingsPanel({
           <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
             Feche o Chrome dedicado e desconecte o executor antes de alterar.
           </p>
+        </Card>
+        <Card className="settings-card">
+          <header className="panel-heading">
+            <h2 className="flex items-center gap-3">
+              <Icon name="book" className="h-5 w-5 text-[var(--link)]" />
+              Regras criativas
+            </h2>
+            <Badge variant="default">{formats.length} formatos</Badge>
+          </header>
+          {[
+            {
+              label: 'Formatos oficiais',
+              source: 'official',
+              icon: 'shield' as const,
+              detail: 'Disponíveis pelo pacote de regras criativas.',
+            },
+            {
+              label: 'Formatos pessoais',
+              source: 'personal',
+              icon: 'edit' as const,
+              detail: 'Suas cópias editáveis na pasta pessoal.',
+            },
+          ].map((item) => (
+            <div className="rules-summary" key={item.source}>
+              <span className="icon-tile">
+                <Icon name={item.icon} />
+              </span>
+              <div>
+                <strong>{item.label}</strong>
+                <p>{item.detail}</p>
+              </div>
+              <strong className="ml-auto text-xl">
+                {formats.filter((entry) => entry.source === item.source).length}
+              </strong>
+            </div>
+          ))}
+          <Button
+            variant="outline"
+            className="mt-5 self-start"
+            onClick={onLibrary}
+          >
+            <Icon name="book" />
+            Gerenciar biblioteca
+          </Button>
         </Card>
       </div>
     </section>
