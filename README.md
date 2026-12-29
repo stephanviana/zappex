@@ -233,6 +233,12 @@ com o executável permanente. Não iniciou turnos de IA nem gerações.
 A aceitação no Antigravity e a conferência do Google Flow real continuam
 separadas; testes sintéticos não autorizam gerações pagas.
 
+Na Biblioteca, **Pacote Creative Rules** instala e atualiza um ZIP local validado
+por checksums. A prévia mostra versão e formatos antes da instalação. Cada
+versão ocupa uma pasta própria em `~/.zappex/rules-packages`. A escolha ativa
+fica no SQLite, prevalece sobre o pacote distribuído e preserva formatos
+pessoais e capturas. Versões anteriores permanecem armazenadas.
+
 `pnpm package:rules` é o comando de desenvolvimento para gerar um ZIP independente
 com a versão do manifest.json do pacote. O comando preserva um destino existente
 e não gera executável nem instalador do aplicativo. Execute-o somente quando

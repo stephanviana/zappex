@@ -104,7 +104,7 @@ func (s *Service) GetOrder(idOrNumber string) (orders.Summary, error) {
 func (s *Service) CreateOrder(draft orders.OrderDraft) (orders.Summary, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
-	catalogue, err := creativerules.Store(s.paths.LibraryDir).OrderFormats()
+	catalogue, err := creativerules.Store(s.paths.LibraryDir, s.paths.DatabasePath).OrderFormats()
 	draft.PreparationMode = orders.FlexiblePreparation
 	if err != nil {
 		return orders.Summary{}, err
@@ -125,7 +125,7 @@ func (s *Service) CancelOrder(id string) (orders.Summary, error) {
 }
 
 func (s *Service) ListFormats() (FormatsSnapshot, error) {
-	catalog, err := creativerules.Store(s.paths.LibraryDir).Catalog()
+	catalog, err := creativerules.Store(s.paths.LibraryDir, s.paths.DatabasePath).Catalog()
 	if err != nil {
 		return FormatsSnapshot{}, err
 	}

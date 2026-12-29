@@ -79,7 +79,7 @@ func New(ctx context.Context, cfg Config) (*Server, error) {
 	if err != nil {
 		return nil, err
 	}
-	libStore := creativerules.Store(cfg.Paths.LibraryDir)
+	libStore := creativerules.Store(cfg.Paths.LibraryDir, cfg.Paths.DatabasePath)
 
 	clients := security.NewClientStore(database)
 	sigs := security.NewSignatureService(database, clients)

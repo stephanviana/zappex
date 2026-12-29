@@ -277,7 +277,11 @@ func (s *Service) InstallMCP(client, workspace string) (mcpinstall.Result, error
 
 // SeedCreativeRules populates an empty/new local creative library from bundled defaults.
 func (s *Service) SeedCreativeRules() (library.Status, error) {
-	if _, err := creativerules.Seed(s.paths.LibraryDir); err != nil {
+	source, err := creativerules.PackageSource(s.paths.LibraryDir, s.paths.DatabasePath)
+	if err != nil {
+		return library.Status{}, err
+	}
+	if _, err = creativerules.SeedFromSource(s.paths.LibraryDir, source); err != nil {
 		return library.Status{}, err
 	}
 	return s.LibraryStatus()

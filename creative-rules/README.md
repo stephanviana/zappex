@@ -53,6 +53,15 @@ oficiais listados precisam existir e corresponder aos hashes. Pacotes em pasta
 sem checksums mantêm a leitura compatível. ZIP exige checksums e rejeita
 arquivos de instruções adicionais que não façam parte do manifesto.
 
+## Instalação e atualização pela interface
+
+Na Biblioteca, abra Pacote Creative Rules e selecione um ZIP de até 16 MB.
+A prévia confere os checksums, a versão e a quantidade de formatos. Instalar
+pacote grava a versão em `ZAPPEX_HOME/rules-packages/` e ativa essa origem no
+SQLite. A biblioteca pessoal permanece intacta. Versões anteriores são mantidas.
+Uma falha de validação mantém o pacote ativo. A seleção persistida prevalece
+sobre o pacote ao lado do executável e sobre ZAPPEX_RULES_PACKAGE.
+
 Para empacotar as instruções oficiais durante o desenvolvimento, use
 `pnpm package:rules`. O comando gera `release/Creative-Rules-<versão>.zip` com
 Markdown, manifesto e checksums, sem compilar o aplicativo desktop. Um destino

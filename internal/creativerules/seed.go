@@ -128,6 +128,28 @@ func packageFSFiles(sourceFS fs.FS, requiresChecksums bool) (map[string]string, 
 	return files, nil
 }
 
+func SeedFromSource(dest, source string) (bool, error) {
+	if source == "" {
+		return false, errors.New("instale um pacote Creative Rules antes de copiar as regras")
+	}
+	canSeed, err := isSeedableTarget(dest)
+	if err != nil {
+		return false, err
+	}
+	if !canSeed {
+		return false, ErrExistingLibrary
+	}
+	files, err := packageFiles(source)
+	if err != nil {
+		return false, err
+	}
+	if err = library.WriteDraft(dest, files); err != nil {
+		return false, err
+	}
+	return true, nil
+}
+
+// Seed installs initial creative rules only when destDir is new or holds an empty uncaptured modular scaffold.
 func Seed(destDir string) (bool, error) {
 	canSeed, err := isSeedableTarget(destDir)
 	if err != nil {

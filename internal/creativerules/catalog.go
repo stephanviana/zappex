@@ -4,30 +4,30 @@ import (
 	"errors"
 	"fmt"
 	"os"
-	"path/filepath"
 
 	"zappex/internal/library"
-
-	"zappex/internal/appenv"
+	"zappex/internal/paths"
 )
 
 // Store reads the optional distribution on demand. Never discover rules from
 // an arbitrary working directory when opening a project or starting the app.
-func Store(root string) *library.Store {
+func Store(root string, databasePaths ...string) *library.Store {
+	databasePath := ""
+	if len(databasePaths) > 0 {
+		databasePath = databasePaths[0]
+	}
+	if databasePath == "" {
+		if resolved, err := paths.Resolve(); err == nil {
+			databasePath = resolved.DatabasePath
+		}
+	}
 	return &library.Store{Root: root, Defaults: func() (map[string]string, error) {
-		source := appenv.Get("ZAPPEX_RULES_PACKAGE")
+		source, err := PackageSource(root, databasePath)
+		if err != nil {
+			return nil, err
+		}
 		if source == "" {
-			executable, err := os.Executable()
-			if err != nil {
-				return nil, err
-			}
-			source, err = BundledPackageSource(filepath.Dir(executable))
-			if err != nil {
-				return nil, err
-			}
-			if source == "" {
-				return nil, nil
-			}
+			return nil, nil
 		}
 		if info, err := os.Stat(source); err == nil && info.IsDir() {
 			if personal, err := os.Stat(root); err == nil && os.SameFile(info, personal) {

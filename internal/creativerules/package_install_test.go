@@ -6,7 +6,11 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
+	"os"
+	"path/filepath"
 	"testing"
+
+	"zappex/internal/library"
 )
 
 func packageZip(t *testing.T, version string, files map[string]string) []byte {
@@ -39,6 +43,61 @@ func packageZip(t *testing.T, version string, files map[string]string) []byte {
 		t.Fatal(err)
 	}
 	return buffer.Bytes()
+}
+
+func TestInstallAndUpdateKeepPersonalRulesAndPreviousVersions(t *testing.T) {
+	root := t.TempDir()
+	home := filepath.Join(root, "home")
+	personal := filepath.Join(home, "biblioteca")
+	database := filepath.Join(home, "data.sqlite")
+	t.Setenv("ZAPPEX_RULES_PACKAGE", filepath.Join(root, "missing"))
+	raw := packageZip(t, "2.0.0", map[string]string{"base.md": "OFFICIAL V1", "formatos/demo.md": "# Official V1"})
+	preview, err := PreviewPackage(raw)
+	if err != nil || preview.Version != "2.0.0" || preview.FormatCount != 1 {
+		t.Fatal(preview, err)
+	}
+	if _, err := os.Stat(home); !os.IsNotExist(err) {
+		t.Fatal("preview initialized storage")
+	}
+	if _, err := InstallPackage(home, personal, database, raw, "wrong"); err == nil {
+		t.Fatal("changed package accepted")
+	}
+	if _, err := os.Stat(home); !os.IsNotExist(err) {
+		t.Fatal("invalid package initialized storage")
+	}
+	first, err := InstallPackage(home, personal, database, raw, preview.Hash)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := library.WriteDraft(personal, map[string]string{"base.md": "PERSONAL BASE", "formatos/demo.md": "# My personal copy"}); err != nil {
+		t.Fatal(err)
+	}
+	updated := packageZip(t, "2.1.0", map[string]string{"base.md": "OFFICIAL V2", "formatos/demo.md": "# Official V2", "formatos/new.md": "# New"})
+	next, err := PreviewPackage(updated)
+	if err != nil {
+		t.Fatal(err)
+	}
+	second, err := InstallPackage(home, personal, database, updated, next.Hash)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if first.Path == second.Path {
+		t.Fatal("previous package overwritten")
+	}
+	current, err := CurrentPackage(personal, database)
+	if err != nil || current.Version != "2.1.0" || current.Hash != next.Hash || !current.Managed {
+		t.Fatal(current, err)
+	}
+	if raw, err := os.ReadFile(filepath.Join(first.Path, "formatos/demo.md")); err != nil || string(raw) != "# Official V1" {
+		t.Fatal("previous package modified", err)
+	}
+	if _, err := InstallPackage(home, personal, database, []byte("invalid"), next.Hash); err == nil {
+		t.Fatal("invalid ZIP accepted")
+	}
+	after, err := CurrentPackage(personal, database)
+	if err != nil || after.Hash != current.Hash {
+		t.Fatal("failed update replaced active package", after, err)
+	}
 }
 
 func TestPackageArchiveRejectsDuplicatedPathsAndBadChecksums(t *testing.T) {
