@@ -224,6 +224,8 @@ export default function App(): React.JSX.Element {
                 onRefresh={refreshOrders}
                 onClear={handleClear}
                 onCancel={handleCancel}
+                onReview={() => setPage('connections')}
+                onVideos={() => setPage('videos')}
               />
             </div>
           </div>

@@ -48,6 +48,14 @@ async function selectCloningVideo(page, pngFile, mp4File) {
   await page.getByRole('button', { name: 'Adicionar formato' }).click();
   const cloneRadio = page.getByRole('radio', { name: 'Clonar vídeo' }).nth(1);
   await cloneRadio.check();
+  const cloneRules = page.getByRole('combobox', {
+    name: 'Instruções de clonagem',
+    exact: true,
+  });
+  if (await cloneRules.count()) {
+    await cloneRules.selectOption('official/clone');
+    await cloneRules.selectOption('personal/clone');
+  }
   const picker = page.getByLabel('Vídeo MP4 para clonagem');
   assert.equal(await picker.getAttribute('accept'), '.mp4');
   assert.equal(await picker.getAttribute('multiple'), null);
@@ -83,6 +91,10 @@ async function selectCloningVideo(page, pngFile, mp4File) {
   await page.getByRole('radio', { name: 'Formatos padrão' }).nth(1).check();
   assert.equal(await picker.count(), 0);
   await cloneRadio.check();
+  if (await cloneRules.count()) {
+    await cloneRules.selectOption('official/clone');
+    await cloneRules.selectOption('personal/clone');
+  }
   assert.equal(
     await page.locator('video[aria-label="Prévia de ref.mp4"]').count(),
     1,
@@ -97,7 +109,35 @@ export async function assertOrderMaterialPickers(
 ) {
   await selectProductMaterials(page, temporary, pngFile, mp4File);
   await selectCloningVideo(page, pngFile, mp4File);
-  await page.getByRole('button', { name: 'Vídeos', exact: true }).click();
+  await page
+    .getByText('Rascunho salvo neste dispositivo', { exact: true })
+    .waitFor();
+  await page.reload();
+  await page
+    .getByText('Rascunho salvo neste dispositivo', { exact: true })
+    .waitFor();
+  assert.equal(
+    await page.getByLabel('Nome do produto').inputValue(),
+    'Garrafa Térmica',
+  );
+  assert.equal(
+    await page.getByLabel('Nome do pedido').inputValue(),
+    'Lote E2E Zappex',
+  );
+  assert.equal(
+    await page
+      .getByRole('list', { name: 'Materiais do produto' })
+      .getByRole('listitem')
+      .count(),
+    3,
+  );
+  assert.equal(
+    await page.locator('video[aria-label="Prévia de ref.mp4"]').count(),
+    1,
+  );
+  await page
+    .getByRole('button', { name: 'Vídeos gerados', exact: true })
+    .click();
   await page.getByRole('button', { name: 'Pedidos', exact: true }).click();
   assert.equal(
     await page
@@ -154,11 +194,12 @@ export function assertSavedOrderMaterials(home) {
     const video = materials.find((material) => material.mime === 'video/mp4');
     assert.equal(video.name, 'ref.mp4');
     assert.equal(
-      product.groups.find((group) => group.format === 'clone').videoReferenceId,
+      product.groups.find((group) => group.format === 'personal/clone')
+        .videoReferenceId,
       video.id,
     );
     assert.equal(
-      product.groups.find((group) => group.format === 'factory')
+      product.groups.find((group) => group.format === 'personal/factory')
         .videoReferenceId,
       undefined,
     );
