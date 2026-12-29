@@ -1,0 +1,281 @@
+.app-shell[data-collapsed='true'] .sidebar .brand-name,
+.app-shell[data-collapsed='true'] .sidebar .nav-label,
+.app-shell[data-collapsed='true'] .sidebar .nav-count,
+.app-shell[data-collapsed='true'] .sidebar .nav-group h2,
+.app-shell[data-collapsed='true'] .sidebar-monitor p,
+.app-shell[data-collapsed='true'] .sidebar-monitor .monitor-label {
+  display: none;
+}
+.app-shell[data-collapsed='true'] .sidebar .brand {
+  padding: 0;
+  justify-content: center;
+}
+.app-shell[data-collapsed='true'] .sidebar .brand-mark {
+  display: none;
+}
+.app-shell[data-collapsed='true'] .sidebar-collapse {
+  margin: 0;
+  color: var(--link);
+}
+.app-shell[data-collapsed='true'] .sidebar .nav-group + .nav-group {
+  border-top: 1px solid var(--border);
+  padding-top: 18px;
+}
+.app-shell[data-collapsed='true'] .sidebar .nav-link {
+  justify-content: center;
+  padding: 0;
+}
+.app-shell[data-collapsed='true'] .sidebar-monitor {
+  padding: 10px;
+  border: 0;
+  background: transparent;
+}
+.app-shell[data-density='compact'] {
+  --control-height: 34px;
+}
+.app-shell[data-density='compact'] .page-content {
+  padding: 18px 20px;
+}
+.app-shell[data-density='compact'] .data-row {
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+@media (min-width: 1280px) {
+  .app-main {
+    height: 100dvh;
+  }
+  .screen {
+    flex: 1;
+    min-height: 0;
+  }
+  .page-content {
+    overflow-y: auto;
+  }
+}
+@media (max-width: 1279px) {
+  .app-shell {
+    --sidebar-width: 73px;
+  }
+  .sidebar .brand-name,
+  .sidebar .nav-label,
+  .sidebar .nav-count,
+  .sidebar .nav-group h2,
+  .sidebar-monitor p,
+  .sidebar-monitor .monitor-label {
+    display: none;
+  }
+  .sidebar .brand {
+    justify-content: center;
+    padding: 0;
+  }
+  .sidebar .brand-mark {
+    display: none;
+  }
+  .sidebar-collapse {
+    margin: 0;
+    color: var(--link);
+  }
+  .sidebar .nav-link {
+    justify-content: center;
+    padding: 0;
+  }
+  .sidebar .nav-group + .nav-group {
+    border-top: 1px solid var(--border);
+    padding-top: 18px;
+  }
+  .sidebar-monitor {
+    padding: 10px;
+    border: 0;
+    background: transparent;
+  }
+}
+@media (max-width: 760px) {
+  .app-shell,
+  .app-shell[data-collapsed='true'] {
+    --sidebar-width: 56px;
+  }
+  .sidebar {
+    padding: 16px 7px;
+    gap: 22px;
+  }
+  .nav-groups {
+    gap: 18px;
+  }
+  .screen-header {
+    padding: 16px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    min-height: 76px;
+  }
+  .screen-header h1 {
+    font-size: 22px;
+  }
+  .screen-header-actions {
+    gap: 6px;
+  }
+  .feedback-stack {
+    right: 12px;
+    bottom: 12px;
+    max-width: calc(100vw - 80px);
+  }
+  .page-content,
+  .app-shell[data-density='compact'] .page-content {
+    padding: 16px;
+  }
+  .detail-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .page-toolbar > * {
+    max-width: 100%;
+  }
+  .screen-header-actions [data-slot='button'] {
+    white-space: normal;
+    height: auto;
+    min-height: 34px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.screen-header-actions [data-slot='button'],
+.page-toolbar [data-slot='button'] {
+  font-size: 13px;
+  padding-inline: 12px;
+}
+@media (min-width: 761px) {
+  .screen-header-actions [data-slot='button'],
+  .page-toolbar [data-slot='button'] {
+    height: 36px;
+  }
+}
+.page-toolbar [data-slot='input'],
+.page-toolbar select {
+  height: 36px;
+}
+
+.app-shell[data-collapsed='true'] .sidebar .brand-mark {
+  display: grid;
+  background: transparent;
+  color: var(--link);
+}
+.app-shell[data-collapsed='true'] .sidebar .brand-mark svg {
+  fill: none;
+  stroke-width: 1.75;
+}
+.app-shell[data-collapsed='true'] .sidebar-collapse {
+  position: absolute;
+  top: 16px;
+  left: 14px;
+  width: 44px;
+  height: 44px;
+  opacity: 1;
+}
+.app-shell[data-collapsed='true'] .sidebar-monitor > button:first-child {
+  display: none;
+}
+.app-shell[data-collapsed='true'] .sidebar-monitor .queue-state {
+  justify-content: center;
+  border: 0;
+  padding-top: 0;
+}
+.app-shell[data-collapsed='true'] .sidebar-monitor .queue-state svg {
+  display: none;
+}
+.app-shell[data-collapsed='true'] .sidebar-monitor .queue-state::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--warning);
+}
+.app-shell[data-collapsed='true']
+  .sidebar-monitor
+  .queue-state[data-running='true']::before {
+  background: var(--success);
+}
+@media (max-width: 1279px) {
+  .sidebar .brand-mark {
+    display: grid;
+    background: transparent;
+    color: var(--link);
+  }
+  .sidebar .brand-mark svg {
+    fill: none;
+    stroke-width: 1.75;
+  }
+  .sidebar-collapse {
+    position: absolute;
+    top: 16px;
+    left: 14px;
+    width: 44px;
+    height: 44px;
+    opacity: 1;
+  }
+  .sidebar-monitor > button:first-child {
+    display: none;
+  }
+  .sidebar-monitor .queue-state {
+    justify-content: center;
+    border: 0;
+    padding-top: 0;
+  }
+  .sidebar-monitor .queue-state svg {
+    display: none;
+  }
+  .sidebar-monitor .queue-state::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--warning);
+  }
+  .sidebar-monitor .queue-state[data-running='true']::before {
+    background: var(--success);
+  }
+}
+@media (max-width: 760px) {
+  .sidebar-collapse,
+  .app-shell[data-collapsed='true'] .sidebar-collapse {
+    top: 10px;
+    left: 7px;
+  }
+}
+
+.feedback-stack {
+  pointer-events: none;
+}
+.feedback-stack button {
+  pointer-events: auto;
+}
+
+.app-shell[data-collapsed='true'] .sidebar .brand {
+  min-height: 41px;
+}
+.app-shell[data-collapsed='true'] .sidebar-collapse > svg {
+  opacity: 0;
+}
+@media (max-width: 1279px) {
+  .sidebar .sidebar-collapse {
+    display: none;
+  }
+  .sidebar .nav-groups {
+    gap: 27px;
+  }
+  .sidebar .nav-group {
+    border-top: 1px solid var(--border);
+    padding-top: 4px;
+  }
+  .sidebar .nav-group + .nav-group {
+    padding-top: 4px;
+  }
+  .sidebar .brand {
+    min-height: 36px;
+  }
+}

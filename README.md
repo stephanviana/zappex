@@ -41,6 +41,12 @@ próprio. Para instalar o navegador de desenvolvimento, use
 
 ## Execução e dados
 
+O painel segue a proposta B2 do OpenPencil, com navegação lateral para Pedidos,
+Fila, Vídeos gerados, Biblioteca, Conexões e Configurações. O cadastro permite
+personalizar formatos da biblioteca Markdown externa. O backend Go possui SQLite v20, validador de
+preparações, pareamento P-256, HTTP/WS local,
+fila persistente, revisão de takes e recuperação autorizada de downloads.
+
 No Windows, a janela abre centralizada na área útil do monitor principal.
 O tamanho inicial de até 1280 × 850 é reduzido conforme a resolução e a escala
 do Windows, com margem para manter a barra de título e os controles visíveis.

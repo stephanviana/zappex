@@ -1,5 +1,4 @@
 import * as React from 'react';
-import appIcon from '../../branding/zappex.png';
 import {
   cancelOrder,
   clearOrders,
@@ -11,17 +10,18 @@ import {
   type LibraryStatus,
   type OrderSnapshot,
 } from './lib/backend';
+import { useConnections } from './lib/useConnections';
+import { Sidebar, type Page } from './components/Sidebar';
+import { ScreenHeader } from './components/ScreenHeader';
 import { Icon } from './components/icons';
 import { ConnectionsPanel } from './components/ConnectionsPanel';
 import { VideosPanel } from './components/VideosPanel';
 import { OrderForm } from './components/OrderForm';
 import { OrdersList } from './components/OrdersList';
 import { Button } from './components/ui/button';
-
-type ActiveTab = 'orders' | 'connections' | 'videos';
-
+import { Badge } from './components/ui/badge';
 export default function App(): React.JSX.Element {
-  const [tab, setTab] = React.useState<ActiveTab>('orders');
+  const [page, setPage] = React.useState<Page>('orders');
   const [env, setEnv] = React.useState<EnvironmentInfo | null>(null);
   const [snapshot, setSnapshot] = React.useState<OrderSnapshot>();
   const [formats, setFormats] = React.useState<FormatCatalogueEntry[]>([]);
@@ -31,28 +31,42 @@ export default function App(): React.JSX.Element {
   const [notice, setNotice] = React.useState('');
   const [busy, setBusy] = React.useState(false);
   const [formatsLoading, setFormatsLoading] = React.useState(false);
-
-  const refreshOrders = React.useCallback(async (): Promise<void> => {
-    setBusy(true);
-    setError('');
-    try {
-      setSnapshot(await listOrders());
-    } catch {
-      setError(
-        'Não foi possível consultar os pedidos locais. Verifique o banco e tente novamente.',
-      );
-    } finally {
-      setBusy(false);
-    }
-  }, []);
-
+  const [showSaved, setShowSaved] = React.useState(false);
+  const [preferences, savePreferences] = React.useState({
+    density: 'comfortable' as const,
+    collapsed: false,
+  });
+  const connections = useConnections(setError);
+  const refreshOrders = React.useCallback(
+    async (quiet = false): Promise<void> => {
+      if (!quiet) {
+        setBusy(true);
+        setError('');
+      }
+      try {
+        setSnapshot(await listOrders());
+      } catch {
+        if (!quiet)
+          setError(
+            'Não foi possível consultar os pedidos locais. Verifique o banco e tente novamente.',
+          );
+      } finally {
+        if (!quiet) setBusy(false);
+      }
+    },
+    [],
+  );
   const refreshFormats = React.useCallback(async (): Promise<void> => {
     setFormatsLoading(true);
     try {
       const result = await listFormats();
-      setFormats(result.formats.map((entry) => ({ ...entry, origin: result.origins?.[entry.id] })));
+      setFormats(
+        result.formats.map((entry) => ({
+          ...entry,
+          origin: result.origins?.[entry.id],
+        })),
+      );
       setLibraryStatus(result.status);
-      setNotice('');
     } catch (caught) {
       setLibraryStatus(null);
       setFormats([]);
@@ -65,7 +79,6 @@ export default function App(): React.JSX.Element {
       setFormatsLoading(false);
     }
   }, []);
-
   React.useEffect(() => {
     void getEnvironment()
       .then(setEnv)
@@ -73,8 +86,7 @@ export default function App(): React.JSX.Element {
     void refreshOrders();
     void refreshFormats();
   }, [refreshOrders, refreshFormats]);
-
-  async function handleClearOrders(ids: string[]): Promise<void> {
+  async function handleClear(ids: string[]): Promise<void> {
     if (!ids.length) return;
     setBusy(true);
     setError('');
@@ -94,8 +106,7 @@ export default function App(): React.JSX.Element {
       setBusy(false);
     }
   }
-
-  async function handleCancelOrder(id: string): Promise<void> {
+  async function handleCancel(id: string): Promise<void> {
     setBusy(true);
     setError('');
     try {
@@ -112,117 +123,93 @@ export default function App(): React.JSX.Element {
       setBusy(false);
     }
   }
-
   return (
-    <div className="app-shell" data-page={tab}>
-      <header className="border-b border-border bg-card/60 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-[1680px] flex-wrap items-center justify-between gap-4 px-4 py-3 sm:px-8">
-          <div className="flex items-center gap-3">
-            <img aria-hidden="true" src={appIcon} alt="" className="h-8 w-8" />
-            <span className="text-base font-bold tracking-tight">
-              Zappex
-            </span>
-          </div>
-
-          <nav
-            aria-label="Navegação principal"
-            className="flex flex-wrap items-center gap-2"
-          >
-            <Button
-              size="sm"
-              variant={tab === 'orders' ? 'default' : 'ghost'}
-              onClick={() => setTab('orders')}
-            >
-              <Icon name="package" />
-              Pedidos
-            </Button>
-            <Button
-              size="sm"
-              variant={tab === 'connections' ? 'default' : 'ghost'}
-              onClick={() => setTab('connections')}
-            >
-              <Icon name="plug" />
-              Conexões
-            </Button>
-            <Button
-              size="sm"
-              variant="outline"
-              onClick={() => setTab('videos')}
-            >
-              <Icon name="folder" />
-              Vídeos
-            </Button>
-          </nav>
-        </div>
-      </header>
-
-      <main className="app-main mx-auto w-full max-w-[1680px] px-4 py-6 sm:px-8">
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h1 className="text-3xl font-bold tracking-tight">
-              {tab === 'videos'
-                ? 'Vídeos gerados'
-                : tab === 'connections'
-                  ? 'Conexões'
-                  : 'Seus pedidos'}
-            </h1>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Cadastre produtos, materiais e formatos e acompanhe suas
-              produções.
-            </p>
-          </div>
-        </div>
-
+    <div
+      className="app-shell"
+      data-page={page}
+      data-collapsed={preferences.collapsed}
+      data-density={preferences.density}
+    >
+      <Sidebar
+        page={page}
+        navigate={setPage}
+        status={connections.status}
+        collapsed={preferences.collapsed}
+        onCollapse={() => {
+          try {
+            savePreferences({
+              ...preferences,
+              collapsed: !preferences.collapsed,
+            });
+          } catch {
+            setError('Não foi possível salvar a preferência do menu.');
+          }
+        }}
+      />
+      <main className="app-main">
         {error && (
-          <p
-            role="alert"
-            className="mb-4 rounded-lg border border-[#71444e] bg-[#35232c] px-4 py-3 text-sm text-destructive"
-          >
+          <p role="alert" className="notice error">
             {error}
           </p>
         )}
-
         {notice && !error && (
-          <p
-            role="status"
-            aria-live="polite"
-            className="mb-4 rounded-lg border border-border bg-card px-4 py-3 text-sm text-foreground"
-          >
+          <p role="status" aria-live="polite" className="notice">
             {notice}
           </p>
         )}
-
-        <div className="orders-workspace" hidden={tab !== 'orders'}>
-          <div className="orders-grid grid items-start gap-6 lg:grid-cols-[minmax(0,1.9fr)_minmax(0,1fr)]">
-            <OrderForm
-              formats={formats}
-              libraryStatus={libraryStatus}
-              formatsLoading={formatsLoading}
-              imageModels={env?.imageModels}
-              videoModels={env?.videoModels}
-              cloneModes={env?.cloneModes}
-              onRefreshFormats={refreshFormats}
-              onCreated={async () => {
-                await refreshOrders();
-              }}
-              onError={setError}
-              onNotice={setNotice}
-            />
-            <OrdersList
-              snapshot={snapshot}
-              busy={busy}
-              formats={formats}
-              imageModels={env?.imageModels}
-              videoModels={env?.videoModels}
-              cloneModes={env?.cloneModes}
-              onRefresh={refreshOrders}
-              onClear={handleClearOrders}
-              onCancel={handleCancelOrder}
-            />
+        <section className="orders-workspace screen" hidden={page !== 'orders'}>
+          <ScreenHeader
+            title="Pedidos"
+            badge={
+              <Badge variant="default" className="orders-compact-badge">
+                {showSaved ? 'Pedidos salvos' : 'Novo pedido'}
+              </Badge>
+            }
+          >
+            <Button
+              variant="outline"
+              className="orders-toggle"
+              onClick={() => setShowSaved(!showSaved)}
+            >
+              <Icon name="panel" />
+              {showSaved
+                ? 'Novo pedido'
+                : `Pedidos salvos · ${snapshot?.orders.length ?? 0}`}
+            </Button>
+          </ScreenHeader>
+          <div className="page-content">
+            <div className="orders-grid" data-show-saved={showSaved}>
+              <OrderForm
+                formats={formats}
+                libraryStatus={libraryStatus}
+                formatsLoading={formatsLoading}
+                imageModels={env?.imageModels}
+                videoModels={env?.videoModels}
+                cloneModes={env?.cloneModes}
+                onRefreshFormats={refreshFormats}
+                onCreated={async () => {
+                  await refreshOrders();
+                  setShowSaved(true);
+                }}
+                onError={setError}
+                onNotice={setNotice}
+              />
+              <OrdersList
+                snapshot={snapshot}
+                busy={busy}
+                formats={formats}
+                imageModels={env?.imageModels}
+                videoModels={env?.videoModels}
+                cloneModes={env?.cloneModes}
+                onRefresh={refreshOrders}
+                onClear={handleClear}
+                onCancel={handleCancel}
+              />
+            </div>
           </div>
-        </div>
-        {tab === 'videos' && <VideosPanel />}
-        {tab === 'connections' && (
+        </section>
+        {page === 'videos' && <VideosPanel />}
+        {page === 'connections' && (
           <ConnectionsPanel
             onRefreshLibrary={refreshFormats}
             onError={setError}
