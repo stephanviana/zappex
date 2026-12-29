@@ -20,8 +20,58 @@ export type IconName =
   | 'play'
   | 'pause'
   | 'terminal';
+export type NavigationIcon =
+  | 'layers'
+  | 'queue'
+  | 'settings'
+  | 'panel'
+  | 'search'
+  | 'copy'
+  | 'close'
+  | 'file'
+  | 'edit'
+  | 'clapperboard'
+  | 'confirmed'
+  | 'clock'
+  | 'activity'
+  | 'shield'
+  | 'globe'
+  | 'bolt'
+  | 'bell'
+  | 'minus'
+  | 'more'
+  | 'archive';
 
-const ICON_PATHS: Record<IconName, string[]> = {
+const ICON_PATHS: Record<IconName | NavigationIcon, string[]> = {
+  layers: ['m12 3 10 5-10 5L2 8Z', 'm2 12 10 5 10-5M2 16l10 5 10-5'],
+  queue: ['M3 5h18M3 12h8M3 19h8', 'm15 10 6 4-6 4Z'],
+  settings: ['M3 6h7m4 0h7M3 18h11m4 0h3', 'M10 3v6M14 15v6'],
+  panel: [
+    'M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM9 3v18',
+    'm16 9-3 3 3 3',
+  ],
+  search: ['M21 21l-5-5', 'M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z'],
+  copy: ['M9 9h12v12H9Z', 'M5 15H3V3h12v2'],
+  close: ['m6 6 12 12M6 18 18 6'],
+  file: ['M14 2H5v20h14V7Z', 'M14 2v5h5M8 12h8M8 16h6'],
+  edit: ['m16 3 5 5-12 12-6 1 1-6Z', 'm14 5 5 5'],
+  clapperboard: [
+    'm3 10-1-4 18-4 1 4-18 4ZM3 10h18v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z',
+    'm7 5 3 3m3-4 3 3',
+  ],
+  confirmed: ['M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z', 'm8 12 3 3 5-6'],
+  clock: ['M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z', 'M12 6v6l4 2'],
+  activity: ['M2 12h5l3-9 4 18 3-9h5'],
+  shield: ['m12 2 9 4v6c0 5-9 10-9 10S3 17 3 12V6Z', 'm8 12 3 3 5-6'],
+  globe: [
+    'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM2 12h20',
+    'M12 2a20 20 0 0 1 0 20 20 20 0 0 1 0-20Z',
+  ],
+  bolt: ['m13 2-9 12h7l-1 8 10-13h-7Z'],
+  bell: ['M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4'],
+  minus: ['M5 12h14'],
+  more: ['M5 12h.01M12 12h.01M19 12h.01'],
+  archive: ['M3 3h18v4H3ZM5 7v14h14V7M10 12h4'],
   package: ['m12 2 9 5v10l-9 5-9-5V7Z', 'm3 7 9 5 9-5M12 12v10M7.5 4.5l9 5v5'],
   image: [
     'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z',
@@ -43,7 +93,9 @@ const ICON_PATHS: Record<IconName, string[]> = {
   chevron: ['m8 4 8 8-8 8'],
   down: ['m6 9 6 6 6-6'],
   check: ['m5 12 4 4L19 6'],
-  book: ['M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20'],
+  book: [
+    'M12 5C10 3 5 3 2 4v16c3-1 8-1 10 1 2-2 7-2 10-1V4c-3-1-8-1-10 1Zm0 0v16',
+  ],
   folder: [
     'M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z',
   ],
@@ -63,7 +115,7 @@ export function Icon({
   name,
   className = 'h-4 w-4 shrink-0',
 }: {
-  name: IconName;
+  name: IconName | NavigationIcon;
   className?: string;
 }): React.JSX.Element {
   return (

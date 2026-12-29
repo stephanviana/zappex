@@ -8,18 +8,18 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: 'bg-primary text-primary-foreground hover:bg-[#91eed7]',
+        default: 'bg-primary text-primary-foreground hover:bg-[#896bff]',
         outline:
-          'border border-input bg-surface-raised text-foreground hover:border-muted-foreground hover:bg-[#253443]',
+          'border border-input bg-surface-raised text-foreground hover:border-muted-foreground hover:bg-[#272b39]',
         secondary:
-          'border border-[#425966] bg-surface-raised text-foreground hover:border-muted-foreground hover:bg-[#253443]',
+          'border border-input bg-surface-raised text-foreground hover:border-muted-foreground hover:bg-[#272b39]',
         destructive:
-          'border border-[#71444e] bg-[#35232c] text-destructive hover:border-destructive hover:bg-[#4a2d37]',
-        ghost: 'text-primary hover:bg-accent hover:text-[#91eed7]',
+          'border border-transparent bg-[#311e2a] text-destructive hover:border-destructive hover:bg-[#422332]',
+        ghost: 'text-[var(--link)] hover:bg-accent hover:text-[#c5baff]',
       },
       size: {
-        default: 'h-9 px-4 py-2',
-        sm: 'h-8 rounded-md px-3 text-xs',
+        default: 'h-[var(--control-height,38px)] px-3.5 py-2',
+        sm: 'h-[var(--control-height,36px)] rounded-lg px-3 text-[13px]',
         icon: 'h-9 w-9 p-0',
       },
     },
