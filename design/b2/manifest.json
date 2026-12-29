@@ -1,0 +1,96 @@
+{
+  "revision": "b2-approved-2026-12-28",
+  "sourceDocument": "tab-dd4e94-2",
+  "files": [
+    {
+      "file": "01-pedidos-2.svg",
+      "bytes": 51202,
+      "sha256": "a07a82ef13070de691b78e3735e0b63026086a371d05a7ba7bc5c4c86b2c2efe"
+    },
+    {
+      "file": "01-pedidos.json",
+      "bytes": 686726,
+      "sha256": "b9fcd0157fd9f19288073e31e4374d0d71189c897727292b8f59fdd6d4b24226"
+    },
+    {
+      "file": "01-pedidos.svg",
+      "bytes": 75549,
+      "sha256": "bd4dc74425b815b69274d0163dc6220a7efa75fa2a99742f66f00611663a82a4"
+    },
+    {
+      "file": "02-fila-2.svg",
+      "bytes": 55440,
+      "sha256": "948754f157bff30ce68fb13921c09b19293f6e906ce9f10c9f1f9cf789dc7aff"
+    },
+    {
+      "file": "02-fila-3.svg",
+      "bytes": 57832,
+      "sha256": "63cd24044ca032d9ac4a660a88cc4dbe8640c946e665c1f64c4320819ceda8e0"
+    },
+    {
+      "file": "02-fila-4.svg",
+      "bytes": 55561,
+      "sha256": "17137f2ac32d5869fbcd33bc8293854673f87ffa7e38fa8b7e97cf6f87849e06"
+    },
+    {
+      "file": "02-fila.json",
+      "bytes": 1283050,
+      "sha256": "60dd0bceb1b89ab30f8d1db855c7e288b034dd2f33e28ab4e748a3af08c6aeaa"
+    },
+    {
+      "file": "02-fila.svg",
+      "bytes": 57918,
+      "sha256": "16d76357dcbc9bda622e68ea11b99484ccacd127238a681494d7bc2eda1d0703"
+    },
+    {
+      "file": "03-videos.json",
+      "bytes": 303085,
+      "sha256": "0a418bfd80da0bf2b4a179e7a0331cac648aed9b04e89aef3c517251c73cea11"
+    },
+    {
+      "file": "03-videos.svg",
+      "bytes": 52521,
+      "sha256": "e688f22b37fffa25a3b2ce66fb5469def7f917e4195c39448be33d50db0a96cd"
+    },
+    {
+      "file": "04-biblioteca.json",
+      "bytes": 312021,
+      "sha256": "7d5406030db98cc09c04b5debba75b7179728109a0116b7475feb2bea4b73835"
+    },
+    {
+      "file": "04-biblioteca.svg",
+      "bytes": 56389,
+      "sha256": "c11be782a7d3c66d3f72d54c83eff8f77a0841d21372466fa75b9db5b5b7dff8"
+    },
+    {
+      "file": "05-editor.json",
+      "bytes": 185300,
+      "sha256": "092d059d84f97579bf9b8eba9de0d0b07232ca76a9a402c3053b73844cc15450"
+    },
+    {
+      "file": "05-editor.svg",
+      "bytes": 31636,
+      "sha256": "54af9d7b01168e438258a47889867048fc62c660b03b2655c7d9394117431a4a"
+    },
+    {
+      "file": "06-conexoes.json",
+      "bytes": 260451,
+      "sha256": "12194cb4e68891182c6d057d34021205deb333a3c41a503aaa3f1908dd0eb5be"
+    },
+    {
+      "file": "06-conexoes.svg",
+      "bytes": 46474,
+      "sha256": "e0b82b494b50c4198c20743f877e647444aa1824b4e53b71459a8284ff38bc71"
+    },
+    {
+      "file": "07-configuracoes.json",
+      "bytes": 289114,
+      "sha256": "a12a8f0d8019417a96c114f38b5d706b8fc68476f57520d04772400a24a5587b"
+    },
+    {
+      "file": "07-configuracoes.svg",
+      "bytes": 50023,
+      "sha256": "ac3f27a50935f20f55ebedd271ff1daf4c8a3c0f3816b0674aa43b7529ce1ddd"
+    }
+  ]
+}
