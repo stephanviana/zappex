@@ -44,3 +44,7 @@ func (s *Service) ReadGeneralRules() (library.GeneralRules, error) {
 func (s *Service) SaveGeneralRules(mode, text, expected string) (library.GeneralRules, error) {
 	return creativerules.Store(s.paths.LibraryDir, s.paths.DatabasePath).SaveGeneralRules(mode, text, expected)
 }
+
+func (s *Service) CreatePersonalFormatCopy(id, text, expected, sourceID string) error {
+	return creativerules.CreatePersonalCopy(s.paths.LibraryDir, s.paths.DatabasePath, id, text, expected, sourceID)
+}

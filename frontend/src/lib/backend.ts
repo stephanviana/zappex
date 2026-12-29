@@ -119,7 +119,15 @@ export interface ClearOrdersResult {
   nextNumber: number;
 }
 
+export interface FormatOrigin {
+  sourceId: string;
+  packageVersion: string;
+  packageHash: string;
+  createdAt: number;
+}
+
 export interface FormatCatalogueEntry {
+  origin?: FormatOrigin;
   legacyId?: string;
   source: 'official' | 'personal';
   version: number;
@@ -145,6 +153,7 @@ export interface LibraryStatus {
 }
 
 export interface FormatsSnapshot {
+  origins?: Record<string, FormatOrigin>;
   hash: string;
   formats: FormatCatalogueEntry[];
   status: LibraryStatus;

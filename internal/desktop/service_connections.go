@@ -296,6 +296,21 @@ func (s *Service) SeedCreativeRules() (library.Status, error) {
 	if _, err = store.SaveGeneralRules(before.Mode, after.Personal, after.Hash); err != nil {
 		return library.Status{}, err
 	}
+	catalog, err := store.Catalog()
+	if err != nil {
+		return library.Status{}, err
+	}
+	pkg, err := creativerules.CurrentPackage(s.paths.LibraryDir, s.paths.DatabasePath)
+	if err != nil {
+		return library.Status{}, err
+	}
+	entries, err := catalog.Entries()
+	if err != nil {
+		return library.Status{}, err
+	}
+	if err = creativerules.RecordSeedOrigins(s.paths.LibraryDir, s.paths.DatabasePath, pkg, entries); err != nil {
+		return library.Status{}, err
+	}
 	return s.LibraryStatus()
 }
 

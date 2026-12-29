@@ -50,7 +50,7 @@ export default function App(): React.JSX.Element {
     setFormatsLoading(true);
     try {
       const result = await listFormats();
-      setFormats(result.formats);
+      setFormats(result.formats.map((entry) => ({ ...entry, origin: result.origins?.[entry.id] })));
       setLibraryStatus(result.status);
       setNotice('');
     } catch (caught) {

@@ -43,9 +43,10 @@ type EnvironmentInfo struct {
 }
 
 type FormatsSnapshot struct {
-	Hash    string                   `json:"hash"`
-	Formats []library.CatalogueEntry `json:"formats"`
-	Status  library.Status           `json:"status"`
+	Origins map[string]creativerules.FormatOrigin `json:"origins,omitempty"`
+	Hash    string                                `json:"hash"`
+	Formats []library.CatalogueEntry              `json:"formats"`
+	Status  library.Status                        `json:"status"`
 }
 
 type CleanupSnapshot struct {
@@ -140,7 +141,11 @@ func (s *Service) ListFormats() (FormatsSnapshot, error) {
 		status.Problem = &problem
 		return FormatsSnapshot{Hash: hash, Formats: []library.CatalogueEntry{}, Status: status}, nil
 	}
-	return FormatsSnapshot{Hash: hash, Formats: catalogue, Status: status}, nil
+	origins, err := creativerules.FormatOrigins(s.paths.LibraryDir, s.paths.DatabasePath)
+	if err != nil {
+		return FormatsSnapshot{}, err
+	}
+	return FormatsSnapshot{Hash: hash, Formats: catalogue, Status: status, Origins: origins}, nil
 }
 
 func (s *Service) LibraryStatus() (library.Status, error) {

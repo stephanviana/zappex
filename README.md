@@ -72,6 +72,27 @@ do executável, uma pasta legada `creative-rules/` ou o caminho de `ZAPPEX_RULES
 instruções pessoais em uma pasta separada, definida por `ZAPPEX_LIBRARY_DIR`
 ou `LIBRARY_DIR`. O aplicativo não incorpora formatos ou prompts no executável.
 
+- **Atualizar formatos** relê as duas origens. Oficiais e pessoais coexistem,
+  inclusive com o mesmo nome de arquivo. Os IDs completos são, por exemplo,
+  `official/fabrica-padrao` e `personal/fabrica-padrao`.
+- **Personalizar** cria um Markdown pessoal independente. O mesmo ID local pode
+  existir em cada origem. **Editar formato** salva somente o documento pessoal.
+  A origem oficial, a versão e o hash do pacote usado ficam registrados no
+  SQLite. A Biblioteca exibe a origem mesmo após editar a cópia ou atualizar
+  o pacote, sem criar arquivos de metadados na pasta pessoal.
+- Os seletores de pedidos agrupam formatos por origem. Alterar o primeiro
+  título `#` muda o nome apresentado e preserva o identificador.
+- **Regras gerais** oferece os modos Oficial, Complementar e Personalizado.
+  Complementar usa a base oficial e o texto pessoal, com prioridade criativa
+  para o complemento. Personalizado utiliza somente a base pessoal.
+- A escolha do modo fica no SQLite. O texto pessoal fica em `base.md`. Leituras
+  não inicializam armazenamento. A configuração inicial preserva o uso de uma
+  base pessoal já preenchida, quando existente.
+- Pedidos novos guardam IDs com origem. Pedidos antigos mantêm seus IDs. Na
+  reserva, o aplicativo captura as instruções exatas no SQLite. Alterações
+  posteriores não modificam essa captura. Pedidos antigos de clonagem mantêm `clone`. Novos grupos podem selecionar
+  `official/clone` ou `personal/clone`, preservando MP4, modo e análise.
+
 `zappex --library catalog`, `status` e `validate` consultam o conjunto usado
 pelo painel. Com `--directory PASTA`, consultam somente essa pasta. Os comandos
 `init` e `package` trabalham sempre em uma única pasta. Consulte a
