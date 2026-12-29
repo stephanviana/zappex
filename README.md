@@ -238,6 +238,11 @@ interativos podem usar o console existente do processo pai.
 
 ## Compatibilidade da identidade
 
+O rascunho do pedido é guardado automaticamente no IndexedDB do WebView,
+incluindo arquivos anexados. A indicação no cadastro confirma quando a gravação
+terminou. Uma falha de armazenamento apresenta um aviso. O pedido só é
+cadastrado ao usar Salvar pedido.
+
 Arquivos de formato inválidos são indicados na Biblioteca e isolados do
 catálogo. Formatos válidos continuam disponíveis. A preparação ainda recusa
 qualquer formato selecionado que esteja ausente ou vazio.

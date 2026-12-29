@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { useDraftRecovery } from './useDraftRecovery';
 import {
   DEFAULT_IMAGE_MODEL,
   DEFAULT_VIDEO_MODEL,
@@ -56,6 +57,29 @@ export function useOrderDraft({
     createDraftProduct(firstStandardId),
   ]);
   const [submitting, setSubmitting] = React.useState(false);
+
+  const snapshot = React.useMemo(
+    () => ({
+      version: 1 as const,
+      draftId,
+      orderName,
+      imageModel,
+      videoModel,
+      products,
+    }),
+    [draftId, orderName, imageModel, videoModel, products],
+  );
+  const recovery = useDraftRecovery(
+    snapshot,
+    (saved) => {
+      setDraftId(saved.draftId);
+      setOrderName(saved.orderName);
+      setImageModel(saved.imageModel);
+      setVideoModel(saved.videoModel);
+      setProducts(saved.products);
+    },
+    onError,
+  );
 
   const productsRef = React.useRef(products);
   productsRef.current = products;
@@ -218,7 +242,7 @@ export function useOrderDraft({
     event: React.FormEvent<HTMLFormElement>,
   ): Promise<void> {
     event.preventDefault();
-    if (submitting) return;
+    if (submitting || recovery.loading) return;
     if (!products.length) {
       onError('Adicione pelo menos um produto.');
       return;
@@ -364,7 +388,9 @@ export function useOrderDraft({
     videoModel,
     setVideoModel,
     products,
-    submitting,
+    submitting: submitting || recovery.loading,
+    draftSaved: recovery.saved,
+    draftStorageFailed: recovery.failed,
     standardFormats,
     onRefreshFormats,
     firstStandardId,
@@ -381,6 +407,8 @@ export function useOrderDraft({
   };
 }
 export interface OrderDraftController {
+  draftSaved: boolean;
+  draftStorageFailed: boolean;
   onRefreshFormats: () => Promise<void>;
   orderName: string;
   setOrderName: React.Dispatch<React.SetStateAction<string>>;
