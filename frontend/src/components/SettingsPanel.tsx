@@ -7,6 +7,7 @@ import {
 } from '../lib/backend';
 import type { Preferences } from '../lib/preferences';
 import { ScreenHeader } from './ScreenHeader';
+import { AboutDialog } from './AboutDialog';
 import { Icon } from './icons';
 import { Card } from './ui/card';
 import { Button } from './ui/button';
@@ -135,6 +136,7 @@ export function SettingsPanel({
   return (
     <section className="screen" aria-label="Configurações">
       <ScreenHeader title="Configurações">
+        <AboutDialog />
         <Button
           variant={dirty ? 'default' : 'outline'}
           disabled={busy || !dirty}
