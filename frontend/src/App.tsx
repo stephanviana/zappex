@@ -1,5 +1,9 @@
 import * as React from 'react';
 import {
+  StartupGuide,
+  shouldShowStartupGuide,
+} from './components/StartupGuide';
+import {
   cancelOrder,
   clearOrders,
   getEnvironment,
@@ -26,6 +30,15 @@ import { Button } from './components/ui/button';
 import { Badge } from './components/ui/badge';
 export default function App(): React.JSX.Element {
   const [page, setPage] = React.useState<Page>('orders');
+  const [guideOpen, setGuideOpen] = React.useState(shouldShowStartupGuide);
+  function dismissGuide(): void {
+    setGuideOpen(false);
+    try {
+      localStorage.setItem('zappex.startup-guide.v1', 'dismissed');
+    } catch {
+      /* The guide remains dismissible when local storage is unavailable. */
+    }
+  }
   const [env, setEnv] = React.useState<EnvironmentInfo | null>(null);
   const [snapshot, setSnapshot] = React.useState<OrderSnapshot>();
   const [formats, setFormats] = React.useState<FormatCatalogueEntry[]>([]);
@@ -142,6 +155,11 @@ export default function App(): React.JSX.Element {
       data-collapsed={preferences.collapsed}
       data-density={preferences.density}
     >
+      <StartupGuide
+        open={guideOpen}
+        onClose={dismissGuide}
+        navigate={setPage}
+      />
       <Sidebar
         page={page}
         navigate={setPage}
@@ -279,6 +297,7 @@ export default function App(): React.JSX.Element {
             onError={setError}
             onNotice={setNotice}
             onLibrary={() => setPage('library')}
+            onGuide={() => setGuideOpen(true)}
           />
         )}
       </main>

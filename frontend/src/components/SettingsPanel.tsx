@@ -52,6 +52,7 @@ export function SettingsPanel({
   onError,
   onNotice,
   onLibrary,
+  onGuide,
 }: {
   preferences: Preferences;
   savePreferences: (value: Preferences) => void;
@@ -61,6 +62,7 @@ export function SettingsPanel({
   onError: (message: string) => void;
   onNotice: (message: string) => void;
   onLibrary: () => void;
+  onGuide: () => void;
 }): React.JSX.Element {
   const [draft, setDraft] = React.useState(preferences);
   const [chrome, setChrome] = React.useState('');
@@ -137,6 +139,9 @@ export function SettingsPanel({
     <section className="screen" aria-label="Configurações">
       <ScreenHeader title="Configurações">
         <AboutDialog />
+        <Button variant="outline" onClick={onGuide}>
+          Primeiros passos
+        </Button>
         <Button
           variant={dirty ? 'default' : 'outline'}
           disabled={busy || !dirty}

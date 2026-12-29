@@ -295,6 +295,8 @@ com o executável permanente. Não iniciou turnos de IA nem gerações.
 A aceitação no Antigravity e a conferência do Google Flow real continuam
 separadas; testes sintéticos não autorizam gerações pagas.
 
+## Pacotes, diagnóstico e primeira abertura
+
 Na Biblioteca, **Pacote Creative Rules** instala e atualiza um ZIP local validado
 por checksums. A prévia mostra versão e formatos antes da instalação. Cada
 versão ocupa uma pasta própria em `~/.zappex/rules-packages`. A escolha ativa
@@ -312,6 +314,10 @@ integridade da instalação. O relatório compartilhável omite caminhos pessoai
 códigos de pareamento, prompts e identificadores de clientes. A consulta não
 inicia produção nem abre o login. Sem manifesto, a integridade fica indicada
 como não verificada. A conferência dos hashes não autentica o publicador.
+
+O guia **Primeiros passos** aparece na primeira abertura e pode ser dispensado.
+Reabra-o em Configurações. Seus links conduzem às telas existentes. O usuário
+continua autorizando login, conexão e execução explicitamente.
 
 Os testes de desenvolvimento adicionais usam somente armazenamento sintético.
 
