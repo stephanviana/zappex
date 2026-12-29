@@ -51,7 +51,7 @@ func ExecuteTake(ctx context.Context, cfg browser.Config, command queue.FlowExec
 }
 
 func (t *takeRun) progress(state string, result *queue.QueueResult, failure *queue.QueueError) error {
-	return t.emit(queue.QueueProgressMessage{Type: "queue-progress", TaskID: t.command.TaskID, AttemptID: t.command.AttemptID, State: state, GenerationID: "flashflow-" + t.command.AttemptID, Result: result, Error: failure})
+	return t.emit(queue.QueueProgressMessage{Type: "queue-progress", TaskID: t.command.TaskID, AttemptID: t.command.AttemptID, State: state, GenerationID: "zappex-" + t.command.AttemptID, Result: result, Error: failure})
 }
 func (t *takeRun) checkpoint(stage, media, operation, source, download string) error {
 	checkpoint := queue.QueueCheckpointMessage{Type: "queue-checkpoint", TaskID: t.command.TaskID, AttemptID: t.command.AttemptID, Stage: stage, MediaID: media, OperationID: operation, SourceTaskID: source}
