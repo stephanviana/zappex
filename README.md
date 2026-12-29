@@ -283,12 +283,12 @@ ou scaffold vazio. O desinstalador preserva os dados do usuário e arquivos
 adicionados à pasta de instalação. A remoção de instalações legadas é uma
 operação separada, com autorização explícita para os dados envolvidos.
 
-## Compatibilidade da identidade
+## Identidade e preservação do histórico
 
 O nome do aplicativo e dos novos executáveis é Zappex. O servidor MCP se
 identifica como `zappex`, anuncia ferramentas `zappex_*` e recursos `zappex://`.
-Chamadas antigas `flashflow_*` e recursos `flashflow://` continuam aceitos como
-aliases, sem duplicar o catálogo. Novas configurações usam a entrada `zappex`;
+Chamadas `flashflow_*` e recursos `flashflow://` são rejeitados.
+Novas configurações usam a entrada `zappex`;
 entradas legadas já cadastradas são preservadas e não são migradas automaticamente.
 O módulo Go é `zappex`. Novos planos usam `zappex/1` e a API anuncia
 `zappex-orders/1`; planos históricos `flashflow/1` continuam legíveis com seus

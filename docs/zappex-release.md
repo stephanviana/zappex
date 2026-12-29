@@ -34,8 +34,8 @@ recomendação aprovada para esta versão.
 O checkout foi renomeado para zappex. Os ícones e os artefatos locais de
 distribuição da identidade anterior foram removidos. O script NSIS agora se
 chama scripts/installer/zappex.nsi. O histórico aprovado da B2 foi preservado.
-O MCP zappex anuncia ferramentas `zappex_*` e recursos `zappex://`; chamadas `flashflow_*`
-e recursos `flashflow://` permanecem aceitos como aliases. Novos registros usam
+O MCP zappex aceita somente ferramentas `zappex_*` e recursos `zappex://`.
+Novos registros usam
 zappex e preservam entradas legadas. O módulo Go passa a ser zappex, novos planos
 usam zappex/1 e a API anuncia zappex-orders/1. As variáveis canônicas são `ZAPPEX_*`,
 com leitura dos aliases `FLASHFLOW_*`. Os novos caminhos usam .zappex e zappex.sqlite.

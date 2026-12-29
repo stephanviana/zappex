@@ -214,11 +214,6 @@ func TestZappexMCPStdioEndToEnd(t *testing.T) {
 	if !strings.Contains(listText, "MCP Order") {
 		t.Fatalf("expected MCP Order in list: %s", listText)
 	}
-	legacyList := rpc.callTool("flashflow_list_orders", map[string]any{})
-	legacyText := legacyList["content"].([]any)[0].(map[string]any)["text"].(string)
-	if legacyText != listText {
-		t.Fatalf("legacy alias returned different orders: %s", legacyText)
-	}
 
 	matRes := rpc.callTool("zappex_read_material", map[string]any{"number": 1, "materialId": upOut.Material.ID})
 	matItem := matRes["content"].([]any)[0].(map[string]any)

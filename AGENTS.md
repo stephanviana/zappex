@@ -9,8 +9,9 @@ O backend Go possui domínio de pedidos/biblioteca, SQLite v20, materiais por ha
 HTTP/WS em loopback, pareamento P-256, validador, fila persistente e executor
 Chrome via CDP. O MCP está embutido no próprio executável do aplicativo
 (`zappex.exe --mcp`), expondo o servidor único `zappex` e ferramentas `zappex_*`.
-Nomes antigos `flashflow_*` e recursos `flashflow://` são aliases de compatibilidade,
-sem duplicação na listagem. Novas configurações usam `zappex`, preservando entradas legadas.
+O MCP aceita somente ferramentas `zappex_*` e recursos `zappex://`.
+Configurações novas usam `zappex`. Não adicionar aliases de identidade anteriores
+nem fallbacks de configuração sem solicitação explícita do usuário.
 Node é ferramenta de desenvolvimento/teste e não é necessário na execução distribuída.
 
 Dados novos usam `ZAPPEX_HOME` ou `~/.zappex`, biblioteca em
@@ -131,8 +132,7 @@ O módulo Go é zappex, a API anuncia zappex-orders/1 e novos planos usam zappex
 Variáveis `ZAPPEX_*` têm prioridade sobre aliases `FLASHFLOW_*`; os dados padrão
 ficam em .zappex/data/zappex.sqlite. Migrações de .flashflow exigem autorização
 específica, aplicativo e Chrome dedicados fechados, preservando arquivos e
-registros históricos. As chamadas `flashflow_*` e os recursos `flashflow://` continuam
-aceitos como aliases. Namespaces de UUIDs determinísticos permanecem estáveis.
+registros históricos. Namespaces de UUIDs determinísticos permanecem estáveis.
 Formatos novos usam IDs official/<id> ou personal/<id>. Pedidos
 antigos preservam seus IDs. Clonagem nova admite official/clone e personal/clone,
 preservando MP4, modo, análise e as regras de preserve-copy.
