@@ -31,7 +31,7 @@ await mkdir(stage, { recursive: true });
 await mkdir(release, { recursive: true });
 
 const iconBytes = await readFile(
-  resolve(projectRoot, 'branding/flashflow.ico'),
+  resolve(projectRoot, 'branding/zappex.ico'),
 );
 const iconHash = createHash('sha256').update(iconBytes).digest('hex');
 const iconFilename = `zappex-icon-${iconHash.slice(0, 12)}.ico`;
@@ -39,7 +39,7 @@ const files = ['zappex.exe', 'THIRD_PARTY_NOTICES.md', iconFilename];
 await cp(resolve(projectRoot, 'bin/zappex.exe'), resolve(stage, files[0]));
 await cp(resolve(projectRoot, files[1]), resolve(stage, files[1]));
 await cp(
-  resolve(projectRoot, 'branding/flashflow.ico'),
+  resolve(projectRoot, 'branding/zappex.ico'),
   resolve(stage, files[2]),
 );
 const rules = ['base.md', 'README.md', 'manifest.json'];

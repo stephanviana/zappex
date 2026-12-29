@@ -1,5 +1,5 @@
 import * as React from 'react';
-import appIcon from '../../branding/flashflow.png';
+import appIcon from '../../branding/zappex.png';
 import {
   cancelOrder,
   clearOrders,

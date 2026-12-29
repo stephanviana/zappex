@@ -17,7 +17,7 @@ import (
 //go:embed all:frontend/dist
 var assets embed.FS
 
-//go:embed branding/flashflow.png
+//go:embed branding/zappex.png
 var appIcon []byte
 
 func main() {

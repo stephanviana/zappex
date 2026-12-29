@@ -12,7 +12,7 @@ export async function applyWindowsResources(destination, root) {
   const executable = ResEdit.NtExecutable.from(await readFile(destination));
   const resources = ResEdit.NtExecutableResource.from(executable);
   const icon = ResEdit.Data.IconFile.from(
-    await readFile(resolve(root, 'branding/flashflow.ico')),
+    await readFile(resolve(root, 'branding/zappex.ico')),
   );
   ResEdit.Resource.IconGroupEntry.replaceIconsForResource(
     resources.entries,
