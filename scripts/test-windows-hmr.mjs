@@ -24,17 +24,31 @@ async function inspect(heading, action) {
   );
   console.log(result.stdout.trim());
 }
-await inspect('Seus pedidos', 'set');
+await inspect('Pedidos', 'set');
+const modified = original.replace(
+  'title="Pedidos"',
+  'title="Pedidos · HMR confirmado"',
+);
+if (modified === original)
+  throw Error('The expected Orders heading was not found.');
+let restoreConflict = false;
 try {
-  await writeFile(
-    source,
-    original.replace('Seus pedidos', 'Seus pedidos · HMR confirmado'),
-  );
-  await inspect('Seus pedidos · HMR confirmado', 'verify');
+  await writeFile(source, modified);
+  await inspect('Pedidos · HMR confirmado', 'verify');
 } finally {
-  await writeFile(source, original);
+  const current = await readFile(source, 'utf8');
+  if (current !== modified) {
+    restoreConflict = true;
+    console.error(
+      'The source changed during HMR validation and was preserved.',
+    );
+  } else await writeFile(source, original);
 }
-await inspect('Seus pedidos', 'verify');
+if (restoreConflict)
+  throw Error(
+    'Review the concurrent source change before rerunning HMR validation.',
+  );
+await inspect('Pedidos', 'verify');
 console.log(
   'Windows WebView2 HMR updated and restored React while preserving the document and the Go binding.',
 );

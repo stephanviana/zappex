@@ -46,6 +46,23 @@ async function desktop() {
         new URL(candidate.url()).port === new URL(session.frontend).port,
     );
   assert.ok(page, 'The owned Wails WebView2 window was not found');
+  await page.getByRole('button', { name: 'Pedidos', exact: true }).waitFor();
+  if (
+    await page.evaluate(
+      () =>
+        globalThis.localStorage.getItem('zappex.startup-guide.v1') !==
+        'dismissed',
+    )
+  ) {
+    const guide = page.getByRole('dialog', {
+      name: 'Primeiros passos no Zappex',
+      exact: true,
+    });
+    await guide.waitFor();
+    await guide
+      .getByRole('button', { name: 'Continuar depois', exact: true })
+      .click();
+  }
   return { browser, page };
 }
 
@@ -62,7 +79,9 @@ async function binding(page, method, ...args) {
 async function pairExecutor(page, mcp) {
   const paired = await mcp.tool('zappex_browser_pair');
   await page.getByRole('button', { name: 'Conexões', exact: true }).click();
-  await page.getByRole('button', { name: 'Atualizar', exact: true }).click();
+  await page
+    .getByRole('button', { name: 'Atualizar diagnóstico', exact: true })
+    .click();
   await page
     .getByRole('textbox', {
       name: `Código para ${paired.requestId}`,
@@ -143,18 +162,24 @@ async function watchProduction(mcp, observer, order, clientId) {
 }
 
 async function assertGallery(page) {
-  await page.getByRole('button', { name: 'Vídeos', exact: true }).click();
+  await page
+    .getByRole('button', { name: 'Vídeos gerados', exact: true })
+    .click();
   const cards = page.getByRole('region', { name: 'Vídeos gerados' });
   await cards
-    .getByRole('button', { name: 'Abrir pasta do vídeo', exact: true })
-    .nth(2)
-    .waitFor();
-  assert.equal(
-    await cards
-      .getByRole('button', { name: 'Abrir pasta do vídeo', exact: true })
-      .count(),
-    3,
+    .getByRole('button', { name: 'Atualizar vídeos', exact: true })
+    .click();
+  await page.waitForFunction(
+    () =>
+      document.querySelectorAll(
+        'table[aria-label="Arquivos de vídeo"] tbody tr',
+      ).length === 3,
   );
+  assert.equal(await cards.locator('tbody tr').count(), 3);
+  await cards.locator('tbody tr').first().click();
+  await cards
+    .getByRole('button', { name: 'Abrir pasta do vídeo', exact: true })
+    .waitFor();
   assert.equal(await page.locator('video').count(), 0);
   assert.equal(await page.getByRole('alert').count(), 0);
 }
@@ -184,14 +209,15 @@ async function assertRevocation(page, mcp, observer, clientId, referenceId) {
     userAuthorized: true,
   });
   await page.getByRole('button', { name: 'Conexões', exact: true }).click();
-  await page.getByRole('button', { name: 'Atualizar', exact: true }).click();
+  await page
+    .getByRole('button', { name: 'Atualizar diagnóstico', exact: true })
+    .click();
   await page.getByRole('button', { name: 'Revogar', exact: true }).click();
   await page
     .getByText('Acesso do cliente revogado.', { exact: true })
     .waitFor();
   for (let attempt = 0; attempt < 40; attempt++) {
-    if (!(await observer.tool('zappex_browser_executor_status')).running)
-      break;
+    if (!(await observer.tool('zappex_browser_executor_status')).running) break;
     await delay(250);
   }
   assert.equal(

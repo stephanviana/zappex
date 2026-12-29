@@ -1,4 +1,16 @@
+import {
+  assertNoOverflow,
+  assertInternalOrderScroll,
+} from './scripts/test-layout.mjs';
 import assert from 'node:assert/strict';
+import { dismissInitialGuide } from './scripts/test-onboarding.mjs';
+import {
+  assertRedesignScreens,
+  assertDraftTabs,
+  assertOrderFrames,
+  assertFormatTarget,
+  assertB2Frame,
+} from './scripts/test-redesign.mjs';
 import { assertAgentSetup } from './scripts/test-mcp-setup.mjs';
 import { Buffer } from 'node:buffer';
 import { spawn } from 'node:child_process';
@@ -54,68 +66,6 @@ async function stopServer(child) {
   }
 }
 
-async function assertNoOverflow(page) {
-  for (const width of [320, 768, 1280]) {
-    await page.setViewportSize({ width, height: 850 });
-    assert.equal(
-      await page.evaluate(
-        () => document.documentElement.scrollWidth > globalThis.innerWidth,
-      ),
-      false,
-      `overflow at ${width}`,
-    );
-  }
-}
-
-async function assertInternalOrderScroll(page) {
-  for (const width of [320, 768, 1280, 1920]) {
-    await page.setViewportSize({ width, height: 850 });
-    const result = await page.evaluate(() => {
-      const editor = document.querySelector(
-        '[aria-label="Cadastro de pedido"]',
-      );
-      const saved = document.querySelector('[aria-label="Pedidos salvos"]');
-      const panes = [...document.querySelectorAll('.order-panel-scroll')];
-      return {
-        heights: [
-          editor.getBoundingClientRect().height,
-          saved.getBoundingClientRect().height,
-        ],
-        panes: panes.map((pane) => {
-          pane.scrollTop = 0;
-          const before = pane.getBoundingClientRect().top;
-          pane.scrollTop = pane.scrollHeight;
-          return {
-            overflow: globalThis.getComputedStyle(pane).overflowY,
-            scrollbarWidth: pane.offsetWidth - pane.clientWidth,
-            scrollable: pane.scrollHeight > pane.clientHeight,
-            scrolled: pane.scrollTop > 0,
-            stayed: Math.abs(before - pane.getBoundingClientRect().top) < 1,
-          };
-        }),
-        overflow: document.documentElement.scrollWidth > globalThis.innerWidth,
-      };
-    });
-    assert.ok(
-      Math.abs(result.heights[0] - result.heights[1]) < 1,
-      'Order panels have different heights at ' + width,
-    );
-    assert.equal(result.panes.length, 2);
-    for (const pane of result.panes) {
-      assert.equal(pane.overflow, 'scroll');
-      assert.ok(
-        pane.scrollbarWidth >= 10,
-        'Scrollbar gutter missing at ' + width,
-      );
-      assert.ok(
-        pane.scrollable && pane.scrolled && pane.stayed,
-        'Missing internal scrolling at ' + width + ' ' + JSON.stringify(pane),
-      );
-    }
-    assert.equal(result.overflow, false);
-  }
-}
-
 let browser;
 try {
   browser = await chromium.launch({ headless: true });
@@ -150,7 +100,11 @@ CREATE TABLE production_orders(number INTEGER PRIMARY KEY,id TEXT,public_number 
   });
   try {
     const page = await browser.newPage();
+    page.on('pageerror', (error) =>
+      console.error('Browser runtime error:', error.message),
+    );
     await page.goto('http://127.0.0.1:4399');
+    await dismissInitialGuide(page);
     await page
       .getByRole('heading', { name: 'Pedido compatível', exact: true })
       .waitFor({ timeout: 15000 });
@@ -247,24 +201,32 @@ CREATE TABLE production_orders(number INTEGER PRIMARY KEY,id TEXT,public_number 
   await writeFile(join(official, 'base.md'), 'Base externa');
   const originalFormat = join(official, 'formatos', 'modelo.md');
   await writeFile(originalFormat, '# Modelo oficial\nTexto original');
+  await writeFile(
+    join(official, 'formatos/clone.md'),
+    '# Clonagem oficial\nInstruções de clonagem do pacote.',
+  );
   const rwChild = await startServer(4399, {
     ZAPPEX_HOME: writeHome,
     ZAPPEX_RULES_PACKAGE: official,
   });
   try {
     const page = await browser.newPage();
+    page.on('pageerror', (error) =>
+      console.error('Browser runtime error:', error.message),
+    );
     await page.goto('http://127.0.0.1:4399');
+    await dismissInitialGuide(page);
     await page
-      .getByRole('heading', { name: 'Seus pedidos', exact: true })
+      .getByRole('heading', { name: 'Pedidos salvos', exact: true })
       .waitFor({ timeout: 15000 });
 
     await page.getByLabel('Nome do pedido').fill('Rascunho preservado');
     const format = page
       .getByRole('combobox', { name: 'Formato', exact: true })
       .first();
-    await format.selectOption('modelo');
+    await format.selectOption('official/modelo');
     await page
-      .getByRole('button', { name: 'Personalizar', exact: true })
+      .getByRole('button', { name: 'Personalizar formato', exact: true })
       .click();
     const dialog = page.getByRole('dialog', { name: 'Formato pessoal' });
     await dialog.getByLabel('Identificador da cópia').fill('modelo-local');
@@ -279,7 +241,7 @@ CREATE TABLE production_orders(number INTEGER PRIMARY KEY,id TEXT,public_number 
     await page
       .getByRole('button', { name: 'Editar formato' })
       .waitFor({ timeout: 5000 });
-    assert.equal(await format.inputValue(), 'modelo-local');
+    assert.equal(await format.inputValue(), 'personal/modelo-local');
     await page.getByRole('button', { name: 'Editar formato' }).click();
     await dialog
       .getByLabel('Instruções em Markdown')
@@ -295,8 +257,11 @@ CREATE TABLE production_orders(number INTEGER PRIMARY KEY,id TEXT,public_number 
       '# Modelo oficial\nTexto original',
     );
     assert.equal(await page.getByRole('alert').count(), 0);
-    await format.selectOption('factory');
+    await format.selectOption('personal/factory');
     await page.getByRole('button', { name: 'Conexões', exact: true }).click();
+    await page
+      .getByRole('button', { name: 'Novo perfil', exact: true })
+      .click();
     await page.getByLabel('Nome do novo perfil').fill('fixture-profile');
     await page
       .getByRole('button', { name: 'Criar perfil', exact: true })
@@ -317,7 +282,9 @@ CREATE TABLE production_orders(number INTEGER PRIMARY KEY,id TEXT,public_number 
       await page.getByLabel('Nome do pedido').inputValue(),
       'Rascunho preservado',
     );
-    await page.getByRole('button', { name: 'Vídeos', exact: true }).click();
+    await page
+      .getByRole('button', { name: 'Vídeos gerados', exact: true })
+      .click();
     await page.getByRole('region', { name: 'Vídeos gerados' }).waitFor();
     await page
       .getByText('Os vídeos confirmados aparecerão aqui após a geração.')
@@ -358,20 +325,27 @@ CREATE TABLE production_orders(number INTEGER PRIMARY KEY,id TEXT,public_number 
       .getByRole('button', { name: 'Abrir pasta do vídeo', exact: true })
       .waitFor();
     assert.equal(await page.locator('video').count(), 0);
-    await page.getByText('Ver prompt e fala', { exact: true }).click();
     await page.getByText('Prompt conferido', { exact: true }).waitFor();
 
     // Return to Orders tab and create an order with reference image + MP4 clone group.
-    await page.getByRole('button', { name: 'Pedidos' }).click();
+    await page.getByRole('button', { name: 'Pedidos', exact: true }).click();
     await page.getByLabel('Nome do pedido').fill('Lote E2E Zappex');
     await page.getByLabel('Nome do produto').fill('Garrafa Térmica');
     await page.getByLabel('Informações e orientações').fill('Aço inox 500 ml.');
+    await assertDraftTabs(page);
     await assertOrderMaterialPickers(page, temporary, pngFile, mp4File);
+    await assertFormatTarget(page);
+    await assertOrderFrames(page);
     await page.getByRole('button', { name: 'Salvar pedido' }).click();
 
     await page
       .getByRole('heading', { name: 'Lote E2E Zappex', exact: true })
       .waitFor({ timeout: 15000 });
+    const firstOrder = await page.locator('.order-card').first().boundingBox();
+    assert.ok(
+      Math.abs(firstOrder.y - 213) <= 3,
+      'First saved order follows the search field',
+    );
     await page.getByRole('button', { name: 'Detalhes' }).click();
     await page.getByText(/3 × Fábrica Padrão/).waitFor();
     assertSavedOrderMaterials(writeHome);
@@ -404,9 +378,7 @@ CREATE TABLE production_orders(number INTEGER PRIMARY KEY,id TEXT,public_number 
       .waitFor();
     assert.equal(await page.getByRole('alert').count(), 0);
 
-    const reviewDb = new DatabaseSync(
-      join(writeHome, 'data', 'zappex.sqlite'),
-    );
+    const reviewDb = new DatabaseSync(join(writeHome, 'data', 'zappex.sqlite'));
     reviewDb.exec('PRAGMA busy_timeout=5000');
     const taskId = '22222222-2222-4222-8222-222222222222';
     reviewDb
@@ -436,13 +408,27 @@ CREATE TABLE production_orders(number INTEGER PRIMARY KEY,id TEXT,public_number 
       .run(taskId);
     await page.getByRole('button', { name: 'Conexões' }).click();
     await page
-      .getByRole('heading', { name: 'Conexões e fila local' })
+      .getByRole('heading', { name: 'Conexões', exact: true })
       .waitFor();
+    await page.getByRole('button', { name: 'Atualizar diagnóstico' }).click();
     await page.getByText('API ativa', { exact: true }).waitFor();
     await assertAgentSetup(page);
+    await page.getByRole('button', { name: 'Fila', exact: true }).click();
+    await page.getByRole('button', { name: 'Atualizar', exact: true }).click();
     const review = page.getByRole('region', { name: 'Revisar take incerto' });
-    await review.getByText('Projeto projeto-teste').waitFor({ timeout: 5000 });
+    await page
+      .getByText('Projeto projeto-teste', { exact: true })
+      .waitFor({ timeout: 5000 });
+    await page.getByRole('button', { name: 'Ver recibos' }).click();
+    const receipts = page.getByRole('dialog', { name: 'Recibos do take' });
+    await receipts.getByText(/attempt-test/).waitFor();
+    await receipts.getByRole('button', { name: 'Fechar recibos' }).click();
     await page.getByText('O Flow sinalizou atividade incomum').waitFor();
+    await assertB2Frame(page);
+    await page.screenshot({
+      path: resolve('.cache/redesign-fila-revisao.png'),
+      fullPage: true,
+    });
     const resume = page.getByRole('button', { name: 'Retomar fila' });
     assert.equal(await resume.isDisabled(), true);
     assert.equal(await review.getByText('Recuperar vídeo').count(), 0);
@@ -473,6 +459,7 @@ CREATE TABLE production_orders(number INTEGER PRIMARY KEY,id TEXT,public_number 
         .get(taskId).n,
       1,
     );
+    await assertRedesignScreens(page, temporary);
     reviewDb.close();
     await assertNoOverflow(page);
     assert.equal(await page.getByRole('alert').count(), 0);

@@ -7,21 +7,40 @@ try {
     .contexts()
     .flatMap((context) => context.pages())
     .find((candidate) =>
-      candidate
-        .url()
-        .includes(`:${process.env.ZAPPEX_DEV_VITE_PORT ?? 5177}`),
+      candidate.url().includes(`:${process.env.ZAPPEX_DEV_VITE_PORT ?? 5177}`),
     );
   if (!page) throw Error('Windows dev page was not found');
+  await page.getByRole('button', { name: 'Pedidos', exact: true }).waitFor();
+  if (
+    await page.evaluate(
+      () =>
+        globalThis.localStorage.getItem('zappex.startup-guide.v1') !==
+        'dismissed',
+    )
+  ) {
+    const guide = page.getByRole('dialog', {
+      name: 'Primeiros passos no Zappex',
+      exact: true,
+    });
+    await guide.waitFor();
+    await guide
+      .getByRole('button', { name: 'Continuar depois', exact: true })
+      .click();
+  }
   await page.getByRole('button', { name: 'Pedidos', exact: true }).click();
   await page
     .getByRole('heading', {
-      name: process.env.ZAPPEX_DEV_EXPECT_HEADING ?? 'Seus pedidos',
+      name: process.env.ZAPPEX_DEV_EXPECT_HEADING ?? 'Pedidos',
       exact: true,
     })
     .waitFor({ timeout: 15000 });
-  await page
-    .getByRole('button', { name: 'Atualizar pedidos', exact: true })
-    .waitFor();
+  const refresh = page.getByRole('button', {
+    name: 'Atualizar pedidos',
+    exact: true,
+  });
+  if (!(await refresh.isVisible()))
+    await page.getByRole('button', { name: /^Pedidos salvos/ }).click();
+  await refresh.waitFor();
   await page.waitForTimeout(500);
   if (process.env.ZAPPEX_DEV_HMR_TOKEN) {
     const preserved = await page.evaluate(
