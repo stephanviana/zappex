@@ -66,7 +66,7 @@ func registerLibraryAndDispatchTools(srv *StdioServer, api *AgentClient) {
 
 	srv.RegisterTool(ToolDef{
 		Name:        "zappex_library_save",
-		Description: "Grava na biblioteca pessoal com o draftHash do catálogo. O mesmo caminho tem prioridade sobre a versão oficial. Capturas anteriores são preservadas.",
+		Description: "Grava na biblioteca pessoal com o draftHash do catálogo. Os formatos pessoais coexistem com os oficiais. Use formatos/personal/<id>.md para editar uma cópia pessoal. Capturas anteriores são preservadas.",
 		InputSchema: schemaObject([]string{"text", "expectedDraftHash"}, map[string]any{
 			"path":              map[string]any{"type": "string"},
 			"text":              map[string]any{"type": "string"},

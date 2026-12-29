@@ -8,6 +8,7 @@ import (
 )
 
 var formatIDPattern = regexp.MustCompile(`^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$`)
+var QualifiedFormatIDPattern = regexp.MustCompile(`^(?:(?:official|personal)/)?[a-z][a-z0-9]*(?:-[a-z0-9]+)*$`)
 
 // MarkdownCatalogue discovers formats without interpreting creative instructions.
 func MarkdownCatalogue(files map[string]string) ([]CatalogueEntry, error) {
@@ -20,7 +21,7 @@ func MarkdownCatalogue(files map[string]string) ([]CatalogueEntry, error) {
 			continue
 		}
 		id := strings.TrimSuffix(strings.TrimPrefix(path, "formatos/"), ".md")
-		if !formatIDPattern.MatchString(id) {
+		if !QualifiedFormatIDPattern.MatchString(id) {
 			return nil, fmt.Errorf("identificador de formato inválido: %s", path)
 		}
 		if strings.TrimSpace(text) == "" {
@@ -50,7 +51,7 @@ func selectDocuments(files map[string]string, selected []string) (map[string]str
 	result := map[string]string{}
 	paths := []string{BaseDocument}
 	for _, id := range selected {
-		if !formatIDPattern.MatchString(id) {
+		if !QualifiedFormatIDPattern.MatchString(id) {
 			return nil, fmt.Errorf("formato inválido: %s", id)
 		}
 		paths = append(paths, "formatos/"+id+".md")

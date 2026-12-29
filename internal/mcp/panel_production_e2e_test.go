@@ -19,7 +19,11 @@ func createPanelFixture(t *testing.T, ctx context.Context, rpc *stdioRPCClient, 
 		t.Fatal(err)
 	}
 	product := uuid.NewString()
-	draft := orders.OrderDraft{ID: id, Name: "Painel Markdown", Products: []orders.OrderProduct{{ID: product, Name: "Produto", ReferenceID: reference, Materials: []string{reference}, Groups: []orders.OrderGroup{{ID: uuid.NewString(), Format: "inedito", Count: 1}}}}}
+	format := "personal/inedito"
+	if len(sizes) > 0 && sizes[0] == 1 {
+		format = "inedito"
+	}
+	draft := orders.OrderDraft{ID: id, Name: "Painel Markdown", Products: []orders.OrderProduct{{ID: product, Name: "Produto", ReferenceID: reference, Materials: []string{reference}, Groups: []orders.OrderGroup{{ID: uuid.NewString(), Format: format, Count: 1}}}}}
 	var result any
 	if err := api.PostJSON(ctx, "/manage/orders", draft, &result); err != nil {
 		t.Fatal(err)
@@ -31,6 +35,9 @@ func createPanelFixture(t *testing.T, ctx context.Context, rpc *stdioRPCClient, 
 		t.Fatal(checked, err)
 	}
 	variation := checkout.VariationPlan[0]
+	if variation.Format != format {
+		t.Fatal("format identity changed", variation.Format, format)
+	}
 	pub := orders.OrderPublication{LeaseID: checkout.LeaseID, LibraryRevision: checkout.Context.Revision, Products: []orders.PreparedProduct{{ID: product, Variations: []orders.PreparedVariation{{ID: variation.ID, Format: variation.Format, Name: variation.Name, Scenes: []orders.Scene{
 		{ID: "hook", ImagePrompt: "Synthetic image prompt", Copy: "Gancho", VideoPrompt: "Synthetic video prompt Gancho"},
 		{ID: "body", ReuseImageFrom: "hook", Copy: "Body", VideoPrompt: "Synthetic video prompt Body"},

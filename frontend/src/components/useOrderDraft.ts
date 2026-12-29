@@ -36,11 +36,15 @@ export function useOrderDraft({
   onNotice,
 }: DraftOptions): OrderDraftController {
   const standardFormats = React.useMemo(
-    () => formats.filter((entry) => entry.id !== 'clone'),
+    () => formats.filter((entry) => entry.id.split('/').at(-1) !== 'clone'),
     [formats],
   );
   const firstStandardId = standardFormats[0]?.id ?? '';
-  const hasCloneFormat = formats.some((entry) => entry.id === 'clone');
+  const cloneFormats = React.useMemo(
+    () => formats.filter((entry) => entry.id.split('/').at(-1) === 'clone'),
+    [formats],
+  );
+  const hasCloneFormat = cloneFormats.length > 0;
 
   const [draftId, setDraftId] = React.useState<string>(() =>
     crypto.randomUUID(),
@@ -199,7 +203,10 @@ export function useOrderDraft({
             ? {
                 ...group,
                 mode,
-                format: mode === 'standard' ? firstStandardId : 'clone',
+                format:
+                  mode === 'standard'
+                    ? firstStandardId
+                    : (cloneFormats[0]?.id ?? 'clone'),
               }
             : group,
         ),
@@ -289,7 +296,7 @@ export function useOrderDraft({
             }
             return {
               id: group.id,
-              format: 'clone',
+              format: group.format,
               count: Number(group.count),
               videoReferenceId,
               cloneMode: group.cloneMode,
@@ -298,7 +305,10 @@ export function useOrderDraft({
           if (!group.format) {
             throw new Error('Selecione o formato padrão para cada criação.');
           }
-          const definition = formats.find((entry) => entry.id === group.format);
+          const definition = formats.find(
+            (entry) =>
+              entry.id === group.format || entry.legacyId === group.format,
+          );
           if (!definition) {
             throw new Error(
               `Formato indisponível nas instruções locais: ${group.format}. Atualize os formatos.`,
@@ -359,6 +369,7 @@ export function useOrderDraft({
     onRefreshFormats,
     firstStandardId,
     hasCloneFormat,
+    cloneFormats,
     updateProduct,
     addProduct,
     removeProduct,
@@ -382,6 +393,7 @@ export interface OrderDraftController {
   standardFormats: FormatCatalogueEntry[];
   firstStandardId: string;
   hasCloneFormat: boolean;
+  cloneFormats: FormatCatalogueEntry[];
   updateProduct: (
     id: string,
     update: (product: DraftProduct) => DraftProduct,

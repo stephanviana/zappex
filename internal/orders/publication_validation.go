@@ -2,6 +2,7 @@ package orders
 
 import (
 	"strings"
+	"zappex/internal/library"
 	"zappex/internal/security"
 )
 
@@ -33,12 +34,12 @@ func validatePublicationStructure(order Summary, pub OrderPublication, plan []Va
 func validateProductPreserveCopy(prod *OrderProduct, pProd PreparedProduct) error {
 	copyByVideo := make(map[string]TakeCopy)
 	for _, grp := range prod.Groups {
-		if grp.Format != "clone" || grp.CloneMode != "preserve-copy" || grp.VideoReferenceID == "" {
+		if !library.IsCloneFormat(grp.Format) || grp.CloneMode != "preserve-copy" || grp.VideoReferenceID == "" {
 			continue
 		}
 	}
 	for _, pVar := range pProd.Variations {
-		if pVar.Format != "clone" || pVar.CloneVideo == nil || pVar.CloneVideo.Mode != "preserve-copy" {
+		if !library.IsCloneFormat(pVar.Format) || pVar.CloneVideo == nil || pVar.CloneVideo.Mode != "preserve-copy" {
 			continue
 		}
 		cv := pVar.CloneVideo

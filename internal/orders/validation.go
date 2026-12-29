@@ -6,7 +6,6 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
-	"regexp"
 	"strings"
 	"unicode/utf8"
 
@@ -14,7 +13,7 @@ import (
 	"zappex/internal/library"
 )
 
-var formatIDRegex = regexp.MustCompile(`^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$`)
+var formatIDRegex = library.QualifiedFormatIDPattern
 
 func isValidImageModel(id string) bool {
 	for _, m := range ImageModels {
@@ -65,6 +64,9 @@ func ValidateAndNormalizeDraft(draft OrderDraft, catalogue []library.CatalogueEn
 	byFormat := make(map[string]library.CatalogueEntry, len(catalogue))
 	for _, entry := range catalogue {
 		byFormat[entry.ID] = entry
+		if entry.LegacyID != "" {
+			byFormat[entry.LegacyID] = entry
+		}
 	}
 
 	seenProducts := make(map[string]bool, len(draft.Products))
@@ -111,7 +113,7 @@ func ValidateAndNormalizeDraft(draft OrderDraft, catalogue []library.CatalogueEn
 				return OrderDraft{}, fmt.Errorf("materiais, referência ou grupos incompatíveis")
 			}
 			groupSet[group.ID] = true
-			if len(group.Format) < 1 || len(group.Format) > 64 || !formatIDRegex.MatchString(group.Format) {
+			if len(group.Format) < 1 || len(group.Format) > 180 || !formatIDRegex.MatchString(group.Format) {
 				return OrderDraft{}, fmt.Errorf("formato inválido: %s", group.Format)
 			}
 			if group.Count < 1 || group.Count > MaxVariationsPerGroup {
@@ -119,10 +121,10 @@ func ValidateAndNormalizeDraft(draft OrderDraft, catalogue []library.CatalogueEn
 			}
 			totalVariations += group.Count
 
-			if group.Format != "clone" && group.CloneMode != "" {
+			if !library.IsCloneFormat(group.Format) && group.CloneMode != "" {
 				return OrderDraft{}, fmt.Errorf("cloneMode pertence somente aos grupos clone")
 			}
-			if group.Format == "clone" {
+			if library.IsCloneFormat(group.Format) {
 				if group.VideoReferenceID == "" || !matSet[group.VideoReferenceID] {
 					return OrderDraft{}, fmt.Errorf("clonar formato exige um vídeo dos materiais deste produto")
 				}

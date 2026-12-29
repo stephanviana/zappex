@@ -253,7 +253,7 @@ func buildDraftProducts(order orders.Summary, plan []orders.VariationPlanItem, _
 
 func blankSceneVariation(entry orders.VariationPlanItem) orders.PreparedVariation {
 	variation := orders.PreparedVariation{ID: entry.ID, Name: entry.Name, Format: entry.Format, Scenes: []orders.Scene{{ID: "hook", Name: "Gancho"}, {ID: "body", Name: "Body"}, {ID: "cta", Name: "CTA"}}}
-	if entry.Format == "clone" {
+	if library.IsCloneFormat(entry.Format) {
 		mode := entry.CloneMode
 		if mode == "" {
 			mode = orders.DefaultCloneMode

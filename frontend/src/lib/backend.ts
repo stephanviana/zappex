@@ -120,6 +120,7 @@ export interface ClearOrdersResult {
 }
 
 export interface FormatCatalogueEntry {
+  legacyId?: string;
   source: 'official' | 'personal';
   version: number;
   id: string;
@@ -131,7 +132,8 @@ export interface FormatCatalogueEntry {
 }
 
 export interface LibraryStatus {
-  sources?: Record<string, 'official' | 'personal'>;
+  baseMode?: string;
+  sources?: Record<string, string>;
   libraryId: string;
   revision: string | null;
   draftHash: string;

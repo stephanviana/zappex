@@ -2,11 +2,11 @@
 
 Novos pedidos do painel usam preparationMode=agent-scenes/2. O usuário cria um
 formato escrevendo um único Markdown e o agente entrega os textos exatos que o
-FlashFlow enviará ao Flow. Pedidos existentes preservam seus contratos.
+Zappex enviará ao Flow. Pedidos existentes preservam seus contratos.
 
 ## O que já existe
 
-O fluxo direto com `flashflow_create_production` recebe cenas e valida prompts
+O fluxo direto com `zappex_create_production` recebe cenas e valida prompts
 e reutilizações em [production.go](../internal/orders/production.go). Ele cria
 uma produção com uma referência principal. Um pedido do painel pode ter vários
 produtos, referências, variações e modos de clonagem. Criar uma produção avulsa
@@ -51,14 +51,16 @@ O aplicativo não interpreta campos, títulos ou templates desse documento.
 ## Da escolha do formato ao download
 
 1. O painel lista `formatos/<id>.md` do pacote e da pasta pessoal. Em caso
-   de IDs iguais, o arquivo pessoal prevalece. Personalizar cria uma cópia
-   com ID próprio e preserva a seleção dos outros grupos.
-   O nome do arquivo fornece o ID estável.
+   de IDs locais iguais, ambos continuam disponíveis com identidades
+   `official/<id>` e `personal/<id>`. Personalizar cria uma cópia pessoal
+   independente e preserva a seleção dos outros grupos.
+   O nome do arquivo e a origem fornecem o ID estável. IDs antigos sem
+   origem mantêm compatibilidade.
    O primeiro título de nível 1 fornece o nome de exibição, com o ID como
    alternativa. Alterar o título preserva o ID. O cadastro guarda o formato,
    as quantidades, os materiais, a referência principal e os modelos escolhidos.
    A clonagem continua exigindo o MP4 e o modo escolhido pelo usuário.
-2. Na reserva, `flashflow_checkout` lê `base.md` e os MDs dos formatos
+2. Na reserva, `zappex_checkout` lê `base.md` e os MDs dos formatos
    selecionados. O app valida caminhos, limites e presença de texto. Ele
    registra os caminhos e o conteúdo exato no SQLite, identifica a captura
    pelo hash e a vincula à reserva na mesma transação. Uma instrução obrigatória
@@ -70,9 +72,10 @@ O aplicativo não interpreta campos, títulos ou templates desse documento.
    podem continuar como exemplos nos MDs, sem títulos ou marcadores exigidos
    pelo compilador. Uma ambiguidade criativa que afete o pedido deve ser
    resolvida pelo agente antes da publicação.
-4. O agente envia a preparação diretamente a `flashflow_publish`. O app
+4. O agente envia a preparação diretamente a `zappex_publish`. O app
    valida a reserva e o plano, calcula as gerações e guarda os manifestos
-   imutáveis do contrato `flashflow/1`. Autorização, orçamento e executor
+   imutáveis do contrato `zappex/1` (ou `flashflow/1` em planos históricos).
+   Autorização, orçamento e executor
    pertencem à operação de execução. Uma instrução no Markdown nunca pode
    autorizar gastos.
 5. A fila usa os manifestos registrados, mesmo que os MDs mudem ou fiquem

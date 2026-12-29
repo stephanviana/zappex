@@ -72,6 +72,11 @@ func TestInstallAndUpdateKeepPersonalRulesAndPreviousVersions(t *testing.T) {
 	if err := library.WriteDraft(personal, map[string]string{"base.md": "PERSONAL BASE", "formatos/demo.md": "# My personal copy"}); err != nil {
 		t.Fatal(err)
 	}
+	store := Store(personal, database)
+	captured, err := store.SelectedMarkdown([]string{"official/demo", "personal/demo"})
+	if err != nil {
+		t.Fatal(err)
+	}
 	updated := packageZip(t, "2.1.0", map[string]string{"base.md": "OFFICIAL V2", "formatos/demo.md": "# Official V2", "formatos/new.md": "# New"})
 	next, err := PreviewPackage(updated)
 	if err != nil {
@@ -87,6 +92,20 @@ func TestInstallAndUpdateKeepPersonalRulesAndPreviousVersions(t *testing.T) {
 	current, err := CurrentPackage(personal, database)
 	if err != nil || current.Version != "2.1.0" || current.Hash != next.Hash || !current.Managed {
 		t.Fatal(current, err)
+	}
+	catalog, err := Store(personal, database).Catalog()
+	if err != nil {
+		t.Fatal(err)
+	}
+	entries, err := catalog.Entries()
+	if err != nil || len(entries) != 3 {
+		t.Fatal(entries, err)
+	}
+	if catalog.Files["formatos/personal/demo.md"] != "# My personal copy" || catalog.Files["formatos/official/demo.md"] != "# Official V2" {
+		t.Fatal(catalog.Files)
+	}
+	if captured["formatos/official/demo.md"] != "# Official V1" || captured["formatos/personal/demo.md"] != "# My personal copy" {
+		t.Fatal("capture changed")
 	}
 	if raw, err := os.ReadFile(filepath.Join(first.Path, "formatos/demo.md")); err != nil || string(raw) != "# Official V1" {
 		t.Fatal("previous package modified", err)

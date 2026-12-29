@@ -21,7 +21,7 @@ func Store(root string, databasePaths ...string) *library.Store {
 			databasePath = resolved.DatabasePath
 		}
 	}
-	return &library.Store{Root: root, Defaults: func() (map[string]string, error) {
+	return &library.Store{Root: root, Namespaced: true, Defaults: func() (map[string]string, error) {
 		source, err := PackageSource(root, databasePath)
 		if err != nil {
 			return nil, err

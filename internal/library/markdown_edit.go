@@ -16,11 +16,22 @@ func SaveMarkdown(root, path, text, expected string) (Status, error) {
 }
 
 func (s Store) SaveMarkdown(path, text, expected string) (Status, error) {
+	if strings.HasPrefix(path, "formatos/official/") || path == OfficialBase || path == "instrucoes/modo-base.json" {
+		return Status{}, fmt.Errorf("crie uma cópia pessoal para editar o formato oficial")
+	}
+	path = strings.Replace(path, "formatos/personal/", "formatos/", 1)
+	path = strings.Replace(path, "instrucoes/personal/", "instrucoes/", 1)
+	if path == PersonalBase {
+		path = BaseDocument
+	}
 	return s.save(path, text, expected, "")
 }
 
 // SaveFormat only edits personal documents or creates a new, unused ID.
 func (s Store) SaveFormat(id, text, expected string, create bool) (Status, error) {
+	if strings.HasPrefix(id, "personal/") {
+		id = strings.TrimPrefix(id, "personal/")
+	}
 	if !formatIDPattern.MatchString(id) {
 		return Status{}, fmt.Errorf("use letras minúsculas, números e hífens no identificador")
 	}
@@ -38,21 +49,24 @@ func (s Store) save(path, text, expected, mode string) (Status, error) {
 		return Status{}, fmt.Errorf("informe um documento Markdown local")
 	}
 	catalog, err := s.Catalog()
-	files := catalog.Files
+	files, localErr := DraftFiles(s.Root)
+	if localErr != nil {
+		return Status{}, localErr
+	}
 	if err != nil {
 		return Status{}, err
 	}
-	hash, err := FilesHash(files)
+	hash, err := FilesHash(catalog.Files)
 	if err != nil {
 		return Status{}, err
 	}
 	if hash != expected {
 		return Status{}, fmt.Errorf("a biblioteca mudou; leia o contexto antes de editar")
 	}
-	if mode == "create" && catalog.Sources[path] != "" {
+	if mode == "create" && hasDocument(files, path) {
 		return Status{}, fmt.Errorf("esse identificador já existe, escolha outro")
 	}
-	if mode == "edit" && catalog.Sources[path] != "personal" {
+	if mode == "edit" && !hasDocument(files, path) {
 		return Status{}, fmt.Errorf("crie uma cópia pessoal para editar o formato oficial")
 	}
 	if path == BaseDocument || strings.HasPrefix(path, "formatos/") {
@@ -87,6 +101,11 @@ func (s Store) save(path, text, expected, mode string) (Status, error) {
 	} else if err := AtomicWrite(target, text); err != nil {
 		return Status{}, err
 	}
-	catalog.Sources[path] = "personal"
-	return catalog.Status()
+	updated, err := s.Catalog()
+	if err != nil {
+		return Status{}, err
+	}
+	return updated.Status()
 }
+
+func hasDocument(files map[string]string, path string) bool { _, exists := files[path]; return exists }

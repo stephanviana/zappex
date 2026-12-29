@@ -13,8 +13,9 @@ import (
 )
 
 type Store struct {
-	Root     string
-	Defaults func() (map[string]string, error)
+	Root       string
+	Namespaced bool
+	Defaults   func() (map[string]string, error)
 }
 
 func marshalCompactJSON(value any) (string, error) {
@@ -108,7 +109,21 @@ func (s *Store) ReadFile(path, revision string) (string, string, error) {
 		captured, err = s.Revision(revision)
 		files = captured.Files
 	} else {
-		files, _, err = s.Draft()
+		var catalog Catalog
+		catalog, err = s.Catalog()
+		files = catalog.Files
+		if _, exists := files[path]; !exists && strings.HasPrefix(path, "instrucoes/") && !strings.HasPrefix(path, "instrucoes/personal/") {
+			qualified := "instrucoes/personal/" + strings.TrimPrefix(path, "instrucoes/")
+			if _, ok := files[qualified]; ok {
+				path = qualified
+			}
+		}
+		if err == nil && strings.HasPrefix(path, "formatos/") {
+			id := strings.TrimSuffix(strings.TrimPrefix(path, "formatos/"), ".md")
+			if resolved, resolveErr := catalog.FormatPath(id); resolveErr == nil {
+				path = resolved
+			}
+		}
 	}
 	if err != nil {
 		return "", "", err

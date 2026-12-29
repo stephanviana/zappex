@@ -15,17 +15,19 @@ type TakeImageSources struct {
 }
 
 type CatalogueEntry struct {
-	Source  string `json:"source,omitempty"`
-	Version int    `json:"version"`
-	ID      string `json:"id"`
-	Name    string `json:"name"`
-	Format  string `json:"format"`
-	Label   string `json:"label"`
-	Path    string `json:"path"`
-	Videos  int    `json:"videos,omitempty"`
+	LegacyID string `json:"legacyId,omitempty"`
+	Source   string `json:"source,omitempty"`
+	Version  int    `json:"version"`
+	ID       string `json:"id"`
+	Name     string `json:"name"`
+	Format   string `json:"format"`
+	Label    string `json:"label"`
+	Path     string `json:"path"`
+	Videos   int    `json:"videos,omitempty"`
 }
 
 type Status struct {
+	BaseMode   string            `json:"baseMode,omitempty"`
 	Sources    map[string]string `json:"sources,omitempty"`
 	LibraryID  string            `json:"libraryId"`
 	Revision   *string           `json:"revision"`

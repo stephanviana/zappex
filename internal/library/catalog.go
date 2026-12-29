@@ -10,12 +10,16 @@ import (
 type Catalog struct {
 	Files   map[string]string
 	Sources map[string]string
+	Mode    string
 }
 
 func (s Store) Catalog() (Catalog, error) {
 	local, err := DraftFiles(s.Root)
 	if err != nil {
 		return Catalog{}, err
+	}
+	if s.Namespaced {
+		return s.qualifiedCatalog(local)
 	}
 	c := Catalog{Files: map[string]string{}, Sources: map[string]string{}}
 	if s.Defaults != nil {
@@ -44,6 +48,12 @@ func (c Catalog) Entries() ([]CatalogueEntry, error) {
 	entries, err := MarkdownCatalogue(c.Files)
 	for i := range entries {
 		entries[i].Source = c.Sources[entries[i].Path]
+		if source, id, ok := strings.Cut(entries[i].ID, "/"); ok {
+			if c.resolveLegacy(id) == entries[i].Path {
+				entries[i].LegacyID = id
+			}
+			entries[i].Source = source
+		}
 	}
 	return entries, err
 }
@@ -51,6 +61,7 @@ func (c Catalog) Entries() ([]CatalogueEntry, error) {
 func (c Catalog) Status() (Status, error) {
 	status, err := MarkdownState(c.Files)
 	status.Sources = c.Sources
+	status.BaseMode = c.Mode
 	return status, err
 }
 
@@ -66,9 +77,11 @@ func (s Store) OrderFormats() ([]CatalogueEntry, error) {
 }
 
 func (s Store) SelectedMarkdown(selected []string) (map[string]string, error) {
+	markdownEdits.Lock()
+	defer markdownEdits.Unlock()
 	c, err := s.Catalog()
 	if err != nil {
 		return nil, err
 	}
-	return selectDocuments(c.Files, selected)
+	return c.Selected(selected)
 }

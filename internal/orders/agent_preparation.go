@@ -113,7 +113,7 @@ func agentVariation(order Summary, product OrderProduct, planned VariationPlanIt
 
 func validateAgentClone(planned VariationPlanItem, variation PreparedVariation) error {
 	cv := variation.CloneVideo
-	if planned.Format != "clone" {
+	if !library.IsCloneFormat(planned.Format) {
 		if cv != nil {
 			return security.BadRequest("cloneVideo pertence somente à clonagem.")
 		}

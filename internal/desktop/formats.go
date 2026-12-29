@@ -1,8 +1,6 @@
 package desktop
 
 import (
-	"errors"
-
 	"zappex/internal/creativerules"
 	"zappex/internal/library"
 )
@@ -12,28 +10,30 @@ type FormatDocument struct {
 	Hash string `json:"hash"`
 }
 
+func (s *Service) ReadCreativeRules() (FormatDocument, error) {
+	catalog, err := creativerules.Store(s.paths.LibraryDir, s.paths.DatabasePath).Catalog()
+	if err != nil {
+		return FormatDocument{}, err
+	}
+	hash, err := library.FilesHash(catalog.Files)
+	return FormatDocument{Text: catalog.Files[library.BaseDocument], Hash: hash}, err
+}
+
 func (s *Service) ReadFormat(id string) (FormatDocument, error) {
-	catalog, err := creativerules.Store(s.paths.LibraryDir).Catalog()
+	catalog, err := creativerules.Store(s.paths.LibraryDir, s.paths.DatabasePath).Catalog()
 	if err != nil {
 		return FormatDocument{}, err
 	}
-	entries, err := catalog.Entries()
+	path, err := catalog.FormatPath(id)
 	if err != nil {
 		return FormatDocument{}, err
 	}
-	for _, entry := range entries {
-		if entry.ID == id {
-			hash, err := library.FilesHash(catalog.Files)
-			return FormatDocument{Text: catalog.Files[entry.Path], Hash: hash}, err
-		}
-	}
-	return FormatDocument{}, errors.New("Formato indisponível. Atualize os formatos.")
+	hash, err := library.FilesHash(catalog.Files)
+	return FormatDocument{Text: catalog.Files[path], Hash: hash}, err
 }
 
 func (s *Service) SavePersonalFormat(id, text, expected string, create bool) error {
-	if id == "clone" {
-		return errors.New("O identificador de clonagem é reservado.")
-	}
-	_, err := creativerules.Store(s.paths.LibraryDir).SaveFormat(id, text, expected, create)
+
+	_, err := creativerules.Store(s.paths.LibraryDir, s.paths.DatabasePath).SaveFormat(id, text, expected, create)
 	return err
 }

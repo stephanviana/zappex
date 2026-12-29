@@ -1,6 +1,6 @@
 # Creative Rules
 
-Pacote de instruções Markdown independente do FlashFlow. O agente lê base.md e
+Pacote de instruções Markdown independente do Zappex. O agente lê base.md e
 os formatos escolhidos antes de escrever as falas e os prompts finais. O motor
 Go valida, registra e executa o plano técnico autorizado.
 
@@ -46,6 +46,9 @@ Uma variação pode conter uma única cena sem fala. Reutilizações apontam dir
 gerador original da mesma variação. Os exemplos de templates nos documentos
 orientam a escrita pelo agente. Instruções nunca autorizam execução ou gastos.
 
+Capturas e manifestos anteriores são preservados. Conversões, importação de
+backups e recompilação de templates antigos foram retiradas da arquitetura.
+
 Pacotes oficiais instalados com `checksums.json` usam sua lista exata de
 arquivos. Documentos antigos que permaneçam na pasta após uma atualização não
 entram no catálogo. Nenhum arquivo antigo é apagado pela leitura. Arquivos
@@ -61,6 +64,9 @@ pacote grava a versão em `ZAPPEX_HOME/rules-packages/` e ativa essa origem no
 SQLite. A biblioteca pessoal permanece intacta. Versões anteriores são mantidas.
 Uma falha de validação mantém o pacote ativo. A seleção persistida prevalece
 sobre o pacote ao lado do executável e sobre ZAPPEX_RULES_PACKAGE.
+
+O `manifest.json` do pacote pode fornecer uma versão independente. ZIPs sem esse
+manifesto recebem a identificação `local-<hash>`. Não há download automático.
 
 Para empacotar as instruções oficiais durante o desenvolvimento, use
 `pnpm package:rules`. O comando gera `release/Creative-Rules-<versão>.zip` com

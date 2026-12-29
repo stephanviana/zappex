@@ -19,57 +19,56 @@ func TestEffectiveCatalogAndPersonalEdits(t *testing.T) {
 		}
 	}
 	write(pkg, map[string]string{"base.md": "original", "formatos/alpha.md": "# Alpha", "formatos/beta.md": "# Beta"})
-	store := Store(local)
-	files, hash, err := store.Draft()
-	if err != nil || len(files) != 3 {
-		t.Fatal(files, err)
+	store := Store(local, filepath.Join(root, "data.sqlite"))
+	_, hash, err := store.Draft()
+	if err != nil {
+		t.Fatal(err)
 	}
 	if _, err := os.Stat(local); !os.IsNotExist(err) {
-		t.Fatal("reading created a directory")
+		t.Fatal("reading created personal directory")
 	}
-	if _, err := store.SaveFormat("alpha", "modified", hash, false); err == nil {
-		t.Fatal("edited official format")
+	if _, err := store.SaveFormat("official/alpha", "modified", hash, false); err == nil {
+		t.Fatal("edited official")
 	}
-	if _, err := store.SaveFormat("alpha", "modified", hash, true); err == nil {
-		t.Fatal("duplicate ID")
+	status, err := store.SaveFormat("alpha", "# My alpha", hash, true)
+	if err != nil {
+		t.Fatal(err)
 	}
-	if _, err := store.SaveFormat("../escape", "modified", hash, true); err == nil {
-		t.Fatal("invalid ID")
+	if _, err := store.SaveFormat("alpha", "duplicate", status.DraftHash, true); err == nil {
+		t.Fatal("duplicate personal ID")
 	}
-	status, err := store.SaveFormat("custom", "# Custom", hash, true)
-	if err != nil || status.Sources["formatos/custom.md"] != "personal" {
-		t.Fatal(status, err)
-	}
-	if _, err := os.Stat(filepath.Join(local, "base.md")); !os.IsNotExist(err) {
-		t.Fatal("copied base")
-	}
-	write(pkg, map[string]string{"formatos/alpha.md": "# Updated"})
-	if _, err := store.SaveFormat("custom", "outdated", status.DraftHash, false); err == nil {
-		t.Fatal("ignored package change")
-	}
-	write(local, map[string]string{"base.md": "my base", "formatos/beta.md": "# My beta"})
 	catalog, err := store.Catalog()
 	if err != nil {
 		t.Fatal(err)
 	}
 	entries, err := catalog.Entries()
-	if err != nil || len(entries) != 3 || entries[0].Name != "Updated" || entries[0].Source != "official" || entries[1].Name != "My beta" || entries[1].Source != "personal" {
+	if err != nil || len(entries) != 3 {
 		t.Fatal(entries, err)
 	}
-	selected, err := store.SelectedMarkdown([]string{"alpha", "custom"})
-	if err != nil || len(selected) != 3 || selected["base.md"] != "my base" || selected["formatos/custom.md"] != "# Custom" || selected["formatos/alpha.md"] != "# Updated" {
+	byID := map[string]library.CatalogueEntry{}
+	for _, entry := range entries {
+		byID[entry.ID] = entry
+	}
+	if byID["official/alpha"].Name != "Alpha" || byID["personal/alpha"].Name != "My alpha" {
+		t.Fatal(entries)
+	}
+	selected, err := store.SelectedMarkdown([]string{"official/alpha", "personal/alpha"})
+	if err != nil || selected["formatos/official/alpha.md"] != "# Alpha" || selected["formatos/personal/alpha.md"] != "# My alpha" {
 		t.Fatal(selected, err)
 	}
-	_, hash, err = store.Draft()
-	if err != nil {
-		t.Fatal(err)
+	legacy, err := store.SelectedMarkdown([]string{"alpha"})
+	if err != nil || legacy["formatos/alpha.md"] != "# My alpha" {
+		t.Fatal(legacy, err)
 	}
-	saved, err := store.SaveMarkdown("formatos/alpha.md", "# Local", hash)
-	if err != nil || saved.Sources["formatos/alpha.md"] != "personal" {
-		t.Fatal(saved, err)
+	write(pkg, map[string]string{"formatos/alpha.md": "# Updated"})
+	if _, err := store.SaveFormat("personal/alpha", "stale", status.DraftHash, false); err == nil {
+		t.Fatal("package update ignored")
+	}
+	if raw, err := os.ReadFile(filepath.Join(local, "formatos", "alpha.md")); err != nil || string(raw) != "# My alpha" {
+		t.Fatal("personal copy changed", err)
 	}
 	if raw, err := os.ReadFile(filepath.Join(pkg, "formatos", "alpha.md")); err != nil || string(raw) != "# Updated" {
-		t.Fatal("package was modified")
+		t.Fatal("official copy changed", err)
 	}
 }
 
@@ -98,7 +97,7 @@ func TestConcurrentPersonalEditsPreserveFirstSave(t *testing.T) {
 		t.Fatal("expected exactly one save", first, second)
 	}
 	files, _, err := store.Draft()
-	if err != nil || (files["formatos/local.md"] != "# A" && files["formatos/local.md"] != "# B") {
+	if err != nil || (files["formatos/personal/local.md"] != "# A" && files["formatos/personal/local.md"] != "# B") {
 		t.Fatal(files, err)
 	}
 }

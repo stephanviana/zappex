@@ -24,7 +24,11 @@ var (
 )
 
 func IsValidLibraryPath(path string) bool {
-	if len(path) > 180 || !libraryFilePattern.MatchString(path) {
+	limit := 180
+	if strings.HasPrefix(path, "formatos/official/") || strings.HasPrefix(path, "formatos/personal/") || strings.HasPrefix(path, "instrucoes/personal/") {
+		limit = 200
+	}
+	if len(path) > limit || !libraryFilePattern.MatchString(path) {
 		return false
 	}
 	for _, part := range strings.Split(path, "/") {

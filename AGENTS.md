@@ -121,6 +121,17 @@ operações sobre instalações existentes nem limpeza dos dados do usuário.
 
 ## Identidade e biblioteca atuais
 
+O produto e o MCP usam o nome Zappex, com ferramentas `zappex_*` e recursos `zappex://`.
+O módulo Go é zappex, a API anuncia zappex-orders/1 e novos planos usam zappex/1.
+Variáveis `ZAPPEX_*` têm prioridade sobre aliases `FLASHFLOW_*`; os dados padrão
+ficam em .zappex/data/zappex.sqlite. Migrações de .flashflow exigem autorização
+específica, aplicativo e Chrome dedicados fechados, preservando arquivos e
+registros históricos. As chamadas `flashflow_*` e os recursos `flashflow://` continuam
+aceitos como aliases. Namespaces de UUIDs determinísticos permanecem estáveis.
+Formatos novos usam IDs official/<id> ou personal/<id>. Pedidos
+antigos preservam seus IDs. Clonagem nova admite official/clone e personal/clone,
+preservando MP4, modo, análise e as regras de preserve-copy.
+
 O checkout fica em zappex. A identidade visual ativa usa branding/zappex.*
 e o instalador usa scripts/installer/zappex.nsi. O histórico B2 preserva os
 nomes e o visual originais em design/b2.
