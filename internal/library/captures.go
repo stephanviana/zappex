@@ -13,9 +13,11 @@ import (
 )
 
 type Store struct {
-	Root       string
-	Namespaced bool
-	Defaults   func() (map[string]string, error)
+	Root        string
+	Namespaced  bool
+	BaseMode    func() (string, error)
+	SetBaseMode func(string) error
+	Defaults    func() (map[string]string, error)
 }
 
 func marshalCompactJSON(value any) (string, error) {

@@ -44,13 +44,34 @@ func (s Store) qualifiedCatalog(local map[string]string) (Catalog, error) {
 			c.Files[target], c.Sources[target] = text, source
 		}
 	}
-	mode := "official"
-	c.Files[BaseDocument] = official[BaseDocument]
-	if strings.TrimSpace(local[BaseDocument]) != "" {
-		mode = "personal"
-		c.Files[BaseDocument] = local[BaseDocument]
+	mode := ""
+	if s.BaseMode != nil {
+		var err error
+		mode, err = s.BaseMode()
+		if err != nil {
+			return Catalog{}, err
+		}
+	}
+	if mode == "" {
+		mode = "official"
+		if strings.TrimSpace(local[BaseDocument]) != "" {
+			mode = "personal"
+		}
 	}
 	c.Mode = mode
+	c.Files["instrucoes/modo-base.json"] = `{"mode":"` + mode + `"}`
+	switch mode {
+	case "official":
+		c.Files[BaseDocument] = official[BaseDocument]
+	case "personal":
+		c.Files[BaseDocument] = local[BaseDocument]
+	case "complementary":
+		if strings.TrimSpace(official[BaseDocument]) != "" && strings.TrimSpace(local[BaseDocument]) != "" {
+			c.Files[BaseDocument] = "# Regras gerais oficiais\n\n" + official[BaseDocument] + "\n\n# Instruções complementares do usuário\n\nEm conflitos criativos, estas instruções complementares prevalecem sobre as regras gerais oficiais.\n\n" + local[BaseDocument]
+		}
+	default:
+		return Catalog{}, fmt.Errorf("modo de regras gerais inválido")
+	}
 	c.Sources[BaseDocument] = mode
 	return c, nil
 }

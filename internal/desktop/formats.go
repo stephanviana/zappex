@@ -37,3 +37,10 @@ func (s *Service) SavePersonalFormat(id, text, expected string, create bool) err
 	_, err := creativerules.Store(s.paths.LibraryDir, s.paths.DatabasePath).SaveFormat(id, text, expected, create)
 	return err
 }
+
+func (s *Service) ReadGeneralRules() (library.GeneralRules, error) {
+	return creativerules.Store(s.paths.LibraryDir, s.paths.DatabasePath).GeneralRules()
+}
+func (s *Service) SaveGeneralRules(mode, text, expected string) (library.GeneralRules, error) {
+	return creativerules.Store(s.paths.LibraryDir, s.paths.DatabasePath).SaveGeneralRules(mode, text, expected)
+}

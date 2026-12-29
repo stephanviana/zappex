@@ -9,13 +9,20 @@ ID do formato e o primeiro título de nível 1 fornece o nome no painel. Para
 adicionar um formato, crie um MD e clique em Atualizar formatos. Não há definição
 JSON por formato nem templates interpretados pelo motor.
 
-Configure FLASHFLOW_LIBRARY_DIR no ambiente nativo do aplicativo. O padrão é
-`~/.flashflow/biblioteca`. O FlashFlow lê os formatos oficiais diretamente de
-`creative-rules/` ao lado do executável ou de `FLASHFLOW_RULES_PACKAGE` (pasta
-ou ZIP). Reserve outra pasta para as edições pessoais. Um arquivo pessoal
-substitui o oficial de mesmo caminho no catálogo, exceto quando a base pessoal
-estiver vazia. **Personalizar** cria uma cópia com novo ID. Mudanças posteriores
-no pacote ficam visíveis nos arquivos que continuam oficiais.
+Configure ZAPPEX_LIBRARY_DIR no ambiente nativo do aplicativo. O padrão é
+`~/.zappex/biblioteca`. O Zappex lê os formatos oficiais diretamente de
+`creative-rules/` ao lado do executável ou de `ZAPPEX_RULES_PACKAGE` (pasta
+ou ZIP). Reserve outra pasta para as edições pessoais. Os formatos oficiais e pessoais coexistem mesmo com IDs locais iguais, incluindo
+as instruções de clonagem. Quando existem ambas, o pedido permite escolher a origem
+da clonagem sem trocar o MP4. Pedidos antigos mantêm o identificador `clone`.
+O catálogo usa IDs completos como `official/fabrica-padrao` e
+`personal/fabrica-padrao`. Esses caminhos são virtuais no contexto entregue ao
+agente. Na pasta pessoal, o arquivo continua em `formatos/fabrica-padrao.md`.
+O editor de regras gerais permite usar a base oficial, complementar essa base
+ou usar apenas a base pessoal. A escolha fica no SQLite e a pasta editável
+continua contendo apenas instruções. Pedidos antigos sem origem preservam seus
+identificadores e a resolução usada anteriormente. Capturas já realizadas
+continuam imutáveis.
 
 A cópia integral via `--seed` é opcional e exige pasta nova ou estrutura
 inicial vazia. As consultas sem `--directory` usam o mesmo catálogo do
