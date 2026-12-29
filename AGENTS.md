@@ -1,3 +1,13 @@
+# Zappex
+
+O backend Go possui domínio de pedidos/biblioteca, SQLite v20, materiais por hash,
+HTTP/WS em loopback, pareamento P-256, validador, fila persistente e executor
+Chrome via CDP. O MCP está embutido no próprio executável do aplicativo
+(`zappex.exe --mcp`), expondo o servidor único `zappex` e ferramentas `zappex_*`.
+Nomes antigos `flashflow_*` e recursos `flashflow://` são aliases de compatibilidade,
+sem duplicação na listagem. Novas configurações usam `zappex`, preservando entradas legadas.
+Node é ferramenta de desenvolvimento/teste e não é necessário na execução distribuída.
+
 Dados novos usam `ZAPPEX_HOME` ou `~/.zappex`, biblioteca em
 `ZAPPEX_LIBRARY_DIR` / `LIBRARY_DIR`, navegador em `ZAPPEX_BROWSER_HOME`.
 Preservar dados, capturas, perfis e downloads. Não migrar instalações antigas,
@@ -17,7 +27,7 @@ Gerar executáveis e instaladores de distribuição apenas mediante pedido expl�
 Quando autorizado, `pnpm build:win:installer` gera o instalador por usuário com
 NSIS portátil fixado e verificado, sem limpeza automática de dados ou legado.
 `pnpm build:win` compila
-`bin/flashflow.exe` com Go nativo, sem CGO.
+`bin/zappex.exe` com Go nativo, sem CGO.
 `pnpm dev:win` abre a ponte WSL/Windows, Vite/HMR e reinício após mudanças Go.
 `pnpm check:win`, `pnpm test:win:hmr` e `pnpm test:win:reload` validam uma sessão
 ativa da ponte; exigem Node Windows apenas nas ferramentas de teste.
@@ -103,3 +113,14 @@ e userAuthorized=true. Apenas preparação ou revisão sem execução usa false.
 Acompanhe cada UUID com zappex_wait_order até conclusão ou interrupção,
 salvo dispensa explícita. Não repetir nem retomar falhas automaticamente.
 Consulte diagnósticos em pausa, falha, desconexão ou resultado incerto.
+
+Atualize README.md com comandos e configuração reais. Consulte agentmemory ao
+retomar decisões anteriores e confira sua validade no código. Preserve segredos
+fora do Git, documentos e memória. Comandos de manutenção não autorizam
+operações sobre instalações existentes nem limpeza dos dados do usuário.
+
+## Identidade e biblioteca atuais
+
+O checkout fica em zappex. A identidade visual ativa usa branding/zappex.*
+e o instalador usa scripts/installer/zappex.nsi. O histórico B2 preserva os
+nomes e o visual originais em design/b2.

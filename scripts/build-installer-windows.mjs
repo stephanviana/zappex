@@ -34,9 +34,9 @@ const iconBytes = await readFile(
   resolve(projectRoot, 'branding/flashflow.ico'),
 );
 const iconHash = createHash('sha256').update(iconBytes).digest('hex');
-const iconFilename = `flashflow-icon-${iconHash.slice(0, 12)}.ico`;
-const files = ['flashflow.exe', 'THIRD_PARTY_NOTICES.md', iconFilename];
-await cp(resolve(projectRoot, 'bin/flashflow.exe'), resolve(stage, files[0]));
+const iconFilename = `zappex-icon-${iconHash.slice(0, 12)}.ico`;
+const files = ['zappex.exe', 'THIRD_PARTY_NOTICES.md', iconFilename];
+await cp(resolve(projectRoot, 'bin/zappex.exe'), resolve(stage, files[0]));
 await cp(resolve(projectRoot, files[1]), resolve(stage, files[1]));
 await cp(
   resolve(projectRoot, 'branding/flashflow.ico'),
@@ -61,7 +61,7 @@ for (const relative of files)
 await writeFile(
   resolve(stage, 'install-manifest.json'),
   JSON.stringify(
-    { product: 'FlashFlow', version: metadata.version, payload },
+    { product: 'Zappex', version: metadata.version, payload },
     null,
     2,
   ) + '\n',
@@ -77,9 +77,9 @@ await writeFile(
 );
 
 const tools = await prepareInstallerTools();
-const filename = `FlashFlow-Setup-${metadata.version}.exe`;
+const filename = `Zappex-Setup-${metadata.version}.exe`;
 const output = resolve(release, filename);
-const script = resolve(projectRoot, 'scripts/installer/flashflow.nsi');
+const script = resolve(projectRoot, 'scripts/installer/zappex.nsi');
 const argumentsList = [
   '/V2',
   '/NOCD',
@@ -105,7 +105,7 @@ await writeFile(
   `${output}.json`,
   JSON.stringify(
     {
-      product: 'FlashFlow',
+      product: 'Zappex',
       version: metadata.version,
       bytes: artifact.size,
       sha256: digest,

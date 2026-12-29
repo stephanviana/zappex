@@ -10,7 +10,7 @@ export const projectRoot = resolve(
 );
 
 export async function buildWindows(
-  destination = resolve(projectRoot, 'bin/flashflow.exe'),
+  destination = resolve(projectRoot, 'bin/zappex.exe'),
   { development = false } = {},
 ) {
   await mkdir(dirname(destination), { recursive: true });

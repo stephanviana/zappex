@@ -5,7 +5,7 @@ const orderInstructions = `Para novas produções, leia zappex_creative_context.
 criativas fornecidas ao agente. Siga os arquivos aplicáveis e escreva os prompts finais.
 Use zappex_create_production para salvar cenas. Execute com zappex_approve
 somente após pedido do usuário, e acompanhe por UUID com zappex_wait_order.
-O painel FlashFlow precisa estar aberto para operar pedidos e fila.
+O painel Zappex precisa estar aberto para operar pedidos e fila.
 Use zappex_checkout para os pedidos selecionados e leia o contexto completo e os materiais verificados.
 Nos novos pedidos preparationMode=agent-scenes/2, leia os formatos capturados e entregue de 1 a 18
 scenes por variação com id, name e videoPrompt finais. Use copy somente quando houver fala,

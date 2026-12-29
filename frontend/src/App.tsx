@@ -120,7 +120,7 @@ export default function App(): React.JSX.Element {
           <div className="flex items-center gap-3">
             <img aria-hidden="true" src={appIcon} alt="" className="h-8 w-8" />
             <span className="text-base font-bold tracking-tight">
-              FlashFlow
+              Zappex
             </span>
           </div>
 

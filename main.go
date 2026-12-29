@@ -48,7 +48,7 @@ func main() {
 	}
 	materialService := materials.NewHTTPService(service.DatabasePath(), service.MaterialsDir())
 	options := application.Options{
-		Name: "FlashFlow",
+		Name: "Zappex",
 		Icon: appIcon,
 		Services: []application.Service{
 			application.NewService(service),
@@ -62,7 +62,7 @@ func main() {
 	}
 	configureDevelopment(&options)
 	app := application.New(options)
-	app.Window.NewWithOptions(application.WebviewWindowOptions{Title: "FlashFlow", Width: 1280, Height: 850, URL: "/"})
+	app.Window.NewWithOptions(application.WebviewWindowOptions{Title: "Zappex", Width: 1280, Height: 850, URL: "/"})
 	if err := app.Run(); err != nil {
 		log.Fatal(err)
 	}

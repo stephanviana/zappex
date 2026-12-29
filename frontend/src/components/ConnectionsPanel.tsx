@@ -140,7 +140,7 @@ export function ConnectionsPanel({
                 Conexões e fila local
               </h2>
               <p className="text-sm text-muted-foreground whitespace-normal">
-                Pareamento do executor FlashFlow, controle da fila e API local.
+                Pareamento do executor Zappex, controle da fila e API local.
               </p>
             </div>
             <Button

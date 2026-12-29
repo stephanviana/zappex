@@ -70,7 +70,7 @@ async function restart() {
   rebuilding = true;
   try {
     const binary = await buildWindows(
-      resolve(session, `flashflow-${++generation}.exe`),
+      resolve(session, `zappex-${++generation}.exe`),
       { development: true },
     );
     if (closed) return;
@@ -142,8 +142,7 @@ try {
     }),
   );
   const rulesPackage =
-    process.env.ZAPPEX_RULES_PACKAGE ||
-    resolve(projectRoot, 'creative-rules');
+    process.env.ZAPPEX_RULES_PACKAGE || resolve(projectRoot, 'creative-rules');
   environment.ZAPPEX_RULES_PACKAGE = /^[a-z]:[\\/]|^\\\\/i.test(rulesPackage)
     ? rulesPackage
     : await windowsPath(resolve(rulesPackage));

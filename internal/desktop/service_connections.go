@@ -260,13 +260,13 @@ func (s *Service) OrderDiagnostics(idOrNumber string) (orders.OrderDiagnosticRep
 	return orders.OrderDiagnostic(ctx, s.paths.DatabasePath, security.NewClientStore(database), idOrNumber, time.Now().UnixMilli())
 }
 
-// InstallMCP configures the embedded FlashFlow MCP mode (--mcp) in Antigravity or Codex.
+// InstallMCP configures the embedded Zappex MCP mode (--mcp) in Antigravity or Codex.
 func (s *Service) InstallMCP(client, workspace string) (mcpinstall.Result, error) {
 	s.srvMu.Lock()
 	srv := s.srv
 	s.srvMu.Unlock()
 	if srv == nil {
-		return mcpinstall.Result{}, errors.New("Inicie a API local do FlashFlow antes de configurar o MCP.")
+		return mcpinstall.Result{}, errors.New("Inicie a API local do Zappex antes de configurar o MCP.")
 	}
 	return mcpinstall.Install(mcpinstall.Options{
 		Client:    client,

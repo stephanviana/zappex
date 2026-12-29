@@ -94,7 +94,7 @@ export function McpAgentsPanel({
         ))
       ) : (
         <p className="rounded-lg border border-border p-3 text-sm text-muted-foreground">
-          Nenhum agente conectado. Abra seu agente com o MCP do FlashFlow
+          Nenhum agente conectado. Abra seu agente com o MCP do Zappex
           configurado.
         </p>
       )}
@@ -116,7 +116,7 @@ export function McpAgentsPanel({
         <div className="space-y-4">
           <h3 className="text-lg font-semibold">Conectar outro agente</h3>
           <p className="text-sm text-muted-foreground">
-            Use um agente com suporte a MCP local por stdio. O FlashFlow deve
+            Use um agente com suporte a MCP local por stdio. O Zappex deve
             permanecer aberto.
           </p>
           <label className="block space-y-2 text-sm">
@@ -148,7 +148,7 @@ export function McpAgentsPanel({
                 setSetup(null);
                 setResult('');
               }}
-              placeholder="Padrão do FlashFlow"
+              placeholder="Padrão do Zappex"
             />
           </label>
           <Button disabled={busy} onClick={() => void connect()}>

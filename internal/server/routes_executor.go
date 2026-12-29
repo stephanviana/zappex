@@ -57,7 +57,7 @@ func (s *Server) handleLocalPage(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	w.Header().Set("Cache-Control", "no-store")
 	w.WriteHeader(http.StatusOK)
-	_, _ = w.Write([]byte(`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>FlashFlow</title></head><body><h1>FlashFlow Local Boundary</h1></body></html>`))
+	_, _ = w.Write([]byte(`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Zappex</title></head><body><h1>Zappex Local Boundary</h1></body></html>`))
 }
 
 func (s *Server) verifyAuthorizedAPI(w http.ResponseWriter, r *http.Request, limit int64) (security.Client, []byte, bool) {

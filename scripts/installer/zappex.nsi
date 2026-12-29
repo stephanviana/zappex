@@ -7,18 +7,18 @@ SetCompressor /SOLID lzma
 !include "LogicLib.nsh"
 !include "x64.nsh"
 
-!define PRODUCT_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\FlashFlow"
-Name "FlashFlow ${VERSION}"
+!define PRODUCT_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\Zappex"
+Name "Zappex ${VERSION}"
 OutFile "${OUTPUT}"
-InstallDir "$LOCALAPPDATA\Programs\FlashFlow"
+InstallDir "$LOCALAPPDATA\Programs\Zappex"
 InstallDirRegKey HKCU "${PRODUCT_KEY}" "InstallLocation"
 ShowInstDetails show
 ShowUninstDetails show
 VIProductVersion "${VERSION}.0"
-VIAddVersionKey "ProductName" "FlashFlow"
-VIAddVersionKey "FileDescription" "Instalador do FlashFlow"
+VIAddVersionKey "ProductName" "Zappex"
+VIAddVersionKey "FileDescription" "Instalador do Zappex"
 VIAddVersionKey "FileVersion" "${VERSION}"
-VIAddVersionKey "LegalCopyright" "FlashFlow"
+VIAddVersionKey "LegalCopyright" "Zappex"
 
 !define MUI_ABORTWARNING
 !define MUI_ICON "${STAGE}\${ICON_FILE}"
@@ -27,7 +27,7 @@ VIAddVersionKey "LegalCopyright" "FlashFlow"
 !insertmacro MUI_PAGE_COMPONENTS
 !insertmacro MUI_PAGE_DIRECTORY
 !insertmacro MUI_PAGE_INSTFILES
-!define MUI_FINISHPAGE_RUN "$INSTDIR\flashflow.exe"
+!define MUI_FINISHPAGE_RUN "$INSTDIR\zappex.exe"
 !define MUI_FINISHPAGE_RUN_NOTCHECKED
 !insertmacro MUI_PAGE_FINISH
 !insertmacro MUI_UNPAGE_CONFIRM
@@ -37,24 +37,24 @@ VIAddVersionKey "LegalCopyright" "FlashFlow"
 Function .onInit
   SetShellVarContext current
   ${IfNot} ${RunningX64}
-    MessageBox MB_OK|MB_ICONSTOP "O FlashFlow requer Windows de 64 bits."
+    MessageBox MB_OK|MB_ICONSTOP "O Zappex requer Windows de 64 bits."
     Abort
   ${EndIf}
 FunctionEnd
 
-Section "FlashFlow" Application
+Section "Zappex" Application
   SectionIn RO
   SetShellVarContext current
   SetOutPath "$INSTDIR"
-  File "${STAGE}\flashflow.exe"
+  File "${STAGE}\zappex.exe"
   File "${STAGE}\THIRD_PARTY_NOTICES.md"
   File "${STAGE}\install-manifest.json"
   File "${STAGE}\${ICON_FILE}"
   WriteUninstaller "$INSTDIR\Uninstall.exe"
-  CreateDirectory "$SMPROGRAMS\FlashFlow"
-  CreateShortcut "$SMPROGRAMS\FlashFlow\FlashFlow.lnk" "$INSTDIR\flashflow.exe" "" "$INSTDIR\${ICON_FILE}"
-  CreateShortcut "$DESKTOP\FlashFlow.lnk" "$INSTDIR\flashflow.exe" "" "$INSTDIR\${ICON_FILE}"
-  WriteRegStr HKCU "${PRODUCT_KEY}" "DisplayName" "FlashFlow"
+  CreateDirectory "$SMPROGRAMS\Zappex"
+  CreateShortcut "$SMPROGRAMS\Zappex\Zappex.lnk" "$INSTDIR\zappex.exe" "" "$INSTDIR\${ICON_FILE}"
+  CreateShortcut "$DESKTOP\Zappex.lnk" "$INSTDIR\zappex.exe" "" "$INSTDIR\${ICON_FILE}"
+  WriteRegStr HKCU "${PRODUCT_KEY}" "DisplayName" "Zappex"
   WriteRegStr HKCU "${PRODUCT_KEY}" "DisplayVersion" "${VERSION}"
   WriteRegStr HKCU "${PRODUCT_KEY}" "InstallLocation" "$INSTDIR"
   WriteRegStr HKCU "${PRODUCT_KEY}" "DisplayIcon" "$INSTDIR\${ICON_FILE}"
@@ -75,13 +75,13 @@ SectionEnd
 
 Section "Uninstall"
   SetShellVarContext current
-  Delete "$DESKTOP\FlashFlow.lnk"
-  Delete "$SMPROGRAMS\FlashFlow\FlashFlow.lnk"
-  RMDir "$SMPROGRAMS\FlashFlow"
+  Delete "$DESKTOP\Zappex.lnk"
+  Delete "$SMPROGRAMS\Zappex\Zappex.lnk"
+  RMDir "$SMPROGRAMS\Zappex"
   !include "${STAGE}\uninstall-rules.nsh"
   RMDir "$INSTDIR\creative-rules\formatos"
   RMDir "$INSTDIR\creative-rules"
-  Delete "$INSTDIR\flashflow.exe"
+  Delete "$INSTDIR\zappex.exe"
   Delete "$INSTDIR\THIRD_PARTY_NOTICES.md"
   Delete "$INSTDIR\install-manifest.json"
   Delete "$INSTDIR\flashflow.ico"

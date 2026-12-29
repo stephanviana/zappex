@@ -363,14 +363,14 @@ CREATE TABLE production_orders(number INTEGER PRIMARY KEY,id TEXT,public_number 
 
     // Return to Orders tab and create an order with reference image + MP4 clone group.
     await page.getByRole('button', { name: 'Pedidos' }).click();
-    await page.getByLabel('Nome do pedido').fill('Lote E2E FlashFlow');
+    await page.getByLabel('Nome do pedido').fill('Lote E2E Zappex');
     await page.getByLabel('Nome do produto').fill('Garrafa Térmica');
     await page.getByLabel('Informações e orientações').fill('Aço inox 500 ml.');
     await assertOrderMaterialPickers(page, temporary, pngFile, mp4File);
     await page.getByRole('button', { name: 'Salvar pedido' }).click();
 
     await page
-      .getByRole('heading', { name: 'Lote E2E FlashFlow', exact: true })
+      .getByRole('heading', { name: 'Lote E2E Zappex', exact: true })
       .waitFor({ timeout: 15000 });
     await page.getByRole('button', { name: 'Detalhes' }).click();
     await page.getByText(/3 × Fábrica Padrão/).waitFor();

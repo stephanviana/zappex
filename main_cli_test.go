@@ -52,7 +52,7 @@ func TestRunCLIModeDispatch(t *testing.T) {
 		t.Fatalf("read MCP initialize reply: %v", err)
 	}
 	if !strings.Contains(line, `"name":"zappex"`) {
-		t.Fatalf("expected unified flashflow server info, got %s", line)
+		t.Fatalf("expected unified zappex server info, got %s", line)
 	}
 
 	reqTools, _ := json.Marshal(map[string]any{
@@ -82,7 +82,7 @@ func TestRunCLIModeDispatch(t *testing.T) {
 
 	// Test --install registers the app executable itself with --mcp arg.
 	cfgFile := filepath.Join(t.TempDir(), "mcp_config.json")
-	exePath := filepath.Join(t.TempDir(), "flashflow.exe")
+	exePath := filepath.Join(t.TempDir(), "zappex.exe")
 	if err := os.WriteFile(exePath, []byte("fixture"), 0700); err != nil {
 		t.Fatal(err)
 	}
@@ -92,7 +92,7 @@ func TestRunCLIModeDispatch(t *testing.T) {
 		t.Fatalf("--install failed: handled=%v err=%v", handled, err)
 	}
 	cfgBytes, _ := os.ReadFile(cfgFile)
-	if !strings.Contains(string(cfgBytes), `flashflow.exe`) || !strings.Contains(string(cfgBytes), `"--mcp"`) {
+	if !strings.Contains(string(cfgBytes), `zappex.exe`) || !strings.Contains(string(cfgBytes), `"--mcp"`) {
 		t.Fatalf("expected single binary + --mcp in config, got:\n%s", string(cfgBytes))
 	}
 }

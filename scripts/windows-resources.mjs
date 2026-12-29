@@ -27,10 +27,10 @@ export async function applyWindowsResources(destination, root) {
   version.setStringValues(
     { lang: 1033, codepage: 1200 },
     {
-      FileDescription: 'FlashFlow',
-      ProductName: 'FlashFlow',
-      OriginalFilename: 'flashflow.exe',
-      InternalName: 'flashflow',
+      FileDescription: 'Zappex',
+      ProductName: 'Zappex',
+      OriginalFilename: 'zappex.exe',
+      InternalName: 'zappex',
     },
   );
   version.outputToResourceEntries(resources.entries);

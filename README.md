@@ -1,4 +1,4 @@
-# FlashFlow
+# Zappex
 
 Aplicativo principal do repositório, mantido na raiz, com backend Go, React, Tailwind CSS e
 componentes shadcn/ui. Módulo Go, workspace pnpm, dependências e testes próprios.
@@ -66,21 +66,7 @@ escolhido automaticamente.
 
 ### Formatos oficiais e pessoais
 
-O FlashFlow lê o pacote opcional `creative-rules/` ao lado do executável ou o
-caminho de `FLASHFLOW_RULES_PACKAGE` (pasta ou ZIP com checksums). Em desenvolvimento,
-`pnpm dev` e `pnpm dev:win` usam o pacote do repositório por padrão. Guarde as
-instruções pessoais em uma pasta separada, definida por `FLASHFLOW_LIBRARY_DIR`
-ou `LIBRARY_DIR`. O aplicativo não incorpora formatos ou prompts no executável.
-
-- **Atualizar formatos** relê as duas origens. Cada arquivo pessoal prevalece
-  sobre o oficial de mesmo caminho. Um `base.md` pessoal vazio usa a base oficial.
-- **Personalizar** cria um Markdown pessoal com um ID novo e seleciona a cópia
-  no grupo atual. **Editar formato** salva as mudanças no arquivo pessoal.
-- O nome de `formatos/<id>.md` define o ID. Altere o título de nível 1 para mudar
-  o rótulo sem trocar o ID. A reserva captura os textos no SQLite e preserva
-  os pedidos em andamento.
-
-`flashflow --library catalog`, `status` e `validate` consultam o conjunto usado
+`zappex --library catalog`, `status` e `validate` consultam o conjunto usado
 pelo painel. Com `--directory PASTA`, consultam somente essa pasta. Os comandos
 `init` e `package` trabalham sempre em uma única pasta. Consulte a
 [biblioteca](creative-rules/README.md) e a [preparação pelo agente](docs/preparacao-pelo-agente.md).
@@ -103,10 +89,10 @@ Esse fluxo não registra provedores remotos.
 O MCP atende clientes locais por stdio, com validação prioritária no Codex e
 Antigravity. Transporte remoto e clientes Web estão fora do escopo.
 
-O próprio aplicativo (`flashflow.exe --mcp`) fornece o servidor MCP `flashflow`,
-com ferramentas `flashflow_*` para pedidos, preparação, fila, diagnósticos e
+O próprio aplicativo (`zappex.exe --mcp`) fornece o servidor MCP `zappex`,
+com ferramentas `zappex_*` para pedidos, preparação, fila, diagnósticos e
 navegador, sem precisar instalar um segundo executável. Use
-`flashflow_browser_pair`, confirme no painel, conecte o Chrome e inicie o worker
+`zappex_browser_pair`, confirme no painel, conecte o Chrome e inicie o worker
 quando necessário. O desktop também pode manter o worker conectado. Locks
 impedem dois workers e operações concorrentes no mesmo navegador.
 
@@ -146,17 +132,17 @@ A pausa persiste ao reconectar. Os cookies e o perfil permanecem intactos.
 - Sem confirmação, confira o projeto antes de decidir. **Encerrar como falha**
   finaliza o take e invalida a recuperação pendente. **Não enviado** exige
   confirmação do usuário e fica indisponível com recibo de geração.
-- O agente pode consultar `flashflow_queue_status` e `flashflow_order_diagnostics`.
-  A decisão sobre o take usa `flashflow_resolve_take`. Para criação de projeto
-  incerta, o agente revisa o grupo com `flashflow_review_dispatch` e pode
-  encerrá-lo definitivamente com `flashflow_close_dispatch` mediante autorização.
+- O agente pode consultar `zappex_queue_status` e `zappex_order_diagnostics`.
+  A decisão sobre o take usa `zappex_resolve_take`. Para criação de projeto
+  incerta, o agente revisa o grupo com `zappex_review_dispatch` e pode
+  encerrá-lo definitivamente com `zappex_close_dispatch` mediante autorização.
   O grupo encerrado mantém seu histórico e deixa de bloquear os demais.
 - A resolução não reenvia o take nem libera a fila. Depois de revisar as
-  pendências, use **Retomar fila** ou solicite `flashflow_queue_control` ao agente.
+  pendências, use **Retomar fila** ou solicite `zappex_queue_control` ao agente.
   A retomada executa o trabalho já autorizado. Takes que dependem de uma imagem
   ausente não recebem uma imagem substituta automaticamente.
 
-O painel registra o próprio executável do FlashFlow (`--mcp`) no Antigravity ou
+O painel registra o próprio executável do Zappex (`--mcp`) no Antigravity ou
 Codex somente quando o usuário aciona a instalação e o aplicativo compilado
 está disponível. Preserva os demais servidores e não cria backups por padrão.
 O cliente inicia um processo do mesmo programa com `--mcp` e conversa por
@@ -164,23 +150,17 @@ stdio. Mantenha o app aberto para a API de pedidos e fila. O processo MCP
 não abre outra janela, banco de pedidos ou servidor HTTP. Os conectores
 legados continuam cadastrados até uma troca explícita.
 
-Use um caminho permanente para o app. A ponte de desenvolvimento recompila
-em caminhos temporários e o instalador recusa registrá-los. O Codex usa
-`--codex-home`, `CODEX_HOME` ou a pasta padrão, nessa ordem. A CLI também
-aceita `flashflow --install codex`, `--server`, `--workspace` e `--config`.
-Os modos `--mcp`, `--install` e `--seed` são exclusivos.
-
 No Codex executado no WSL, o próprio executável Windows pode ser registrado
 pelo caminho Linux estável, usando a interoperabilidade já disponível no WSL:
 
 ```sh
-codex mcp add flashflow -- /CAMINHO/flashflow/bin/flashflow.exe --mcp --server http://127.0.0.1:4319
-codex mcp get flashflow --json
+codex mcp add zappex -- /CAMINHO/zappex/bin/zappex.exe --mcp --server http://127.0.0.1:4319
+codex mcp get zappex --json
 ```
 
 O processo MCP executa no Windows e compartilha o ambiente nativo do app.
 Caminhos de materiais enviados a ele devem usar o formato Windows ou UNC.
-As novas sessões do Codex carregam a entrada; mantenha o FlashFlow aberto para
+As novas sessões do Codex carregam a entrada; mantenha o Zappex aberto para
 consultar pedidos e fila. Essa configuração não remove os conectores legados.
 
 ## Ponte WSL para Windows
@@ -206,6 +186,16 @@ em uma sessão ativa. Essas ferramentas de teste exigem Node no Windows.
 O reinício é solicitado por arquivo exclusivo da sessão, sem editar código
 compartilhado. `ZAPPEX_DEV_SESSION` seleciona o session.json para esse teste.
 
+`pnpm build:win` gera o executável único `bin/zappex.exe` para Windows amd64,
+sem criar instalador. `pnpm dev` abre a aplicação no Linux.
+O build incorpora o ícone e a versão do Zappex nos recursos do executável.
+Os arquivos de identidade visual e sua origem ficam em `branding/`.
+A distribuição usa o subsistema gráfico do Windows para abrir sem terminal.
+Os modos CLI e MCP mantêm os canais de entrada e saída redirecionados; comandos
+interativos podem usar o console existente do processo pai.
+
+## Compatibilidade da identidade
+
 ## Limite da validação
 
 Os testes sintéticos verificam os contratos implementados. A aceitação do login,
@@ -224,7 +214,7 @@ compilação e não substitui executar essa versão na máquina de destino.
   revogação e preservação após reinício. Usa Chrome nativo com todas as
   requisições da página interceptadas, sem acessar o Google Flow real.
 - A seção Conexões permite criar e selecionar perfis e definir o Chrome.
-- flashflow --library oferece manutenção offline. Os comandos e a instalação
+- zappex --library oferece manutenção offline. Os comandos e a instalação
   opcional por ZIP estão em creative-rules/README.md.
 
 A manutenção offline oferece init, status, validate, catalog e package.
@@ -236,3 +226,10 @@ Uma aceitação adicional pelo app-server do Codex local no WSL confirmou as
 com o executável permanente. Não iniciou turnos de IA nem gerações.
 A aceitação no Antigravity e a conferência do Google Flow real continuam
 separadas; testes sintéticos não autorizam gerações pagas.
+
+Os testes de desenvolvimento adicionais usam somente armazenamento sintético.
+
+- `node scripts/test-stage-rules-package.mjs` confere o ZIP e seu descritor em pasta temporária.
+- `node scripts/check-installer-source.mjs` pré-processa o NSIS fixado com `/SAFEPPO`, sem gerar instalador.
+- `node scripts/test-windows-installer-guard.mjs SESSAO/session.json` verifica a proteção contra atualização de um executável ativo da sessão isolada.
+- `node scripts/test-windows-interface.mjs SESSAO/session.json` valida pacotes, diagnóstico e rascunho com anexo no WebView2, reiniciando apenas a sessão isolada.

@@ -47,9 +47,9 @@ as decisões explícitas já implementadas.
 O pacote de dados está em /creative-rules no monorepo. O código de instalação
 em internal/creativerules não incorpora os textos no executável. A pasta pode
 acompanhar o aplicativo como componente opcional ou ser instalada depois.
-FLASHFLOW_RULES_PACKAGE aponta para o pacote distribuído. O comando
-flashflow --seed DESTINO instala somente em pasta nova ou scaffold vazio.
-FLASHFLOW_LIBRARY_DIR aponta para a biblioteca editável utilizada pelo agente.
+ZAPPEX_RULES_PACKAGE aponta para o pacote distribuído. O comando
+zappex --seed DESTINO instala somente em pasta nova ou scaffold vazio.
+ZAPPEX_LIBRARY_DIR aponta para a biblioteca editável utilizada pelo agente.
 
 O contexto entregue por MCP funciona como instrução para o agente. O cliente
 de IA decide como incorporá-lo à conversa. O servidor não pode definir o
