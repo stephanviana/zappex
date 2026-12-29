@@ -9,6 +9,7 @@ import {
 import { ScreenHeader } from './ScreenHeader';
 import { MarkdownPreview } from './MarkdownPreview';
 import { FormatEditor } from './FormatEditor';
+import { GeneralRulesEditor } from './GeneralRulesEditor';
 import { Icon } from './icons';
 import { Badge } from './ui/badge';
 import { Button } from './ui/button';
@@ -146,6 +147,7 @@ export function LibraryPanel({
               onChange={(event) => setSearch(event.target.value)}
             />
           </div>
+          <GeneralRulesEditor onSaved={refresh} onError={onError} />
           <Button
             variant="outline"
             onClick={() => void perform(() => openFolder('library'))}
