@@ -4,8 +4,8 @@ import (
 	"context"
 	"time"
 
-	"flashflow/internal/browser"
-	"flashflow/internal/flowexec"
+	"zappex/internal/browser"
+	"zappex/internal/flowexec"
 )
 
 type BrowserOverview struct {

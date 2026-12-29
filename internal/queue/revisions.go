@@ -9,9 +9,9 @@ import (
 	"path/filepath"
 	"strings"
 
-	"flashflow/internal/batches"
-	"flashflow/internal/security"
 	"github.com/google/uuid"
+	"zappex/internal/batches"
+	"zappex/internal/security"
 )
 
 // FlowRevisionRecord mirrors one row in queue_flow_revisions.

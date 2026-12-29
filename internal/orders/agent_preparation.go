@@ -1,11 +1,11 @@
 package orders
 
 import (
-	"flashflow/internal/batches"
-	"flashflow/internal/library"
-	"flashflow/internal/security"
 	"fmt"
 	"strings"
+	"zappex/internal/batches"
+	"zappex/internal/library"
+	"zappex/internal/security"
 )
 
 func contextCatalogue(order Summary, files map[string]string) ([]library.CatalogueEntry, error) {

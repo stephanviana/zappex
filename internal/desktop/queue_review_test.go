@@ -5,10 +5,10 @@ import (
 	"path/filepath"
 	"testing"
 
-	"flashflow/internal/db"
-	"flashflow/internal/paths"
-	"flashflow/internal/queue"
 	"github.com/google/uuid"
+	"zappex/internal/db"
+	"zappex/internal/paths"
+	"zappex/internal/queue"
 )
 
 func TestReviewUsesCurrentReceiptAndInvalidatesOldAuthorization(t *testing.T) {

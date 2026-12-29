@@ -6,10 +6,10 @@ import (
 	"path/filepath"
 	"testing"
 
-	"flashflow/internal/batches"
-	"flashflow/internal/db"
-	"flashflow/internal/queue"
 	"github.com/google/uuid"
+	"zappex/internal/batches"
+	"zappex/internal/db"
+	"zappex/internal/queue"
 )
 
 func TestCatalogAndRegisteredFolder(t *testing.T) {

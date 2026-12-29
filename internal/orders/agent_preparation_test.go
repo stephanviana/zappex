@@ -2,15 +2,15 @@ package orders
 
 import (
 	"context"
-	"flashflow/internal/db"
-	"flashflow/internal/library"
-	"flashflow/internal/materials"
-	"flashflow/internal/security"
 	"github.com/google/uuid"
 	"os"
 	"path/filepath"
 	"testing"
 	"time"
+	"zappex/internal/db"
+	"zappex/internal/library"
+	"zappex/internal/materials"
+	"zappex/internal/security"
 )
 
 func TestMarkdownOrderFrozenPreparation(t *testing.T) {

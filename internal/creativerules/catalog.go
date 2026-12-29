@@ -6,7 +6,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"flashflow/internal/library"
+	"zappex/internal/library"
 )
 
 // Store reads the optional distribution on demand. Never discover rules from

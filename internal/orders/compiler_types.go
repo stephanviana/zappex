@@ -1,7 +1,7 @@
 package orders
 
 import (
-	"flashflow/internal/library"
+	"zappex/internal/library"
 )
 
 const (

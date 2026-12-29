@@ -8,10 +8,10 @@ import (
 	"os"
 	"time"
 
-	"flashflow/internal/db"
-	"flashflow/internal/library"
-	"flashflow/internal/materials"
 	"github.com/google/uuid"
+	"zappex/internal/db"
+	"zappex/internal/library"
+	"zappex/internal/materials"
 )
 
 const currentQueueTaskClause = `NOT EXISTS (SELECT 1 FROM queue_task_substitutions replacement WHERE replacement.original_task_id=q.id)`

@@ -5,9 +5,9 @@ import (
 	"database/sql"
 	"encoding/json"
 	"errors"
-	"flashflow/internal/db"
-	"flashflow/internal/library"
-	"flashflow/internal/security"
+	"zappex/internal/db"
+	"zappex/internal/library"
+	"zappex/internal/security"
 )
 
 // CapturedRevision also reads historical filesystem captures without modifying them.

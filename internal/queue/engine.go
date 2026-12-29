@@ -7,8 +7,8 @@ import (
 	"sync"
 	"time"
 
-	"flashflow/internal/batches"
 	"github.com/google/uuid"
+	"zappex/internal/batches"
 )
 
 // Transport abstracts WebSocket delivery to an authenticated active flow-browser client.

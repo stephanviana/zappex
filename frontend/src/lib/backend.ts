@@ -172,7 +172,7 @@ export interface CleanupResult {
   bytes: number;
 }
 
-const SERVICE = 'flashflow/internal/desktop.Service';
+const SERVICE = 'zappex/internal/desktop.Service';
 
 export async function callService<T>(
   method: string,

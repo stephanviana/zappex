@@ -1,10 +1,10 @@
 package creativerules
 
 import (
-	"flashflow/internal/library"
 	"os"
 	"path/filepath"
 	"testing"
+	"zappex/internal/library"
 )
 
 func TestEffectiveCatalogAndPersonalEdits(t *testing.T) {

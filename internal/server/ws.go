@@ -8,11 +8,11 @@ import (
 	"sync"
 	"time"
 
-	"flashflow/internal/batches"
-	"flashflow/internal/queue"
-	"flashflow/internal/security"
 	"github.com/coder/websocket"
 	"github.com/google/uuid"
+	"zappex/internal/batches"
+	"zappex/internal/queue"
+	"zappex/internal/security"
 )
 
 const wsAuthTimeout = 7 * time.Second

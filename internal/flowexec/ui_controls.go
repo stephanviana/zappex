@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"flashflow/internal/browser"
+	"zappex/internal/browser"
 )
 
 var creditQuotePattern = regexp.MustCompile(`^(\d[\d,]*)\s+credits?$`)

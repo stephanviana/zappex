@@ -10,7 +10,7 @@ import (
 	"sync"
 	"time"
 
-	"flashflow/internal/browser"
+	"zappex/internal/browser"
 )
 
 type Runtime struct {

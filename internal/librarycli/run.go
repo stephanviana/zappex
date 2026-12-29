@@ -2,10 +2,10 @@ package librarycli
 
 import (
 	"errors"
-	"flashflow/internal/creativerules"
-	"flashflow/internal/library"
-	"flashflow/internal/paths"
 	"os"
+	"zappex/internal/creativerules"
+	"zappex/internal/library"
+	"zappex/internal/paths"
 )
 
 type Options struct {

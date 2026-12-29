@@ -4,7 +4,7 @@ import (
 	"context"
 	"net/url"
 
-	"flashflow/internal/flowexec"
+	"zappex/internal/flowexec"
 )
 
 func connectedNativeWorker(ctx context.Context, api *AgentClient, runtime *flowexec.Runtime) (flowexec.WorkerStatus, error) {

@@ -4,8 +4,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"flashflow/internal/db"
 	"github.com/google/uuid"
+	"zappex/internal/db"
 )
 
 func TestActivityWarningStopsFollowingTakesUntilOperatorStart(t *testing.T) {

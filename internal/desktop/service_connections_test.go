@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"flashflow/internal/security"
+	"zappex/internal/security"
 )
 
 func fakeTestPublicKey(t *testing.T) security.PublicKey {

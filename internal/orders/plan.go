@@ -6,8 +6,8 @@ import (
 	"regexp"
 	"strings"
 
-	"flashflow/internal/batches"
-	"flashflow/internal/materials"
+	"zappex/internal/batches"
+	"zappex/internal/materials"
 )
 
 var (

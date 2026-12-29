@@ -7,11 +7,11 @@ import (
 	"testing"
 	"time"
 
-	"flashflow/internal/batches"
-	"flashflow/internal/db"
-	"flashflow/internal/materials"
-	"flashflow/internal/security"
 	"github.com/google/uuid"
+	"zappex/internal/batches"
+	"zappex/internal/db"
+	"zappex/internal/materials"
+	"zappex/internal/security"
 )
 
 func TestProductionWithoutCreativeLibrary(t *testing.T) {

@@ -7,10 +7,10 @@ import (
 	"net/http"
 	"time"
 
-	"flashflow/internal/orders"
-	"flashflow/internal/queue"
-	"flashflow/internal/security"
 	"github.com/google/uuid"
+	"zappex/internal/orders"
+	"zappex/internal/queue"
+	"zappex/internal/security"
 )
 
 func (s *Server) registerManageOrderRoutes(mux *http.ServeMux) {

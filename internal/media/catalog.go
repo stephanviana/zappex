@@ -8,7 +8,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"flashflow/internal/queue"
+	"zappex/internal/queue"
 )
 
 type Video struct {

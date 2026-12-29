@@ -14,7 +14,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"flashflow/internal/security"
+	"zappex/internal/security"
 )
 
 type storedIdentity struct {

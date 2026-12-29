@@ -12,9 +12,9 @@ import (
 	"strings"
 	"time"
 
-	"flashflow/internal/batches"
-	"flashflow/internal/browser"
-	"flashflow/internal/queue"
+	"zappex/internal/batches"
+	"zappex/internal/browser"
+	"zappex/internal/queue"
 )
 
 type importPlan struct {

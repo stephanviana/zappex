@@ -7,9 +7,9 @@ import (
 	"sync"
 	"testing"
 
-	"flashflow/internal/batches"
-	"flashflow/internal/db"
 	"github.com/google/uuid"
+	"zappex/internal/batches"
+	"zappex/internal/db"
 )
 
 type fakeTransport struct {

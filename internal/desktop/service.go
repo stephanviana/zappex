@@ -9,15 +9,15 @@ import (
 	"sync"
 	"time"
 
-	"flashflow/internal/browser"
-	"flashflow/internal/creativerules"
-	"flashflow/internal/db"
-	"flashflow/internal/flowexec"
-	"flashflow/internal/library"
-	"flashflow/internal/materials"
-	"flashflow/internal/orders"
-	"flashflow/internal/paths"
-	"flashflow/internal/server"
+	"zappex/internal/browser"
+	"zappex/internal/creativerules"
+	"zappex/internal/db"
+	"zappex/internal/flowexec"
+	"zappex/internal/library"
+	"zappex/internal/materials"
+	"zappex/internal/orders"
+	"zappex/internal/paths"
+	"zappex/internal/server"
 )
 
 type Service struct {

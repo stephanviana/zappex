@@ -9,14 +9,14 @@ import (
 	"os"
 	"time"
 
-	creativerules "flashflow/internal/creativerules"
-	"flashflow/internal/db"
-	"flashflow/internal/library"
-	"flashflow/internal/mcpinstall"
-	"flashflow/internal/orders"
-	"flashflow/internal/queue"
-	"flashflow/internal/security"
-	"flashflow/internal/server"
+	creativerules "zappex/internal/creativerules"
+	"zappex/internal/db"
+	"zappex/internal/library"
+	"zappex/internal/mcpinstall"
+	"zappex/internal/orders"
+	"zappex/internal/queue"
+	"zappex/internal/security"
+	"zappex/internal/server"
 )
 
 // ClientOverview pairs a client record with live WebSocket connection status.

@@ -17,12 +17,12 @@ import (
 	"testing"
 	"time"
 
-	"flashflow/internal/library"
-	"flashflow/internal/orders"
-	"flashflow/internal/paths"
-	"flashflow/internal/security"
-	"flashflow/internal/server"
 	"github.com/google/uuid"
+	"zappex/internal/library"
+	"zappex/internal/orders"
+	"zappex/internal/paths"
+	"zappex/internal/security"
+	"zappex/internal/server"
 )
 
 func pngSample() []byte {

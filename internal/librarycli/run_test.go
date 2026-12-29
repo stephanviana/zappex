@@ -5,8 +5,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	seed "flashflow/internal/creativerules"
-	"flashflow/internal/library"
+	seed "zappex/internal/creativerules"
+	"zappex/internal/library"
 )
 
 func TestIndependentPackageInstallAndRestore(t *testing.T) {

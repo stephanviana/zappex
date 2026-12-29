@@ -8,11 +8,11 @@ import (
 
 	"errors"
 
-	"flashflow/internal/batches"
-	"flashflow/internal/db"
-	"flashflow/internal/library"
-	"flashflow/internal/security"
 	"github.com/google/uuid"
+	"zappex/internal/batches"
+	"zappex/internal/db"
+	"zappex/internal/library"
+	"zappex/internal/security"
 )
 
 // DispatchReview summarizes a dispatch group's recovery and closure eligibility.

@@ -6,13 +6,13 @@ import (
 	"path/filepath"
 	"testing"
 
-	"flashflow/internal/batches"
-	"flashflow/internal/db"
-	"flashflow/internal/library"
-	"flashflow/internal/materials"
-	"flashflow/internal/queue"
-	"flashflow/internal/security"
 	"github.com/google/uuid"
+	"zappex/internal/batches"
+	"zappex/internal/db"
+	"zappex/internal/library"
+	"zappex/internal/materials"
+	"zappex/internal/queue"
+	"zappex/internal/security"
 )
 
 func minimalPNGBytes() []byte {

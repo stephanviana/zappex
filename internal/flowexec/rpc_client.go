@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"flashflow/internal/browser"
+	"zappex/internal/browser"
 )
 
 const batchExecutePath = "/_/AiSandboxAngularFrontend/data/batchexecute"

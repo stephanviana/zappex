@@ -11,9 +11,9 @@ import (
 	"strings"
 	"time"
 
-	"flashflow/internal/browser"
-	"flashflow/internal/queue"
 	"github.com/google/uuid"
+	"zappex/internal/browser"
+	"zappex/internal/queue"
 )
 
 type TakeEmitter func(any) error

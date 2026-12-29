@@ -5,9 +5,9 @@ import (
 	"path/filepath"
 	"testing"
 
-	"flashflow/internal/db"
-	"flashflow/internal/security"
 	"github.com/google/uuid"
+	"zappex/internal/db"
+	"zappex/internal/security"
 )
 
 func TestStableImportIDParity(t *testing.T) {

@@ -2,7 +2,7 @@ package desktop
 
 import (
 	"errors"
-	"flashflow/internal/mcpinstall"
+	"zappex/internal/mcpinstall"
 )
 
 func (s *Service) MCPSetup(workspace string) (mcpinstall.Setup, error) {

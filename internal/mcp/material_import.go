@@ -9,7 +9,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"flashflow/internal/materials"
+	"zappex/internal/materials"
 )
 
 func (c *AgentClient) importMaterial(ctx context.Context, path string) (any, error) {

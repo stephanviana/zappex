@@ -6,10 +6,10 @@ import (
 	"path/filepath"
 	"testing"
 
-	"flashflow/internal/db"
-	"flashflow/internal/library"
-	"flashflow/internal/materials"
 	"github.com/google/uuid"
+	"zappex/internal/db"
+	"zappex/internal/library"
+	"zappex/internal/materials"
 )
 
 func testCatalogue() []library.CatalogueEntry {

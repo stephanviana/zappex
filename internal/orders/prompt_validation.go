@@ -1,9 +1,9 @@
 package orders
 
 import (
-	"flashflow/internal/security"
 	"strings"
 	"unicode/utf16"
+	"zappex/internal/security"
 )
 
 func validatePrompt(prompt string) error {

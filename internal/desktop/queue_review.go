@@ -4,10 +4,10 @@ import (
 	"context"
 	"time"
 
-	"flashflow/internal/db"
-	"flashflow/internal/queue"
-	"flashflow/internal/security"
 	"github.com/google/uuid"
+	"zappex/internal/db"
+	"zappex/internal/queue"
+	"zappex/internal/security"
 )
 
 // ResolveTake records a decision for one revision without scheduling a retry.

@@ -10,8 +10,8 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"flashflow/internal/library"
 	"github.com/google/uuid"
+	"zappex/internal/library"
 )
 
 var formatIDRegex = regexp.MustCompile(`^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$`)

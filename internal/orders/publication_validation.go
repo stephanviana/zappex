@@ -1,8 +1,8 @@
 package orders
 
 import (
-	"flashflow/internal/security"
 	"strings"
+	"zappex/internal/security"
 )
 
 func validatePublicationStructure(order Summary, pub OrderPublication, plan []VariationPlanItem) error {

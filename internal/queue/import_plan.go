@@ -5,7 +5,7 @@ import (
 	"regexp"
 	"strings"
 
-	"flashflow/internal/batches"
+	"zappex/internal/batches"
 )
 
 // ApprovedTasks is shared by the executor and the API that checks its import.

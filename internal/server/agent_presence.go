@@ -9,8 +9,8 @@ import (
 	"sync"
 	"time"
 
-	"flashflow/internal/security"
 	"github.com/google/uuid"
+	"zappex/internal/security"
 )
 
 type MCPAgent struct {

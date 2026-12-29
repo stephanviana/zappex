@@ -17,14 +17,14 @@ import (
 	"testing"
 	"time"
 
-	"flashflow/internal/batches"
-	"flashflow/internal/library"
-	"flashflow/internal/orders"
-	"flashflow/internal/paths"
-	"flashflow/internal/queue"
-	"flashflow/internal/security"
 	"github.com/coder/websocket"
 	"github.com/google/uuid"
+	"zappex/internal/batches"
+	"zappex/internal/library"
+	"zappex/internal/orders"
+	"zappex/internal/paths"
+	"zappex/internal/queue"
+	"zappex/internal/security"
 )
 
 func pngFixture() []byte {

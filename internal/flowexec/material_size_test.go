@@ -7,7 +7,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"flashflow/internal/materials"
+	"zappex/internal/materials"
 )
 
 func TestReferenceAtMaterialLimit(t *testing.T) {

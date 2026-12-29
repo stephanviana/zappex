@@ -6,9 +6,9 @@ import (
 	"encoding/json"
 	"errors"
 
-	"flashflow/internal/batches"
-	"flashflow/internal/security"
 	"github.com/google/uuid"
+	"zappex/internal/batches"
+	"zappex/internal/security"
 )
 
 // QueueMutations handles atomic queue writes, checkpoints, progress, control, and retries.

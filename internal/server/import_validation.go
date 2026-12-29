@@ -5,10 +5,10 @@ import (
 	"encoding/json"
 	"strings"
 
-	"flashflow/internal/batches"
-	"flashflow/internal/materials"
-	"flashflow/internal/queue"
-	"flashflow/internal/security"
+	"zappex/internal/batches"
+	"zappex/internal/materials"
+	"zappex/internal/queue"
+	"zappex/internal/security"
 )
 
 // An authenticated worker cannot change the prompts or credit budget of an approved plan.

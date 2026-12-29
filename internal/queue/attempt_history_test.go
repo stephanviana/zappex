@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"flashflow/internal/db"
 	"github.com/google/uuid"
+	"zappex/internal/db"
 )
 
 func TestRevisionPreservesInputAndAttemptHistory(t *testing.T) {

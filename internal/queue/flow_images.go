@@ -6,7 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 
-	"flashflow/internal/security"
+	"zappex/internal/security"
 )
 
 // FindGeneratedImageMediaID finds the confirmed image_generated checkpoint mediaId for taskID.

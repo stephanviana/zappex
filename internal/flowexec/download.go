@@ -13,9 +13,9 @@ import (
 	"strings"
 	"time"
 
-	"flashflow/internal/browser"
-	"flashflow/internal/queue"
 	"github.com/google/uuid"
+	"zappex/internal/browser"
+	"zappex/internal/queue"
 )
 
 const downloadStartTimeout = 45 * time.Second

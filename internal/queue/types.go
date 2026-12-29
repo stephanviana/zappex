@@ -1,7 +1,7 @@
 package queue
 
 import (
-	"flashflow/internal/batches"
+	"zappex/internal/batches"
 )
 
 const (

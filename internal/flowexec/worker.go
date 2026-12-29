@@ -9,10 +9,10 @@ import (
 	"sync"
 	"time"
 
-	"flashflow/internal/browser"
-	"flashflow/internal/queue"
-	"flashflow/internal/security"
 	"github.com/coder/websocket"
+	"zappex/internal/browser"
+	"zappex/internal/queue"
+	"zappex/internal/security"
 )
 
 type Worker struct {

@@ -9,9 +9,9 @@ import (
 	"path/filepath"
 	"testing"
 
-	"flashflow/internal/browser"
-	"flashflow/internal/flowexec"
 	"github.com/google/uuid"
+	"zappex/internal/browser"
+	"zappex/internal/flowexec"
 )
 
 func TestExecutorStatusFindsDesktopWorkerWithoutStartingAnother(t *testing.T) {

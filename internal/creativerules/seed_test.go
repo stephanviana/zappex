@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"flashflow/internal/library"
+	"zappex/internal/library"
 )
 
 func TestSeedBehaviorAndPreservation(t *testing.T) {

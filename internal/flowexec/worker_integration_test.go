@@ -6,12 +6,12 @@ import (
 	"testing"
 	"time"
 
-	"flashflow/internal/browser"
-	"flashflow/internal/db"
-	"flashflow/internal/flowexec"
-	"flashflow/internal/paths"
-	"flashflow/internal/queue"
-	"flashflow/internal/server"
+	"zappex/internal/browser"
+	"zappex/internal/db"
+	"zappex/internal/flowexec"
+	"zappex/internal/paths"
+	"zappex/internal/queue"
+	"zappex/internal/server"
 )
 
 func TestNativeWorkerPairingPauseAndRevocation(t *testing.T) {

@@ -4,9 +4,9 @@ import (
 	"context"
 	"time"
 
-	"flashflow/internal/browser"
-	"flashflow/internal/flowexec"
-	"flashflow/internal/orders"
+	"zappex/internal/browser"
+	"zappex/internal/flowexec"
+	"zappex/internal/orders"
 )
 
 type ModelsSnapshot struct {

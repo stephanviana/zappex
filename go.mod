@@ -1,4 +1,4 @@
-module flashflow
+module zappex
 
 go 1.27.4
 

@@ -8,9 +8,9 @@ import (
 	"testing"
 	"time"
 
-	"flashflow/internal/browser"
-	"flashflow/internal/queue"
 	"github.com/google/uuid"
+	"zappex/internal/browser"
+	"zappex/internal/queue"
 )
 
 func TestRuntimeStatusDoesNotCreateIdentityOrLaunch(t *testing.T) {

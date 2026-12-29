@@ -9,8 +9,8 @@ import (
 	"errors"
 	"strings"
 
-	"flashflow/internal/security"
 	"github.com/google/uuid"
+	"zappex/internal/security"
 )
 
 // DispatchStore manages persisted dispatch_commands and status updates from flow-mcp.

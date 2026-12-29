@@ -11,15 +11,15 @@ import (
 	"testing"
 	"time"
 
-	"flashflow/internal/batches"
-	"flashflow/internal/browser"
-	"flashflow/internal/db"
-	"flashflow/internal/flowexec"
-	"flashflow/internal/orders"
-	"flashflow/internal/paths"
-	"flashflow/internal/queue"
-	"flashflow/internal/server"
 	"github.com/google/uuid"
+	"zappex/internal/batches"
+	"zappex/internal/browser"
+	"zappex/internal/db"
+	"zappex/internal/flowexec"
+	"zappex/internal/orders"
+	"zappex/internal/paths"
+	"zappex/internal/queue"
+	"zappex/internal/server"
 )
 
 func TestProductionMCPToThreeConfirmedDownloads(t *testing.T) { runProductionDownloads(t, false) }

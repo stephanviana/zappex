@@ -2,10 +2,10 @@ package flowexec
 
 import (
 	"context"
-	"flashflow/internal/browser"
 	"github.com/google/uuid"
 	"strings"
 	"time"
+	"zappex/internal/browser"
 )
 
 // CreateProjectOnHome creates a new Flow project from flow.google.com home and returns the project UUID.

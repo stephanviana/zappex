@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"flashflow/internal/queue"
+	"zappex/internal/queue"
 )
 
 func TestOutputPathUsesOneVideosDirectoryAndRejectsTraversal(t *testing.T) {

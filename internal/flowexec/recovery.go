@@ -5,9 +5,9 @@ import (
 	"path/filepath"
 	"time"
 
-	"flashflow/internal/browser"
-	"flashflow/internal/queue"
 	"github.com/google/uuid"
+	"zappex/internal/browser"
+	"zappex/internal/queue"
 )
 
 // RecoverDownload consumes an existing authorization without submitting any generation.

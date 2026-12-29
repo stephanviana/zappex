@@ -7,9 +7,9 @@ import (
 	"encoding/hex"
 	"encoding/json"
 
-	"flashflow/internal/batches"
-	"flashflow/internal/library"
-	"flashflow/internal/security"
+	"zappex/internal/batches"
+	"zappex/internal/library"
+	"zappex/internal/security"
 )
 
 // Freeze technical inputs only. Authority, time and executor come from the approval.
@@ -65,7 +65,7 @@ func approvedCommands(order Summary, raw string, store *library.Store, client st
 	if p.Contract != "" {
 		return nil, security.Conflict("Contrato histórico não reconhecido. Preserve o manifesto original.")
 	}
- return nil, security.Conflict("A preparação histórica não contém manifesto executável. Preserve o registro e cadastre um pedido na arquitetura atual.")
+	return nil, security.Conflict("A preparação histórica não contém manifesto executável. Preserve o registro e cadastre um pedido na arquitetura atual.")
 }
 
 func dispatchTx(ctx context.Context, tx *sql.Tx, orderID, hash, clientID string, commands []batches.DispatchCommand, nowMs int64) error {

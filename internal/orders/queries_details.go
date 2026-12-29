@@ -5,7 +5,7 @@ import (
 	"database/sql"
 	"fmt"
 
-	"flashflow/internal/materials"
+	"zappex/internal/materials"
 )
 
 func readDispatches(ctx context.Context, database *sql.DB, caps schemaCapabilities, orderID string) ([]DispatchSummary, error) {

@@ -10,8 +10,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"flashflow/internal/orders"
 	"github.com/google/uuid"
+	"zappex/internal/orders"
 )
 
 func registerOrderTools(srv *StdioServer, api *AgentClient, defaultWorkspace string) {

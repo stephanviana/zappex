@@ -6,8 +6,8 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
-	"flashflow/internal/library"
 	"sort"
+	"zappex/internal/library"
 )
 
 func Package(files map[string]string, destination string) (any, error) {

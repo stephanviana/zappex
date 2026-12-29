@@ -10,9 +10,9 @@ import (
 	"path/filepath"
 	"strings"
 
-	"flashflow/internal/library"
-	"flashflow/internal/materials"
-	"flashflow/internal/orders"
+	"zappex/internal/library"
+	"zappex/internal/materials"
+	"zappex/internal/orders"
 )
 
 // CheckoutResult matches the payload returned by flow_checkout.

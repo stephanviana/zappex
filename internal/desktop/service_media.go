@@ -7,8 +7,8 @@ import (
 	"runtime"
 	"time"
 
-	"flashflow/internal/db"
-	"flashflow/internal/media"
+	"zappex/internal/db"
+	"zappex/internal/media"
 )
 
 func (s *Service) ListVideos() ([]media.Video, error) {

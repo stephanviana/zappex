@@ -12,13 +12,13 @@ import (
 	"sync"
 	"time"
 
-	"flashflow/internal/batches"
-	"flashflow/internal/creativerules"
-	"flashflow/internal/db"
-	"flashflow/internal/library"
-	"flashflow/internal/paths"
-	"flashflow/internal/queue"
-	"flashflow/internal/security"
+	"zappex/internal/batches"
+	"zappex/internal/creativerules"
+	"zappex/internal/db"
+	"zappex/internal/library"
+	"zappex/internal/paths"
+	"zappex/internal/queue"
+	"zappex/internal/security"
 )
 
 const (

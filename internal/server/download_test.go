@@ -6,9 +6,9 @@ import (
 	"testing"
 	"time"
 
-	"flashflow/internal/queue"
 	"github.com/coder/websocket"
 	"github.com/google/uuid"
+	"zappex/internal/queue"
 )
 
 func reportSyntheticDownload(t *testing.T, conn *websocket.Conn, cmd queue.FlowExecuteMessage) {

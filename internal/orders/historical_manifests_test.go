@@ -1,11 +1,11 @@
 package orders
 
 import (
-	"flashflow/internal/batches"
-	"flashflow/internal/materials"
 	"github.com/google/uuid"
 	"strings"
 	"testing"
+	"zappex/internal/batches"
+	"zappex/internal/materials"
 )
 
 func TestHistoricalManifestRemainsUnchangedWithoutLibrary(t *testing.T) {

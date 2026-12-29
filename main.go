@@ -9,9 +9,9 @@ import (
 	"os"
 	"os/signal"
 
-	"flashflow/internal/desktop"
-	"flashflow/internal/materials"
 	"github.com/wailsapp/wails/v3/pkg/application"
+	"zappex/internal/desktop"
+	"zappex/internal/materials"
 )
 
 //go:embed all:frontend/dist

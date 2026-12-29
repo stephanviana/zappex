@@ -3,10 +3,10 @@ package mcp
 import (
 	"context"
 	"encoding/json"
-	"flashflow/internal/library"
-	"flashflow/internal/orders"
 	"github.com/google/uuid"
 	"testing"
+	"zappex/internal/library"
+	"zappex/internal/orders"
 )
 
 func createPanelFixture(t *testing.T, ctx context.Context, rpc *stdioRPCClient, url, rules, id, reference string, sizes ...int) map[string]any {

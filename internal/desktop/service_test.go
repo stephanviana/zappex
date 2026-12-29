@@ -7,10 +7,10 @@ import (
 	"path/filepath"
 	"testing"
 
-	"flashflow/internal/db"
-	"flashflow/internal/materials"
-	"flashflow/internal/orders"
 	"github.com/google/uuid"
+	"zappex/internal/db"
+	"zappex/internal/materials"
+	"zappex/internal/orders"
 )
 
 func TestServiceUsesDesktopRootAndDatabaseOverride(t *testing.T) {

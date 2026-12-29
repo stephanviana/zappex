@@ -1,8 +1,8 @@
 package mcp
 
 import (
-	"flashflow/internal/browser"
-	"flashflow/internal/flowexec"
+	"zappex/internal/browser"
+	"zappex/internal/flowexec"
 )
 
 // NewFlashFlowServer constructs the unified FlashFlow MCP stdio server wired to local HTTP API.

@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"time"
 
-	"flashflow/internal/orders"
 	"github.com/google/uuid"
+	"zappex/internal/orders"
 )
 
 func registerQueueAndRecoveryTools(srv *StdioServer, api *AgentClient) {

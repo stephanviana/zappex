@@ -13,8 +13,8 @@ import (
 	"sync"
 	"time"
 
-	"flashflow/internal/library"
-	"flashflow/internal/security"
+	"zappex/internal/library"
+	"zappex/internal/security"
 )
 
 // AgentClient calls the local Go orchestrator /manage/* API using session cookies.

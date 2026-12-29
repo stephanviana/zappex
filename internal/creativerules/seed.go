@@ -13,7 +13,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"flashflow/internal/library"
+	"zappex/internal/library"
 )
 
 // ErrExistingLibrary indicates the target directory already holds custom, legacy, or captured library files.

@@ -9,8 +9,8 @@ import (
 	"strings"
 	"time"
 
-	"flashflow/internal/db"
 	"github.com/google/uuid"
+	"zappex/internal/db"
 )
 
 type HTTPService struct {

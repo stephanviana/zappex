@@ -7,12 +7,12 @@ import (
 	"net/http"
 	"time"
 
-	"flashflow/internal/batches"
-	"flashflow/internal/library"
-	"flashflow/internal/materials"
-	"flashflow/internal/orders"
-	"flashflow/internal/queue"
-	"flashflow/internal/security"
+	"zappex/internal/batches"
+	"zappex/internal/library"
+	"zappex/internal/materials"
+	"zappex/internal/orders"
+	"zappex/internal/queue"
+	"zappex/internal/security"
 )
 
 func (s *Server) registerExecutorRoutes(mux *http.ServeMux) {

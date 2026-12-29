@@ -11,7 +11,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"flashflow/internal/db"
+	"zappex/internal/db"
 )
 
 func pngFixture() []byte {

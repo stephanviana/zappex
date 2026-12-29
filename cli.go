@@ -11,10 +11,10 @@ import (
 	"path/filepath"
 	"strings"
 
-	creativerules "flashflow/internal/creativerules"
-	"flashflow/internal/librarycli"
-	"flashflow/internal/mcp"
-	"flashflow/internal/mcpinstall"
+	creativerules "zappex/internal/creativerules"
+	"zappex/internal/librarycli"
+	"zappex/internal/mcp"
+	"zappex/internal/mcpinstall"
 )
 
 func hasCLIMode(args []string) bool {

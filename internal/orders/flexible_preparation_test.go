@@ -6,11 +6,11 @@ import (
 	"testing"
 	"time"
 
-	"flashflow/internal/db"
-	"flashflow/internal/library"
-	"flashflow/internal/materials"
-	"flashflow/internal/security"
 	"github.com/google/uuid"
+	"zappex/internal/db"
+	"zappex/internal/library"
+	"zappex/internal/materials"
+	"zappex/internal/security"
 )
 
 func TestFlexibleCapturedOrderSilentScenes(t *testing.T) {

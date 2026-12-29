@@ -3,8 +3,8 @@ package desktop
 import (
 	"errors"
 
-	"flashflow/internal/creativerules"
-	"flashflow/internal/library"
+	"zappex/internal/creativerules"
+	"zappex/internal/library"
 )
 
 type FormatDocument struct {

@@ -9,10 +9,10 @@ import (
 	"strings"
 	"time"
 
-	"flashflow/internal/batches"
-	"flashflow/internal/materials"
-	"flashflow/internal/security"
 	"github.com/google/uuid"
+	"zappex/internal/batches"
+	"zappex/internal/materials"
+	"zappex/internal/security"
 )
 
 var shaPattern = regexp.MustCompile(`^[a-f0-9]{64}$`)

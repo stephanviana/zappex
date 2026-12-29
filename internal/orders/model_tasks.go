@@ -5,10 +5,10 @@ import (
 	"database/sql"
 	"encoding/json"
 
-	"flashflow/internal/batches"
-	"flashflow/internal/queue"
-	"flashflow/internal/security"
 	"github.com/google/uuid"
+	"zappex/internal/batches"
+	"zappex/internal/queue"
+	"zappex/internal/security"
 )
 
 type modelTask struct {

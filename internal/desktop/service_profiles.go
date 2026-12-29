@@ -4,8 +4,8 @@ import (
 	"context"
 	"time"
 
-	"flashflow/internal/browser"
-	"flashflow/internal/security"
+	"zappex/internal/browser"
+	"zappex/internal/security"
 )
 
 func (s *Service) BrowserProfiles() (browser.Config, error) { return browser.LoadConfig() }

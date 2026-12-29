@@ -14,7 +14,7 @@ import (
 	"testing"
 	"time"
 
-	"flashflow/internal/db"
+	"zappex/internal/db"
 )
 
 func testP256KeyPair(t *testing.T) (*ecdsa.PrivateKey, PublicKey) {
