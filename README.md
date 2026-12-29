@@ -275,6 +275,13 @@ com a versão do manifest.json do pacote. O comando preserva um destino existent
 e não gera executável nem instalador do aplicativo. Execute-o somente quando
 for solicitado gerar o pacote de distribuição.
 
+**Conexões → Verificar ambiente** consulta Chrome, WebView2 no Windows, serviço
+local, agente MCP, executor, sessão, biblioteca, pacote, espaço livre, banco e
+integridade da instalação. O relatório compartilhável omite caminhos pessoais,
+códigos de pareamento, prompts e identificadores de clientes. A consulta não
+inicia produção nem abre o login. Sem manifesto, a integridade fica indicada
+como não verificada. A conferência dos hashes não autentica o publicador.
+
 Os testes de desenvolvimento adicionais usam somente armazenamento sintético.
 
 - `node scripts/test-stage-rules-package.mjs` confere o ZIP e seu descritor em pasta temporária.

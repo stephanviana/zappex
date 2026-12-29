@@ -114,6 +114,10 @@ func (s *Service) Diagnostics() (DiagnosticReport, error) {
 		add("rules-package", "Pacote Creative Rules", "ok", pkg.Version, fmt.Sprintf("%d formatos oficiais conferidos.", pkg.FormatCount), "")
 	}
 	report.Checks = append(report.Checks, storageCheck("storage-data", "Armazenamento do aplicativo", s.paths.RootDir), storageCheck("storage-downloads", "Armazenamento dos vídeos", s.paths.DownloadsDir), databaseCheck(s.paths.DatabasePath))
+	executable, err := os.Executable()
+	if err == nil {
+		report.Checks = append(report.Checks, installationCheck(filepath.Dir(executable)))
+	}
 	return report, nil
 }
 
