@@ -37,6 +37,11 @@ export default function App(): React.JSX.Element {
     collapsed: false,
   });
   const connections = useConnections(setError);
+  React.useEffect(() => {
+    if (!notice) return;
+    const timer = window.setTimeout(() => setNotice(''), 8000);
+    return (): void => window.clearTimeout(timer);
+  }, [notice]);
   const refreshOrders = React.useCallback(
     async (quiet = false): Promise<void> => {
       if (!quiet) {
@@ -147,15 +152,24 @@ export default function App(): React.JSX.Element {
         }}
       />
       <main className="app-main">
-        {error && (
-          <p role="alert" className="notice error">
-            {error}
-          </p>
-        )}
-        {notice && !error && (
-          <p role="status" aria-live="polite" className="notice">
-            {notice}
-          </p>
+        {(error || notice) && (
+          <div className="feedback-stack">
+            <div className={`notice ${error ? 'error' : ''}`}>
+              <p role={error ? 'alert' : 'status'} aria-live="polite">
+                {error || notice}
+              </p>
+              <button
+                type="button"
+                aria-label="Fechar aviso"
+                onClick={() => {
+                  setError('');
+                  setNotice('');
+                }}
+              >
+                <Icon name="close" />
+              </button>
+            </div>
+          </div>
         )}
         <section className="orders-workspace screen" hidden={page !== 'orders'}>
           <ScreenHeader
