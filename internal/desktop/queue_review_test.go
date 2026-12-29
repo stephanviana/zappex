@@ -47,6 +47,13 @@ func TestReviewUsesCurrentReceiptAndInvalidatesOldAuthorization(t *testing.T) {
 		t.Fatal("reused an operation from an earlier attempt")
 	}
 	checkpoint(current, "video_submitted")
+	history, err := svc.TakeReceipts(client, task)
+	if err != nil || len(history.Attempts) != 2 || len(history.Checkpoints) != 4 {
+		t.Fatal("receipt history was not preserved", history, err)
+	}
+	if _, err := svc.TakeReceipts(uuid.NewString(), task); err == nil {
+		t.Fatal("read receipts belonging to another executor")
+	}
 	if _, err := svc.authorizeRecovery(ctx, client, task, 3); err == nil {
 		t.Fatal("outdated review")
 	}
