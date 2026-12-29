@@ -2,6 +2,7 @@ package library
 
 import (
 	"fmt"
+	"sort"
 	"strings"
 )
 
@@ -45,7 +46,31 @@ func (s Store) Catalog() (Catalog, error) {
 }
 
 func (c Catalog) Entries() ([]CatalogueEntry, error) {
-	entries, err := MarkdownCatalogue(c.Files)
+	entries, _, err := c.validEntries()
+	return entries, err
+}
+
+// Keep invalid individual formats visible in diagnostics without blocking the
+// healthy formats. Package installation still validates all files strictly.
+func (c Catalog) validEntries() ([]CatalogueEntry, []string, error) {
+	if err := ValidateLibraryFiles(c.Files); err != nil {
+		return nil, nil, err
+	}
+	entries := []CatalogueEntry{}
+	problems := []string{}
+	for path, text := range c.Files {
+		if !strings.HasPrefix(path, "formatos/") || !strings.HasSuffix(path, ".md") {
+			continue
+		}
+		items, err := MarkdownCatalogue(map[string]string{path: text})
+		if err != nil {
+			problems = append(problems, err.Error())
+			continue
+		}
+		entries = append(entries, items...)
+	}
+	sort.Slice(entries, func(i, j int) bool { return entries[i].ID < entries[j].ID })
+	sort.Strings(problems)
 	for i := range entries {
 		entries[i].Source = c.Sources[entries[i].Path]
 		if source, id, ok := strings.Cut(entries[i].ID, "/"); ok {
@@ -55,13 +80,22 @@ func (c Catalog) Entries() ([]CatalogueEntry, error) {
 			entries[i].Source = source
 		}
 	}
-	return entries, err
+	return entries, problems, nil
 }
 
 func (c Catalog) Status() (Status, error) {
 	status, err := MarkdownState(c.Files)
 	status.Sources = c.Sources
 	status.BaseMode = c.Mode
+	entries, problems, catalogErr := c.validEntries()
+	if catalogErr != nil {
+		return Status{}, catalogErr
+	}
+	status.Configured = len(entries) > 0 && strings.TrimSpace(c.Files[BaseDocument]) != ""
+	if len(problems) > 0 {
+		message := strings.Join(problems, "\n")
+		status.Problem = &message
+	}
 	return status, err
 }
 

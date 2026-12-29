@@ -223,6 +223,10 @@ interativos podem usar o console existente do processo pai.
 
 ## Compatibilidade da identidade
 
+Arquivos de formato inválidos são indicados na Biblioteca e isolados do
+catálogo. Formatos válidos continuam disponíveis. A preparação ainda recusa
+qualquer formato selecionado que esteja ausente ou vazio.
+
 ## Limite da validação
 
 Os testes sintéticos verificam os contratos implementados. A aceitação do login,
