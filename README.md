@@ -156,6 +156,17 @@ autorização específica no chat. Uma revisão ou recuperação não repete ger
 anteriores. `zappex_browser_recover_download` consome uma autorização de
 recuperação existente e baixa somente o vídeo já registrado.
 
+### Intervalos de envio ao Flow
+
+O Zappex sorteia uma pausa a cada etapa, dentro das faixas definidas em
+[`internal/flowtiming/intervals.go`](internal/flowtiming/intervals.go).
+
+| Início da pausa                          | Próxima etapa                | Pausa   |
+| ---------------------------------------- | ---------------------------- | ------- |
+| Referência enviada, confirmada e anexada | Preparar a geração da imagem | 20–30 s |
+
+Quando a imagem é reutilizada, essa pausa é dispensada.
+
 ### Formatos com cenas livres
 
 Novos pedidos do painel usam `agent-scenes/2`. A biblioteca Markdown orienta

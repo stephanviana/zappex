@@ -13,6 +13,7 @@ import (
 
 	"github.com/google/uuid"
 	"zappex/internal/browser"
+	"zappex/internal/flowtiming"
 	"zappex/internal/queue"
 )
 
@@ -179,7 +180,7 @@ func (t *takeRun) prepareFrame(ctx context.Context) (*RPCImage, error) {
 	if err = AttachImage(ctx, t.page, *image, false); err != nil {
 		return nil, err
 	}
-	if err = delayContext(ctx, StageSettle); err != nil {
+	if err = delayContext(ctx, flowtiming.BeforeImage()); err != nil {
 		return nil, err
 	}
 	prompt := c.Original.ImagePrompt

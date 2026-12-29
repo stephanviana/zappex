@@ -110,12 +110,22 @@ func TestNativeTakeInIsolatedChrome(t *testing.T) {
 			defer cancel()
 			var last queue.QueueProgressMessage
 			var checkpoints []string
+			var referenceAt time.Time
 			ExecuteTake(ctx, cfg, command, func(value any) error {
 				switch event := value.(type) {
 				case queue.QueueProgressMessage:
 					last = event
 				case queue.QueueCheckpointMessage:
 					checkpoints = append(checkpoints, event.Stage)
+					switch event.Stage {
+					case "reference_uploaded":
+						referenceAt = time.Now()
+					case "image_generated":
+						imageAt := time.Now()
+						if !reuse && (referenceAt.IsZero() || imageAt.Sub(referenceAt) < 20*time.Second) {
+							t.Error("image generation started too soon after upload")
+						}
+					}
 				}
 				return nil
 			})

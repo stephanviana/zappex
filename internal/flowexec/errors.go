@@ -16,7 +16,7 @@ const (
 	ResponseTimeout = 180 * time.Second
 	// VideoTimeout limits full video generation completion polling (15 minutes).
 	VideoTimeout = 15 * time.Minute
-	// StageSettle enforces the 10-second pause between upload/attach/video stages.
+	// StageSettle enforces the 10-second pause before video generation.
 	StageSettle = 10 * time.Second
 	// ImageConfirmTimeout limits polling for a newly generated or uploaded image.
 	ImageConfirmTimeout = 240 * time.Second
