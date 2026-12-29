@@ -1,0 +1,4356 @@
+{
+  "document_id": "tab-dd4e94-2",
+  "page_id": "835188668:1960",
+  "name": "Zappex B2 05-editor",
+  "nodes": [
+    {
+      "id": "835188668:4359",
+      "type": "FRAME",
+      "name": "B2 · Editor de formato",
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 900,
+      "fills": [
+        {
+          "type": "SOLID",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "NORMAL",
+          "color": {
+            "r": 0.03529411764705882,
+            "g": 0.0392156862745098,
+            "b": 0.06274509803921569
+          },
+          "boundVariables": {}
+        }
+      ],
+      "layoutMode": "HORIZONTAL",
+      "itemSpacing": 0,
+      "children": [
+        {
+          "id": "835188668:4360",
+          "type": "FRAME",
+          "name": "Pedido em segundo plano",
+          "x": 0,
+          "y": 0,
+          "width": 360,
+          "height": 900,
+          "opacity": 0.54,
+          "layoutMode": "VERTICAL",
+          "itemSpacing": 24,
+          "children": [
+            {
+              "id": "835188668:4361",
+              "type": "FRAME",
+              "name": "Zappex",
+              "x": 28,
+              "y": 28,
+              "width": 113,
+              "height": 34,
+              "layoutMode": "HORIZONTAL",
+              "itemSpacing": 11,
+              "children": [
+                {
+                  "id": "835188668:4362",
+                  "type": "FRAME",
+                  "name": "Símbolo",
+                  "x": 0,
+                  "y": 0,
+                  "width": 34,
+                  "height": 34,
+                  "fills": [
+                    {
+                      "type": "IMAGE",
+                      "visible": true,
+                      "opacity": 1,
+                      "blendMode": "NORMAL",
+                      "scaleMode": "FIT",
+                      "scalingFactor": 1,
+                      "rotation": 0,
+                      "filters": {
+                        "exposure": 0,
+                        "contrast": 0,
+                        "saturation": 0,
+                        "temperature": 0,
+                        "tint": 0,
+                        "highlights": 0,
+                        "shadows": 0
+                      },
+                      "imageTransform": [
+                        [1, 0, 0],
+                        [0, 1, 0]
+                      ],
+                      "imageHash": "f9fd94332fc926b5aff913900cbdc13baa173631"
+                    }
+                  ],
+                  "cornerRadius": 10,
+                  "layoutMode": "HORIZONTAL",
+                  "itemSpacing": 0,
+                  "children": [
+                    {
+                      "id": "835188668:4363",
+                      "type": "VECTOR",
+                      "name": "Raio",
+                      "x": 8,
+                      "y": 6,
+                      "width": 18,
+                      "height": 22,
+                      "fills": [
+                        {
+                          "type": "SOLID",
+                          "visible": true,
+                          "opacity": 1,
+                          "blendMode": "NORMAL",
+                          "color": {
+                            "r": 1,
+                            "g": 1,
+                            "b": 1
+                          },
+                          "boundVariables": {}
+                        }
+                      ],
+                      "visible": false
+                    }
+                  ]
+                },
+                {
+                  "id": "835188668:4364",
+                  "type": "TEXT",
+                  "name": "Zappex",
+                  "x": 45,
+                  "y": 5,
+                  "width": 68,
+                  "height": 24,
+                  "fills": [
+                    {
+                      "type": "SOLID",
+                      "visible": true,
+                      "opacity": 1,
+                      "blendMode": "NORMAL",
+                      "color": {
+                        "r": 0.9607843137254902,
+                        "g": 0.9647058823529412,
+                        "b": 0.9882352941176471
+                      },
+                      "boundVariables": {}
+                    }
+                  ],
+                  "characters": "Zappex",
+                  "fontFamily": "Inter",
+                  "fontSize": 20,
+                  "fontWeight": 700,
+                  "italic": false,
+                  "textAlignHorizontal": "LEFT",
+                  "textAlignVertical": "TOP",
+                  "textAutoResize": "WIDTH_AND_HEIGHT",
+                  "letterSpacing": {
+                    "value": -0.8,
+                    "unit": "PIXELS"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "835188668:4365",
+              "type": "FRAME",
+              "name": "Separador",
+              "x": 28,
+              "y": 86,
+              "width": 304,
+              "height": 1,
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "visible": true,
+                  "opacity": 1,
+                  "blendMode": "NORMAL",
+                  "color": {
+                    "r": 0.1607843137254902,
+                    "g": 0.17647058823529413,
+                    "b": 0.23137254901960785
+                  },
+                  "boundVariables": {}
+                }
+              ]
+            },
+            {
+              "id": "835188668:4366",
+              "type": "TEXT",
+              "name": "Campanha Verão",
+              "x": 28,
+              "y": 111,
+              "width": 173,
+              "height": 25,
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "visible": true,
+                  "opacity": 1,
+                  "blendMode": "NORMAL",
+                  "color": {
+                    "r": 0.9607843137254902,
+                    "g": 0.9647058823529412,
+                    "b": 0.9882352941176471
+                  },
+                  "boundVariables": {}
+                }
+              ],
+              "characters": "Campanha Verão",
+              "fontFamily": "Inter",
+              "fontSize": 21,
+              "fontWeight": 650,
+              "italic": false,
+              "textAlignHorizontal": "LEFT",
+              "textAlignVertical": "TOP",
+              "textAutoResize": "WIDTH_AND_HEIGHT"
+            },
+            {
+              "id": "835188668:4367",
+              "type": "FRAME",
+              "name": "Produto",
+              "x": 28,
+              "y": 160,
+              "width": 304,
+              "height": 66,
+              "layoutMode": "VERTICAL",
+              "itemSpacing": 9,
+              "children": [
+                {
+                  "id": "835188668:4368",
+                  "type": "TEXT",
+                  "name": "PRODUTO ATIVO",
+                  "x": 0,
+                  "y": 0,
+                  "width": 106,
+                  "height": 13,
+                  "fills": [
+                    {
+                      "type": "SOLID",
+                      "visible": true,
+                      "opacity": 1,
+                      "blendMode": "NORMAL",
+                      "color": {
+                        "r": 0.5803921568627451,
+                        "g": 0.611764705882353,
+                        "b": 0.6980392156862745
+                      },
+                      "boundVariables": {}
+                    }
+                  ],
+                  "characters": "PRODUTO ATIVO",
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": 650,
+                  "italic": false,
+                  "textAlignHorizontal": "LEFT",
+                  "textAlignVertical": "TOP",
+                  "textAutoResize": "WIDTH_AND_HEIGHT",
+                  "letterSpacing": {
+                    "value": 1.2,
+                    "unit": "PIXELS"
+                  }
+                },
+                {
+                  "id": "835188668:4369",
+                  "type": "FRAME",
+                  "name": "Principal",
+                  "x": 0,
+                  "y": 22,
+                  "width": 215,
+                  "height": 44,
+                  "layoutMode": "HORIZONTAL",
+                  "itemSpacing": 12,
+                  "children": [
+                    {
+                      "id": "835188668:4370",
+                      "type": "FRAME",
+                      "name": "Miniatura de produto",
+                      "x": 0,
+                      "y": 0,
+                      "width": 44,
+                      "height": 44,
+                      "fills": [
+                        {
+                          "type": "SOLID",
+                          "visible": true,
+                          "opacity": 1,
+                          "blendMode": "NORMAL",
+                          "color": {
+                            "r": 0.803921568627451,
+                            "g": 0.8392156862745098,
+                            "b": 0.9098039215686274
+                          },
+                          "boundVariables": {}
+                        }
+                      ],
+                      "cornerRadius": 8,
+                      "layoutMode": "HORIZONTAL",
+                      "itemSpacing": 0,
+                      "children": [
+                        {
+                          "id": "835188668:4371",
+                          "type": "FRAME",
+                          "name": "Produto",
+                          "x": 0,
+                          "y": 0,
+                          "width": 44,
+                          "height": 44,
+                          "children": [
+                            {
+                              "id": "835188668:4372",
+                              "type": "FRAME",
+                              "name": "Sombra",
+                              "x": 9,
+                              "y": 36,
+                              "width": 27,
+                              "height": 3,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.5764705882352941,
+                                    "g": 0.6078431372549019,
+                                    "b": 0.6862745098039216
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "cornerRadius": 4
+                            },
+                            {
+                              "id": "835188668:4373",
+                              "type": "FRAME",
+                              "name": "Gabinete",
+                              "x": 10,
+                              "y": 5,
+                              "width": 24,
+                              "height": 32,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.9725490196078431,
+                                    "g": 0.9764705882352941,
+                                    "b": 1
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "cornerRadius": 5
+                            },
+                            {
+                              "id": "835188668:4374",
+                              "type": "FRAME",
+                              "name": "Painel",
+                              "x": 13,
+                              "y": 8,
+                              "width": 18,
+                              "height": 4,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.6627450980392157,
+                                    "g": 0.7058823529411765,
+                                    "b": 0.7843137254901961
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "cornerRadius": 2
+                            },
+                            {
+                              "id": "835188668:4375",
+                              "type": "FRAME",
+                              "name": "LED",
+                              "x": 24,
+                              "y": 9,
+                              "width": 4,
+                              "height": 2,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.7725490196078432,
+                                    "g": 1,
+                                    "b": 0.996078431372549
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "cornerRadius": 2
+                            },
+                            {
+                              "id": "835188668:4376",
+                              "type": "FRAME",
+                              "name": "Saída",
+                              "x": 13,
+                              "y": 14,
+                              "width": 18,
+                              "height": 16,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.3176470588235294,
+                                    "g": 0.36470588235294116,
+                                    "b": 0.4588235294117647
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "cornerRadius": 2
+                            },
+                            {
+                              "id": "835188668:4377",
+                              "type": "FRAME",
+                              "name": "Aleta",
+                              "x": 14,
+                              "y": 15,
+                              "width": 16,
+                              "height": 1,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.8431372549019608,
+                                    "g": 0.8745098039215686,
+                                    "b": 0.9333333333333333
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "cornerRadius": 2
+                            },
+                            {
+                              "id": "835188668:4378",
+                              "type": "FRAME",
+                              "name": "Aleta",
+                              "x": 14,
+                              "y": 18,
+                              "width": 16,
+                              "height": 1,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.8431372549019608,
+                                    "g": 0.8745098039215686,
+                                    "b": 0.9333333333333333
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "cornerRadius": 2
+                            },
+                            {
+                              "id": "835188668:4379",
+                              "type": "FRAME",
+                              "name": "Aleta",
+                              "x": 14,
+                              "y": 21,
+                              "width": 16,
+                              "height": 1,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.8431372549019608,
+                                    "g": 0.8745098039215686,
+                                    "b": 0.9333333333333333
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "cornerRadius": 2
+                            },
+                            {
+                              "id": "835188668:4380",
+                              "type": "FRAME",
+                              "name": "Aleta",
+                              "x": 14,
+                              "y": 24,
+                              "width": 16,
+                              "height": 1,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.8431372549019608,
+                                    "g": 0.8745098039215686,
+                                    "b": 0.9333333333333333
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "cornerRadius": 2
+                            },
+                            {
+                              "id": "835188668:4381",
+                              "type": "FRAME",
+                              "name": "Aleta",
+                              "x": 14,
+                              "y": 27,
+                              "width": 16,
+                              "height": 1,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.8431372549019608,
+                                    "g": 0.8745098039215686,
+                                    "b": 0.9333333333333333
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "cornerRadius": 2
+                            },
+                            {
+                              "id": "835188668:4382",
+                              "type": "FRAME",
+                              "name": "Reservatório",
+                              "x": 13,
+                              "y": 32,
+                              "width": 18,
+                              "height": 2,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.611764705882353,
+                                    "g": 0.8392156862745098,
+                                    "b": 0.9686274509803922
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "cornerRadius": 2
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "835188668:4383",
+                      "type": "FRAME",
+                      "name": "Nome",
+                      "x": 56,
+                      "y": 2.5,
+                      "width": 159,
+                      "height": 39,
+                      "layoutMode": "VERTICAL",
+                      "itemSpacing": 5,
+                      "children": [
+                        {
+                          "id": "835188668:4384",
+                          "type": "TEXT",
+                          "name": "Mini Ar-Condicionado",
+                          "x": 0,
+                          "y": 0,
+                          "width": 159,
+                          "height": 18,
+                          "fills": [
+                            {
+                              "type": "SOLID",
+                              "visible": true,
+                              "opacity": 1,
+                              "blendMode": "NORMAL",
+                              "color": {
+                                "r": 0.9607843137254902,
+                                "g": 0.9647058823529412,
+                                "b": 0.9882352941176471
+                              },
+                              "boundVariables": {}
+                            }
+                          ],
+                          "characters": "Mini Ar-Condicionado",
+                          "fontFamily": "Inter",
+                          "fontSize": 15,
+                          "fontWeight": 600,
+                          "italic": false,
+                          "textAlignHorizontal": "LEFT",
+                          "textAlignVertical": "TOP",
+                          "textAutoResize": "WIDTH_AND_HEIGHT"
+                        },
+                        {
+                          "id": "835188668:4385",
+                          "type": "TEXT",
+                          "name": "7 variações · 21 takes",
+                          "x": 0,
+                          "y": 23,
+                          "width": 132,
+                          "height": 16,
+                          "fills": [
+                            {
+                              "type": "SOLID",
+                              "visible": true,
+                              "opacity": 1,
+                              "blendMode": "NORMAL",
+                              "color": {
+                                "r": 0.6705882352941176,
+                                "g": 0.6980392156862745,
+                                "b": 0.7725490196078432
+                              },
+                              "boundVariables": {}
+                            }
+                          ],
+                          "characters": "7 variações · 21 takes",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": 400,
+                          "italic": false,
+                          "textAlignHorizontal": "LEFT",
+                          "textAlignVertical": "TOP",
+                          "textAutoResize": "WIDTH_AND_HEIGHT"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "835188668:4386",
+              "type": "FRAME",
+              "name": "Separador",
+              "x": 28,
+              "y": 250,
+              "width": 304,
+              "height": 1,
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "visible": true,
+                  "opacity": 1,
+                  "blendMode": "NORMAL",
+                  "color": {
+                    "r": 0.1607843137254902,
+                    "g": 0.17647058823529413,
+                    "b": 0.23137254901960785
+                  },
+                  "boundVariables": {}
+                }
+              ]
+            },
+            {
+              "id": "835188668:4387",
+              "type": "TEXT",
+              "name": "FORMATO SELECIONADO",
+              "x": 28,
+              "y": 275,
+              "width": 159,
+              "height": 13,
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "visible": true,
+                  "opacity": 1,
+                  "blendMode": "NORMAL",
+                  "color": {
+                    "r": 0.5803921568627451,
+                    "g": 0.611764705882353,
+                    "b": 0.6980392156862745
+                  },
+                  "boundVariables": {}
+                }
+              ],
+              "characters": "FORMATO SELECIONADO",
+              "fontFamily": "Inter",
+              "fontSize": 11,
+              "fontWeight": 650,
+              "italic": false,
+              "textAlignHorizontal": "LEFT",
+              "textAlignVertical": "TOP",
+              "textAutoResize": "WIDTH_AND_HEIGHT",
+              "letterSpacing": {
+                "value": 1.2,
+                "unit": "PIXELS"
+              }
+            },
+            {
+              "id": "835188668:4388",
+              "type": "FRAME",
+              "name": "Seleção",
+              "x": 28,
+              "y": 312,
+              "width": 202,
+              "height": 18,
+              "layoutMode": "HORIZONTAL",
+              "itemSpacing": 8,
+              "children": [
+                {
+                  "id": "835188668:4389",
+                  "type": "FRAME",
+                  "name": "file-text",
+                  "x": 0,
+                  "y": 0.5,
+                  "width": 17,
+                  "height": 17,
+                  "children": [
+                    {
+                      "id": "835188668:4390",
+                      "type": "VECTOR",
+                      "name": "path",
+                      "x": 2.83,
+                      "y": 1.42,
+                      "width": 11.34,
+                      "height": 14.16,
+                      "strokes": [
+                        {
+                          "type": "SOLID",
+                          "visible": true,
+                          "opacity": 1,
+                          "blendMode": "NORMAL",
+                          "color": {
+                            "r": 0.6745098039215687,
+                            "g": 0.615686274509804,
+                            "b": 1
+                          },
+                          "boundVariables": {}
+                        }
+                      ]
+                    },
+                    {
+                      "id": "835188668:4391",
+                      "type": "VECTOR",
+                      "name": "path",
+                      "x": 5.67,
+                      "y": 1.42,
+                      "width": 8.5,
+                      "height": 10.62,
+                      "strokes": [
+                        {
+                          "type": "SOLID",
+                          "visible": true,
+                          "opacity": 1,
+                          "blendMode": "NORMAL",
+                          "color": {
+                            "r": 0.6745098039215687,
+                            "g": 0.615686274509804,
+                            "b": 1
+                          },
+                          "boundVariables": {}
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "835188668:4392",
+                  "type": "TEXT",
+                  "name": "Fábrica Esteira Inclinada",
+                  "x": 25,
+                  "y": 0,
+                  "width": 177,
+                  "height": 18,
+                  "fills": [
+                    {
+                      "type": "SOLID",
+                      "visible": true,
+                      "opacity": 1,
+                      "blendMode": "NORMAL",
+                      "color": {
+                        "r": 0.9607843137254902,
+                        "g": 0.9647058823529412,
+                        "b": 0.9882352941176471
+                      },
+                      "boundVariables": {}
+                    }
+                  ],
+                  "characters": "Fábrica Esteira Inclinada",
+                  "fontFamily": "Inter",
+                  "fontSize": 15,
+                  "fontWeight": 550,
+                  "italic": false,
+                  "textAlignHorizontal": "LEFT",
+                  "textAlignVertical": "TOP",
+                  "textAutoResize": "WIDTH_AND_HEIGHT"
+                }
+              ]
+            },
+            {
+              "id": "835188668:4393",
+              "type": "FRAME",
+              "name": "Espaço",
+              "x": 28,
+              "y": 354,
+              "width": 1,
+              "height": 478
+            },
+            {
+              "id": "835188668:4394",
+              "type": "TEXT",
+              "name": "Esc para voltar ao pedido",
+              "x": 28,
+              "y": 856,
+              "width": 157,
+              "height": 16,
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "visible": true,
+                  "opacity": 1,
+                  "blendMode": "NORMAL",
+                  "color": {
+                    "r": 0.6705882352941176,
+                    "g": 0.6980392156862745,
+                    "b": 0.7725490196078432
+                  },
+                  "boundVariables": {}
+                }
+              ],
+              "characters": "Esc para voltar ao pedido",
+              "fontFamily": "Inter",
+              "fontSize": 13,
+              "fontWeight": 400,
+              "italic": false,
+              "textAlignHorizontal": "LEFT",
+              "textAlignVertical": "TOP",
+              "textAutoResize": "WIDTH_AND_HEIGHT"
+            }
+          ]
+        },
+        {
+          "id": "835188668:4395",
+          "type": "FRAME",
+          "name": "Criar cópia pessoal",
+          "x": 360,
+          "y": 0,
+          "width": 1080,
+          "height": 900,
+          "fills": [
+            {
+              "type": "SOLID",
+              "visible": true,
+              "opacity": 1,
+              "blendMode": "NORMAL",
+              "color": {
+                "r": 0.0784313725490196,
+                "g": 0.09019607843137255,
+                "b": 0.12549019607843137
+              },
+              "boundVariables": {}
+            }
+          ],
+          "strokes": [
+            {
+              "type": "SOLID",
+              "visible": true,
+              "opacity": 1,
+              "blendMode": "NORMAL",
+              "color": {
+                "r": 0.1607843137254902,
+                "g": 0.17647058823529413,
+                "b": 0.23137254901960785
+              },
+              "boundVariables": {}
+            }
+          ],
+          "layoutMode": "VERTICAL",
+          "itemSpacing": 20,
+          "children": [
+            {
+              "id": "835188668:4396",
+              "type": "FRAME",
+              "name": "Título do editor",
+              "x": 26,
+              "y": 23,
+              "width": 1028,
+              "height": 48,
+              "layoutMode": "HORIZONTAL",
+              "itemSpacing": 14,
+              "children": [
+                {
+                  "id": "835188668:4397",
+                  "type": "FRAME",
+                  "name": "Ícone · file-pen",
+                  "x": 0,
+                  "y": 4,
+                  "width": 40,
+                  "height": 40,
+                  "fills": [
+                    {
+                      "type": "SOLID",
+                      "visible": true,
+                      "opacity": 1,
+                      "blendMode": "NORMAL",
+                      "color": {
+                        "r": 0.15294117647058825,
+                        "g": 0.13725490196078433,
+                        "b": 0.2627450980392157
+                      },
+                      "boundVariables": {}
+                    }
+                  ],
+                  "cornerRadius": 10,
+                  "layoutMode": "HORIZONTAL",
+                  "itemSpacing": 0,
+                  "children": [
+                    {
+                      "id": "835188668:4398",
+                      "type": "FRAME",
+                      "name": "file-pen",
+                      "x": 10,
+                      "y": 10,
+                      "width": 20,
+                      "height": 20,
+                      "children": [
+                        {
+                          "id": "835188668:4399",
+                          "type": "VECTOR",
+                          "name": "path",
+                          "x": 3.33,
+                          "y": 1.67,
+                          "width": 13.340000000000002,
+                          "height": 16.659999999999997,
+                          "strokes": [
+                            {
+                              "type": "SOLID",
+                              "visible": true,
+                              "opacity": 1,
+                              "blendMode": "NORMAL",
+                              "color": {
+                                "r": 0.6745098039215687,
+                                "g": 0.615686274509804,
+                                "b": 1
+                              },
+                              "boundVariables": {}
+                            }
+                          ]
+                        },
+                        {
+                          "id": "835188668:4400",
+                          "type": "VECTOR",
+                          "name": "path",
+                          "x": 3.334671863406593,
+                          "y": 1.67,
+                          "width": 13.335328136593409,
+                          "height": 16.665160030897802,
+                          "strokes": [
+                            {
+                              "type": "SOLID",
+                              "visible": true,
+                              "opacity": 1,
+                              "blendMode": "NORMAL",
+                              "color": {
+                                "r": 0.6745098039215687,
+                                "g": 0.615686274509804,
+                                "b": 1
+                              },
+                              "boundVariables": {}
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "835188668:4401",
+                  "type": "FRAME",
+                  "name": "Contexto",
+                  "x": 54,
+                  "y": 0,
+                  "width": 220,
+                  "height": 48,
+                  "layoutMode": "VERTICAL",
+                  "itemSpacing": 5,
+                  "children": [
+                    {
+                      "id": "835188668:4402",
+                      "type": "TEXT",
+                      "name": "Personalizar formato",
+                      "x": 0,
+                      "y": 0,
+                      "width": 220,
+                      "height": 27,
+                      "fills": [
+                        {
+                          "type": "SOLID",
+                          "visible": true,
+                          "opacity": 1,
+                          "blendMode": "NORMAL",
+                          "color": {
+                            "r": 0.9607843137254902,
+                            "g": 0.9647058823529412,
+                            "b": 0.9882352941176471
+                          },
+                          "boundVariables": {}
+                        }
+                      ],
+                      "characters": "Personalizar formato",
+                      "fontFamily": "Inter",
+                      "fontSize": 22,
+                      "fontWeight": 650,
+                      "italic": false,
+                      "textAlignHorizontal": "LEFT",
+                      "textAlignVertical": "TOP",
+                      "textAutoResize": "WIDTH_AND_HEIGHT"
+                    },
+                    {
+                      "id": "835188668:4403",
+                      "type": "TEXT",
+                      "name": "Cópia de Fábrica Esteira Inclinada",
+                      "x": 0,
+                      "y": 32,
+                      "width": 209,
+                      "height": 16,
+                      "fills": [
+                        {
+                          "type": "SOLID",
+                          "visible": true,
+                          "opacity": 1,
+                          "blendMode": "NORMAL",
+                          "color": {
+                            "r": 0.6705882352941176,
+                            "g": 0.6980392156862745,
+                            "b": 0.7725490196078432
+                          },
+                          "boundVariables": {}
+                        }
+                      ],
+                      "characters": "Cópia de Fábrica Esteira Inclinada",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": 400,
+                      "italic": false,
+                      "textAlignHorizontal": "LEFT",
+                      "textAlignVertical": "TOP",
+                      "textAutoResize": "WIDTH_AND_HEIGHT"
+                    }
+                  ]
+                },
+                {
+                  "id": "835188668:4404",
+                  "type": "FRAME",
+                  "name": "Espaço",
+                  "x": 288,
+                  "y": 23.5,
+                  "width": 526,
+                  "height": 1
+                },
+                {
+                  "id": "835188668:4405",
+                  "type": "FRAME",
+                  "name": "Estado · Alterações não salvas",
+                  "x": 828,
+                  "y": 12,
+                  "width": 158,
+                  "height": 24,
+                  "fills": [
+                    {
+                      "type": "SOLID",
+                      "visible": true,
+                      "opacity": 1,
+                      "blendMode": "NORMAL",
+                      "color": {
+                        "r": 0.20784313725490197,
+                        "g": 0.16470588235294117,
+                        "b": 0.10588235294117647
+                      },
+                      "boundVariables": {}
+                    }
+                  ],
+                  "cornerRadius": 7,
+                  "layoutMode": "HORIZONTAL",
+                  "itemSpacing": 6,
+                  "children": [
+                    {
+                      "id": "835188668:4406",
+                      "type": "FRAME",
+                      "name": "Estado",
+                      "x": 9,
+                      "y": 9,
+                      "width": 6,
+                      "height": 6,
+                      "fills": [
+                        {
+                          "type": "SOLID",
+                          "visible": true,
+                          "opacity": 1,
+                          "blendMode": "NORMAL",
+                          "color": {
+                            "r": 1,
+                            "g": 0.796078431372549,
+                            "b": 0.4392156862745098
+                          },
+                          "boundVariables": {}
+                        }
+                      ],
+                      "cornerRadius": 50
+                    },
+                    {
+                      "id": "835188668:4407",
+                      "type": "TEXT",
+                      "name": "Alterações não salvas",
+                      "x": 21,
+                      "y": 4.5,
+                      "width": 128,
+                      "height": 15,
+                      "fills": [
+                        {
+                          "type": "SOLID",
+                          "visible": true,
+                          "opacity": 1,
+                          "blendMode": "NORMAL",
+                          "color": {
+                            "r": 1,
+                            "g": 0.796078431372549,
+                            "b": 0.4392156862745098
+                          },
+                          "boundVariables": {}
+                        }
+                      ],
+                      "characters": "Alterações não salvas",
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": 550,
+                      "italic": false,
+                      "textAlignHorizontal": "LEFT",
+                      "textAlignVertical": "TOP",
+                      "textAutoResize": "WIDTH_AND_HEIGHT"
+                    }
+                  ]
+                },
+                {
+                  "id": "835188668:4408",
+                  "type": "FRAME",
+                  "name": "Ação · x",
+                  "x": 1000,
+                  "y": 9,
+                  "width": 28,
+                  "height": 30,
+                  "layoutMode": "HORIZONTAL",
+                  "itemSpacing": 0,
+                  "children": [
+                    {
+                      "id": "835188668:4409",
+                      "type": "FRAME",
+                      "name": "x",
+                      "x": 5.5,
+                      "y": 6.5,
+                      "width": 17,
+                      "height": 17,
+                      "children": [
+                        {
+                          "id": "835188668:4410",
+                          "type": "VECTOR",
+                          "name": "path",
+                          "x": 4.25,
+                          "y": 4.25,
+                          "width": 8.5,
+                          "height": 8.5,
+                          "strokes": [
+                            {
+                              "type": "SOLID",
+                              "visible": true,
+                              "opacity": 1,
+                              "blendMode": "NORMAL",
+                              "color": {
+                                "r": 0.6705882352941176,
+                                "g": 0.6980392156862745,
+                                "b": 0.7725490196078432
+                              },
+                              "boundVariables": {}
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "835188668:4411",
+              "type": "FRAME",
+              "name": "Separador",
+              "x": 26,
+              "y": 91,
+              "width": 1028,
+              "height": 1,
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "visible": true,
+                  "opacity": 1,
+                  "blendMode": "NORMAL",
+                  "color": {
+                    "r": 0.1607843137254902,
+                    "g": 0.17647058823529413,
+                    "b": 0.23137254901960785
+                  },
+                  "boundVariables": {}
+                }
+              ]
+            },
+            {
+              "id": "835188668:4412",
+              "type": "FRAME",
+              "name": "Edição",
+              "x": 26,
+              "y": 112,
+              "width": 1028,
+              "height": 684,
+              "layoutMode": "HORIZONTAL",
+              "itemSpacing": 20,
+              "children": [
+                {
+                  "id": "835188668:4413",
+                  "type": "FRAME",
+                  "name": "Fonte",
+                  "x": 0,
+                  "y": 0,
+                  "width": 682,
+                  "height": 684,
+                  "layoutMode": "VERTICAL",
+                  "itemSpacing": 14,
+                  "children": [
+                    {
+                      "id": "835188668:4414",
+                      "type": "FRAME",
+                      "name": "Campo · Identificador da cópia",
+                      "x": 0,
+                      "y": 0,
+                      "width": 682,
+                      "height": 64,
+                      "layoutMode": "VERTICAL",
+                      "itemSpacing": 8,
+                      "children": [
+                        {
+                          "id": "835188668:4415",
+                          "type": "TEXT",
+                          "name": "Identificador da cópia",
+                          "x": 0,
+                          "y": 0,
+                          "width": 136,
+                          "height": 16,
+                          "fills": [
+                            {
+                              "type": "SOLID",
+                              "visible": true,
+                              "opacity": 1,
+                              "blendMode": "NORMAL",
+                              "color": {
+                                "r": 0.7843137254901961,
+                                "g": 0.803921568627451,
+                                "b": 0.8666666666666667
+                              },
+                              "boundVariables": {}
+                            }
+                          ],
+                          "characters": "Identificador da cópia",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": 500,
+                          "italic": false,
+                          "textAlignHorizontal": "LEFT",
+                          "textAlignVertical": "TOP",
+                          "textAutoResize": "WIDTH_AND_HEIGHT"
+                        },
+                        {
+                          "id": "835188668:4416",
+                          "type": "FRAME",
+                          "name": "Valor",
+                          "x": 0,
+                          "y": 24,
+                          "width": 682,
+                          "height": 40,
+                          "fills": [
+                            {
+                              "type": "SOLID",
+                              "visible": true,
+                              "opacity": 1,
+                              "blendMode": "NORMAL",
+                              "color": {
+                                "r": 0.054901960784313725,
+                                "g": 0.06274509803921569,
+                                "b": 0.09411764705882353
+                              },
+                              "boundVariables": {}
+                            }
+                          ],
+                          "strokes": [
+                            {
+                              "type": "SOLID",
+                              "visible": true,
+                              "opacity": 1,
+                              "blendMode": "NORMAL",
+                              "color": {
+                                "r": 0.19607843137254902,
+                                "g": 0.21568627450980393,
+                                "b": 0.2823529411764706
+                              },
+                              "boundVariables": {}
+                            }
+                          ],
+                          "cornerRadius": 8,
+                          "layoutMode": "HORIZONTAL",
+                          "itemSpacing": 9,
+                          "children": [
+                            {
+                              "id": "835188668:4417",
+                              "type": "FRAME",
+                              "name": "file-text",
+                              "x": 12,
+                              "y": 12,
+                              "width": 16,
+                              "height": 16,
+                              "children": [
+                                {
+                                  "id": "835188668:4418",
+                                  "type": "VECTOR",
+                                  "name": "path",
+                                  "x": 2.67,
+                                  "y": 1.33,
+                                  "width": 10.66,
+                                  "height": 13.34,
+                                  "strokes": [
+                                    {
+                                      "type": "SOLID",
+                                      "visible": true,
+                                      "opacity": 1,
+                                      "blendMode": "NORMAL",
+                                      "color": {
+                                        "r": 0.5803921568627451,
+                                        "g": 0.611764705882353,
+                                        "b": 0.6980392156862745
+                                      },
+                                      "boundVariables": {}
+                                    }
+                                  ]
+                                },
+                                {
+                                  "id": "835188668:4419",
+                                  "type": "VECTOR",
+                                  "name": "path",
+                                  "x": 5.33,
+                                  "y": 1.33,
+                                  "width": 8,
+                                  "height": 10,
+                                  "strokes": [
+                                    {
+                                      "type": "SOLID",
+                                      "visible": true,
+                                      "opacity": 1,
+                                      "blendMode": "NORMAL",
+                                      "color": {
+                                        "r": 0.5803921568627451,
+                                        "g": 0.611764705882353,
+                                        "b": 0.6980392156862745
+                                      },
+                                      "boundVariables": {}
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "id": "835188668:4420",
+                              "type": "TEXT",
+                              "name": "esteira-inclinada-rapida",
+                              "x": 37,
+                              "y": 11.5,
+                              "width": 159,
+                              "height": 17,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.9607843137254902,
+                                    "g": 0.9647058823529412,
+                                    "b": 0.9882352941176471
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "characters": "esteira-inclinada-rapida",
+                              "fontFamily": "Inter",
+                              "fontSize": 14,
+                              "fontWeight": 400,
+                              "italic": false,
+                              "textAlignHorizontal": "LEFT",
+                              "textAlignVertical": "TOP",
+                              "textAutoResize": "WIDTH_AND_HEIGHT"
+                            },
+                            {
+                              "id": "835188668:4421",
+                              "type": "FRAME",
+                              "name": "Espaço",
+                              "x": 205,
+                              "y": 19.5,
+                              "width": 434,
+                              "height": 1
+                            },
+                            {
+                              "id": "835188668:4422",
+                              "type": "TEXT",
+                              "name": ".md",
+                              "x": 648,
+                              "y": 12.5,
+                              "width": 22,
+                              "height": 15,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.5803921568627451,
+                                    "g": 0.611764705882353,
+                                    "b": 0.6980392156862745
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "characters": ".md",
+                              "fontFamily": "Inter",
+                              "fontSize": 12,
+                              "fontWeight": 400,
+                              "italic": false,
+                              "textAlignHorizontal": "LEFT",
+                              "textAlignVertical": "TOP",
+                              "textAutoResize": "WIDTH_AND_HEIGHT"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "835188668:4423",
+                      "type": "FRAME",
+                      "name": "Documento Markdown",
+                      "x": 0,
+                      "y": 78,
+                      "width": 682,
+                      "height": 606,
+                      "fills": [
+                        {
+                          "type": "SOLID",
+                          "visible": true,
+                          "opacity": 1,
+                          "blendMode": "NORMAL",
+                          "color": {
+                            "r": 0.054901960784313725,
+                            "g": 0.06274509803921569,
+                            "b": 0.09411764705882353
+                          },
+                          "boundVariables": {}
+                        }
+                      ],
+                      "strokes": [
+                        {
+                          "type": "SOLID",
+                          "visible": true,
+                          "opacity": 1,
+                          "blendMode": "NORMAL",
+                          "color": {
+                            "r": 0.1607843137254902,
+                            "g": 0.17647058823529413,
+                            "b": 0.23137254901960785
+                          },
+                          "boundVariables": {}
+                        }
+                      ],
+                      "cornerRadius": 11,
+                      "layoutMode": "VERTICAL",
+                      "itemSpacing": 0,
+                      "children": [
+                        {
+                          "id": "835188668:4424",
+                          "type": "FRAME",
+                          "name": "Linha 1",
+                          "x": 0,
+                          "y": 16,
+                          "width": 682,
+                          "height": 26,
+                          "layoutMode": "HORIZONTAL",
+                          "itemSpacing": 17,
+                          "children": [
+                            {
+                              "id": "835188668:4425",
+                              "type": "TEXT",
+                              "name": "1",
+                              "x": 14,
+                              "y": 5.5,
+                              "width": 24,
+                              "height": 15,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.5019607843137255,
+                                    "g": 0.5372549019607843,
+                                    "b": 0.6235294117647059
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "characters": "1",
+                              "fontFamily": "Inter",
+                              "fontSize": 12,
+                              "fontWeight": 400,
+                              "italic": false,
+                              "textAlignHorizontal": "RIGHT",
+                              "textAlignVertical": "TOP",
+                              "textAutoResize": "HEIGHT"
+                            },
+                            {
+                              "id": "835188668:4426",
+                              "type": "TEXT",
+                              "name": "# Esteira Inclinada Rápida",
+                              "x": 55,
+                              "y": 4,
+                              "width": 219,
+                              "height": 18,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.6745098039215687,
+                                    "g": 0.615686274509804,
+                                    "b": 1
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "characters": "# Esteira Inclinada Rápida",
+                              "fontFamily": "Roboto Mono",
+                              "fontSize": 14,
+                              "fontWeight": 600,
+                              "italic": false,
+                              "textAlignHorizontal": "LEFT",
+                              "textAlignVertical": "TOP",
+                              "textAutoResize": "WIDTH_AND_HEIGHT"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "835188668:4427",
+                          "type": "FRAME",
+                          "name": "Linha 2",
+                          "x": 0,
+                          "y": 42,
+                          "width": 682,
+                          "height": 26,
+                          "layoutMode": "HORIZONTAL",
+                          "itemSpacing": 17,
+                          "children": [
+                            {
+                              "id": "835188668:4428",
+                              "type": "TEXT",
+                              "name": "2",
+                              "x": 14,
+                              "y": 5.5,
+                              "width": 24,
+                              "height": 15,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.5019607843137255,
+                                    "g": 0.5372549019607843,
+                                    "b": 0.6235294117647059
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "characters": "2",
+                              "fontFamily": "Inter",
+                              "fontSize": 12,
+                              "fontWeight": 400,
+                              "italic": false,
+                              "textAlignHorizontal": "RIGHT",
+                              "textAlignVertical": "TOP",
+                              "textAutoResize": "HEIGHT"
+                            },
+                            {
+                              "id": "835188668:4429",
+                              "type": "TEXT",
+                              "name": "Text",
+                              "x": 55,
+                              "y": 4,
+                              "width": 9,
+                              "height": 18,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.8745098039215686,
+                                    "g": 0.8862745098039215,
+                                    "b": 0.9294117647058824
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "characters": " ",
+                              "fontFamily": "Roboto Mono",
+                              "fontSize": 14,
+                              "fontWeight": 400,
+                              "italic": false,
+                              "textAlignHorizontal": "LEFT",
+                              "textAlignVertical": "TOP",
+                              "textAutoResize": "WIDTH_AND_HEIGHT"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "835188668:4430",
+                          "type": "FRAME",
+                          "name": "Linha 3",
+                          "x": 0,
+                          "y": 68,
+                          "width": 682,
+                          "height": 26,
+                          "layoutMode": "HORIZONTAL",
+                          "itemSpacing": 17,
+                          "children": [
+                            {
+                              "id": "835188668:4431",
+                              "type": "TEXT",
+                              "name": "3",
+                              "x": 14,
+                              "y": 5.5,
+                              "width": 24,
+                              "height": 15,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.5019607843137255,
+                                    "g": 0.5372549019607843,
+                                    "b": 0.6235294117647059
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "characters": "3",
+                              "fontFamily": "Inter",
+                              "fontSize": 12,
+                              "fontWeight": 400,
+                              "italic": false,
+                              "textAlignHorizontal": "RIGHT",
+                              "textAlignVertical": "TOP",
+                              "textAutoResize": "HEIGHT"
+                            },
+                            {
+                              "id": "835188668:4432",
+                              "type": "TEXT",
+                              "name": "## Objetivo",
+                              "x": 55,
+                              "y": 4,
+                              "width": 93,
+                              "height": 18,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.44313725490196076,
+                                    "g": 0.7843137254901961,
+                                    "b": 1
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "characters": "## Objetivo",
+                              "fontFamily": "Roboto Mono",
+                              "fontSize": 14,
+                              "fontWeight": 600,
+                              "italic": false,
+                              "textAlignHorizontal": "LEFT",
+                              "textAlignVertical": "TOP",
+                              "textAutoResize": "WIDTH_AND_HEIGHT"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "835188668:4433",
+                          "type": "FRAME",
+                          "name": "Linha 4",
+                          "x": 0,
+                          "y": 94,
+                          "width": 682,
+                          "height": 26,
+                          "layoutMode": "HORIZONTAL",
+                          "itemSpacing": 17,
+                          "children": [
+                            {
+                              "id": "835188668:4434",
+                              "type": "TEXT",
+                              "name": "4",
+                              "x": 14,
+                              "y": 5.5,
+                              "width": 24,
+                              "height": 15,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.5019607843137255,
+                                    "g": 0.5372549019607843,
+                                    "b": 0.6235294117647059
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "characters": "4",
+                              "fontFamily": "Inter",
+                              "fontSize": 12,
+                              "fontWeight": 400,
+                              "italic": false,
+                              "textAlignHorizontal": "RIGHT",
+                              "textAlignVertical": "TOP",
+                              "textAutoResize": "HEIGHT"
+                            },
+                            {
+                              "id": "835188668:4435",
+                              "type": "TEXT",
+                              "name": "Mostrar o produto em movimento no gancho e destacar",
+                              "x": 55,
+                              "y": 4,
+                              "width": 429,
+                              "height": 18,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.8745098039215686,
+                                    "g": 0.8862745098039215,
+                                    "b": 0.9294117647058824
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "characters": "Mostrar o produto em movimento no gancho e destacar",
+                              "fontFamily": "Roboto Mono",
+                              "fontSize": 14,
+                              "fontWeight": 400,
+                              "italic": false,
+                              "textAlignHorizontal": "LEFT",
+                              "textAlignVertical": "TOP",
+                              "textAutoResize": "WIDTH_AND_HEIGHT"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "835188668:4436",
+                          "type": "FRAME",
+                          "name": "Linha 5",
+                          "x": 0,
+                          "y": 120,
+                          "width": 682,
+                          "height": 26,
+                          "layoutMode": "HORIZONTAL",
+                          "itemSpacing": 17,
+                          "children": [
+                            {
+                              "id": "835188668:4437",
+                              "type": "TEXT",
+                              "name": "5",
+                              "x": 14,
+                              "y": 5.5,
+                              "width": 24,
+                              "height": 15,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.5019607843137255,
+                                    "g": 0.5372549019607843,
+                                    "b": 0.6235294117647059
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "characters": "5",
+                              "fontFamily": "Inter",
+                              "fontSize": 12,
+                              "fontWeight": 400,
+                              "italic": false,
+                              "textAlignHorizontal": "RIGHT",
+                              "textAlignVertical": "TOP",
+                              "textAutoResize": "HEIGHT"
+                            },
+                            {
+                              "id": "835188668:4438",
+                              "type": "TEXT",
+                              "name": "seu uso na bancada durante a demonstração.",
+                              "x": 55,
+                              "y": 4,
+                              "width": 353,
+                              "height": 18,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.8745098039215686,
+                                    "g": 0.8862745098039215,
+                                    "b": 0.9294117647058824
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "characters": "seu uso na bancada durante a demonstração.",
+                              "fontFamily": "Roboto Mono",
+                              "fontSize": 14,
+                              "fontWeight": 400,
+                              "italic": false,
+                              "textAlignHorizontal": "LEFT",
+                              "textAlignVertical": "TOP",
+                              "textAutoResize": "WIDTH_AND_HEIGHT"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "835188668:4439",
+                          "type": "FRAME",
+                          "name": "Linha 6",
+                          "x": 0,
+                          "y": 146,
+                          "width": 682,
+                          "height": 26,
+                          "layoutMode": "HORIZONTAL",
+                          "itemSpacing": 17,
+                          "children": [
+                            {
+                              "id": "835188668:4440",
+                              "type": "TEXT",
+                              "name": "6",
+                              "x": 14,
+                              "y": 5.5,
+                              "width": 24,
+                              "height": 15,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.5019607843137255,
+                                    "g": 0.5372549019607843,
+                                    "b": 0.6235294117647059
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "characters": "6",
+                              "fontFamily": "Inter",
+                              "fontSize": 12,
+                              "fontWeight": 400,
+                              "italic": false,
+                              "textAlignHorizontal": "RIGHT",
+                              "textAlignVertical": "TOP",
+                              "textAutoResize": "HEIGHT"
+                            },
+                            {
+                              "id": "835188668:4441",
+                              "type": "TEXT",
+                              "name": "Text",
+                              "x": 55,
+                              "y": 4,
+                              "width": 9,
+                              "height": 18,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.8745098039215686,
+                                    "g": 0.8862745098039215,
+                                    "b": 0.9294117647058824
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "characters": " ",
+                              "fontFamily": "Roboto Mono",
+                              "fontSize": 14,
+                              "fontWeight": 400,
+                              "italic": false,
+                              "textAlignHorizontal": "LEFT",
+                              "textAlignVertical": "TOP",
+                              "textAutoResize": "WIDTH_AND_HEIGHT"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "835188668:4442",
+                          "type": "FRAME",
+                          "name": "Linha 7",
+                          "x": 0,
+                          "y": 172,
+                          "width": 682,
+                          "height": 26,
+                          "fills": [
+                            {
+                              "type": "SOLID",
+                              "visible": true,
+                              "opacity": 1,
+                              "blendMode": "NORMAL",
+                              "color": {
+                                "r": 0.12156862745098039,
+                                "g": 0.11372549019607843,
+                                "b": 0.20392156862745098
+                              },
+                              "boundVariables": {}
+                            }
+                          ],
+                          "layoutMode": "HORIZONTAL",
+                          "itemSpacing": 17,
+                          "children": [
+                            {
+                              "id": "835188668:4443",
+                              "type": "TEXT",
+                              "name": "7",
+                              "x": 14,
+                              "y": 5.5,
+                              "width": 24,
+                              "height": 15,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.6745098039215687,
+                                    "g": 0.615686274509804,
+                                    "b": 1
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "characters": "7",
+                              "fontFamily": "Inter",
+                              "fontSize": 12,
+                              "fontWeight": 400,
+                              "italic": false,
+                              "textAlignHorizontal": "RIGHT",
+                              "textAlignVertical": "TOP",
+                              "textAutoResize": "HEIGHT"
+                            },
+                            {
+                              "id": "835188668:4444",
+                              "type": "TEXT",
+                              "name": "## Gancho",
+                              "x": 55,
+                              "y": 4,
+                              "width": 76,
+                              "height": 18,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.44313725490196076,
+                                    "g": 0.7843137254901961,
+                                    "b": 1
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "characters": "## Gancho",
+                              "fontFamily": "Roboto Mono",
+                              "fontSize": 14,
+                              "fontWeight": 600,
+                              "italic": false,
+                              "textAlignHorizontal": "LEFT",
+                              "textAlignVertical": "TOP",
+                              "textAutoResize": "WIDTH_AND_HEIGHT"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "835188668:4445",
+                          "type": "FRAME",
+                          "name": "Linha 8",
+                          "x": 0,
+                          "y": 198,
+                          "width": 682,
+                          "height": 26,
+                          "layoutMode": "HORIZONTAL",
+                          "itemSpacing": 17,
+                          "children": [
+                            {
+                              "id": "835188668:4446",
+                              "type": "TEXT",
+                              "name": "8",
+                              "x": 14,
+                              "y": 5.5,
+                              "width": 24,
+                              "height": 15,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.5019607843137255,
+                                    "g": 0.5372549019607843,
+                                    "b": 0.6235294117647059
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "characters": "8",
+                              "fontFamily": "Inter",
+                              "fontSize": 12,
+                              "fontWeight": 400,
+                              "italic": false,
+                              "textAlignHorizontal": "RIGHT",
+                              "textAlignVertical": "TOP",
+                              "textAutoResize": "HEIGHT"
+                            },
+                            {
+                              "id": "835188668:4447",
+                              "type": "TEXT",
+                              "name": "Use uma esteira inclinada no centro do quadro. A equipe",
+                              "x": 55,
+                              "y": 4,
+                              "width": 463,
+                              "height": 18,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.8745098039215686,
+                                    "g": 0.8862745098039215,
+                                    "b": 0.9294117647058824
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "characters": "Use uma esteira inclinada no centro do quadro. A equipe",
+                              "fontFamily": "Roboto Mono",
+                              "fontSize": 14,
+                              "fontWeight": 400,
+                              "italic": false,
+                              "textAlignHorizontal": "LEFT",
+                              "textAlignVertical": "TOP",
+                              "textAutoResize": "WIDTH_AND_HEIGHT"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "835188668:4448",
+                          "type": "FRAME",
+                          "name": "Linha 9",
+                          "x": 0,
+                          "y": 224,
+                          "width": 682,
+                          "height": 26,
+                          "layoutMode": "HORIZONTAL",
+                          "itemSpacing": 17,
+                          "children": [
+                            {
+                              "id": "835188668:4449",
+                              "type": "TEXT",
+                              "name": "9",
+                              "x": 14,
+                              "y": 5.5,
+                              "width": 24,
+                              "height": 15,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.5019607843137255,
+                                    "g": 0.5372549019607843,
+                                    "b": 0.6235294117647059
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "characters": "9",
+                              "fontFamily": "Inter",
+                              "fontSize": 12,
+                              "fontWeight": 400,
+                              "italic": false,
+                              "textAlignHorizontal": "RIGHT",
+                              "textAlignVertical": "TOP",
+                              "textAutoResize": "HEIGHT"
+                            },
+                            {
+                              "id": "835188668:4450",
+                              "type": "TEXT",
+                              "name": "acompanha os produtos até a saída inferior. Mantenha",
+                              "x": 55,
+                              "y": 4,
+                              "width": 437,
+                              "height": 18,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.8745098039215686,
+                                    "g": 0.8862745098039215,
+                                    "b": 0.9294117647058824
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "characters": "acompanha os produtos até a saída inferior. Mantenha",
+                              "fontFamily": "Roboto Mono",
+                              "fontSize": 14,
+                              "fontWeight": 400,
+                              "italic": false,
+                              "textAlignHorizontal": "LEFT",
+                              "textAlignVertical": "TOP",
+                              "textAutoResize": "WIDTH_AND_HEIGHT"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "835188668:4451",
+                          "type": "FRAME",
+                          "name": "Linha 10",
+                          "x": 0,
+                          "y": 250,
+                          "width": 682,
+                          "height": 26,
+                          "layoutMode": "HORIZONTAL",
+                          "itemSpacing": 17,
+                          "children": [
+                            {
+                              "id": "835188668:4452",
+                              "type": "TEXT",
+                              "name": "10",
+                              "x": 14,
+                              "y": 5.5,
+                              "width": 24,
+                              "height": 15,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.5019607843137255,
+                                    "g": 0.5372549019607843,
+                                    "b": 0.6235294117647059
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "characters": "10",
+                              "fontFamily": "Inter",
+                              "fontSize": 12,
+                              "fontWeight": 400,
+                              "italic": false,
+                              "textAlignHorizontal": "RIGHT",
+                              "textAlignVertical": "TOP",
+                              "textAutoResize": "HEIGHT"
+                            },
+                            {
+                              "id": "835188668:4453",
+                              "type": "TEXT",
+                              "name": "a câmera frontal e o recipiente transparente visível.",
+                              "x": 55,
+                              "y": 4,
+                              "width": 446,
+                              "height": 18,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.8745098039215686,
+                                    "g": 0.8862745098039215,
+                                    "b": 0.9294117647058824
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "characters": "a câmera frontal e o recipiente transparente visível.",
+                              "fontFamily": "Roboto Mono",
+                              "fontSize": 14,
+                              "fontWeight": 400,
+                              "italic": false,
+                              "textAlignHorizontal": "LEFT",
+                              "textAlignVertical": "TOP",
+                              "textAutoResize": "WIDTH_AND_HEIGHT"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "835188668:4454",
+                          "type": "FRAME",
+                          "name": "Linha 11",
+                          "x": 0,
+                          "y": 276,
+                          "width": 682,
+                          "height": 26,
+                          "layoutMode": "HORIZONTAL",
+                          "itemSpacing": 17,
+                          "children": [
+                            {
+                              "id": "835188668:4455",
+                              "type": "TEXT",
+                              "name": "11",
+                              "x": 14,
+                              "y": 5.5,
+                              "width": 24,
+                              "height": 15,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.5019607843137255,
+                                    "g": 0.5372549019607843,
+                                    "b": 0.6235294117647059
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "characters": "11",
+                              "fontFamily": "Inter",
+                              "fontSize": 12,
+                              "fontWeight": 400,
+                              "italic": false,
+                              "textAlignHorizontal": "RIGHT",
+                              "textAlignVertical": "TOP",
+                              "textAutoResize": "HEIGHT"
+                            },
+                            {
+                              "id": "835188668:4456",
+                              "type": "TEXT",
+                              "name": "Text",
+                              "x": 55,
+                              "y": 4,
+                              "width": 9,
+                              "height": 18,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.8745098039215686,
+                                    "g": 0.8862745098039215,
+                                    "b": 0.9294117647058824
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "characters": " ",
+                              "fontFamily": "Roboto Mono",
+                              "fontSize": 14,
+                              "fontWeight": 400,
+                              "italic": false,
+                              "textAlignHorizontal": "LEFT",
+                              "textAlignVertical": "TOP",
+                              "textAutoResize": "WIDTH_AND_HEIGHT"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "835188668:4457",
+                          "type": "FRAME",
+                          "name": "Linha 12",
+                          "x": 0,
+                          "y": 302,
+                          "width": 682,
+                          "height": 26,
+                          "layoutMode": "HORIZONTAL",
+                          "itemSpacing": 17,
+                          "children": [
+                            {
+                              "id": "835188668:4458",
+                              "type": "TEXT",
+                              "name": "12",
+                              "x": 14,
+                              "y": 5.5,
+                              "width": 24,
+                              "height": 15,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.5019607843137255,
+                                    "g": 0.5372549019607843,
+                                    "b": 0.6235294117647059
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "characters": "12",
+                              "fontFamily": "Inter",
+                              "fontSize": 12,
+                              "fontWeight": 400,
+                              "italic": false,
+                              "textAlignHorizontal": "RIGHT",
+                              "textAlignVertical": "TOP",
+                              "textAutoResize": "HEIGHT"
+                            },
+                            {
+                              "id": "835188668:4459",
+                              "type": "TEXT",
+                              "name": "## Corpo",
+                              "x": 55,
+                              "y": 4,
+                              "width": 68,
+                              "height": 18,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.44313725490196076,
+                                    "g": 0.7843137254901961,
+                                    "b": 1
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "characters": "## Corpo",
+                              "fontFamily": "Roboto Mono",
+                              "fontSize": 14,
+                              "fontWeight": 600,
+                              "italic": false,
+                              "textAlignHorizontal": "LEFT",
+                              "textAlignVertical": "TOP",
+                              "textAutoResize": "WIDTH_AND_HEIGHT"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "835188668:4460",
+                          "type": "FRAME",
+                          "name": "Linha 13",
+                          "x": 0,
+                          "y": 328,
+                          "width": 682,
+                          "height": 26,
+                          "layoutMode": "HORIZONTAL",
+                          "itemSpacing": 17,
+                          "children": [
+                            {
+                              "id": "835188668:4461",
+                              "type": "TEXT",
+                              "name": "13",
+                              "x": 14,
+                              "y": 5.5,
+                              "width": 24,
+                              "height": 15,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.5019607843137255,
+                                    "g": 0.5372549019607843,
+                                    "b": 0.6235294117647059
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "characters": "13",
+                              "fontFamily": "Inter",
+                              "fontSize": 12,
+                              "fontWeight": 400,
+                              "italic": false,
+                              "textAlignHorizontal": "RIGHT",
+                              "textAlignVertical": "TOP",
+                              "textAutoResize": "HEIGHT"
+                            },
+                            {
+                              "id": "835188668:4462",
+                              "type": "TEXT",
+                              "name": "A apresentadora demonstra o produto na bancada.",
+                              "x": 55,
+                              "y": 4,
+                              "width": 395,
+                              "height": 18,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.8745098039215686,
+                                    "g": 0.8862745098039215,
+                                    "b": 0.9294117647058824
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "characters": "A apresentadora demonstra o produto na bancada.",
+                              "fontFamily": "Roboto Mono",
+                              "fontSize": 14,
+                              "fontWeight": 400,
+                              "italic": false,
+                              "textAlignHorizontal": "LEFT",
+                              "textAlignVertical": "TOP",
+                              "textAutoResize": "WIDTH_AND_HEIGHT"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "835188668:4463",
+                          "type": "FRAME",
+                          "name": "Linha 14",
+                          "x": 0,
+                          "y": 354,
+                          "width": 682,
+                          "height": 26,
+                          "layoutMode": "HORIZONTAL",
+                          "itemSpacing": 17,
+                          "children": [
+                            {
+                              "id": "835188668:4464",
+                              "type": "TEXT",
+                              "name": "14",
+                              "x": 14,
+                              "y": 5.5,
+                              "width": 24,
+                              "height": 15,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.5019607843137255,
+                                    "g": 0.5372549019607843,
+                                    "b": 0.6235294117647059
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "characters": "14",
+                              "fontFamily": "Inter",
+                              "fontSize": 12,
+                              "fontWeight": 400,
+                              "italic": false,
+                              "textAlignHorizontal": "RIGHT",
+                              "textAlignVertical": "TOP",
+                              "textAutoResize": "HEIGHT"
+                            },
+                            {
+                              "id": "835188668:4465",
+                              "type": "TEXT",
+                              "name": "Use uma frase curta para explicar o benefício principal.",
+                              "x": 55,
+                              "y": 4,
+                              "width": 471,
+                              "height": 18,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.8745098039215686,
+                                    "g": 0.8862745098039215,
+                                    "b": 0.9294117647058824
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "characters": "Use uma frase curta para explicar o benefício principal.",
+                              "fontFamily": "Roboto Mono",
+                              "fontSize": 14,
+                              "fontWeight": 400,
+                              "italic": false,
+                              "textAlignHorizontal": "LEFT",
+                              "textAlignVertical": "TOP",
+                              "textAutoResize": "WIDTH_AND_HEIGHT"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "835188668:4466",
+                          "type": "FRAME",
+                          "name": "Linha 15",
+                          "x": 0,
+                          "y": 380,
+                          "width": 682,
+                          "height": 26,
+                          "layoutMode": "HORIZONTAL",
+                          "itemSpacing": 17,
+                          "children": [
+                            {
+                              "id": "835188668:4467",
+                              "type": "TEXT",
+                              "name": "15",
+                              "x": 14,
+                              "y": 5.5,
+                              "width": 24,
+                              "height": 15,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.5019607843137255,
+                                    "g": 0.5372549019607843,
+                                    "b": 0.6235294117647059
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "characters": "15",
+                              "fontFamily": "Inter",
+                              "fontSize": 12,
+                              "fontWeight": 400,
+                              "italic": false,
+                              "textAlignHorizontal": "RIGHT",
+                              "textAlignVertical": "TOP",
+                              "textAutoResize": "HEIGHT"
+                            },
+                            {
+                              "id": "835188668:4468",
+                              "type": "TEXT",
+                              "name": "Text",
+                              "x": 55,
+                              "y": 4,
+                              "width": 9,
+                              "height": 18,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.8745098039215686,
+                                    "g": 0.8862745098039215,
+                                    "b": 0.9294117647058824
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "characters": " ",
+                              "fontFamily": "Roboto Mono",
+                              "fontSize": 14,
+                              "fontWeight": 400,
+                              "italic": false,
+                              "textAlignHorizontal": "LEFT",
+                              "textAlignVertical": "TOP",
+                              "textAutoResize": "WIDTH_AND_HEIGHT"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "835188668:4469",
+                          "type": "FRAME",
+                          "name": "Linha 16",
+                          "x": 0,
+                          "y": 406,
+                          "width": 682,
+                          "height": 26,
+                          "layoutMode": "HORIZONTAL",
+                          "itemSpacing": 17,
+                          "children": [
+                            {
+                              "id": "835188668:4470",
+                              "type": "TEXT",
+                              "name": "16",
+                              "x": 14,
+                              "y": 5.5,
+                              "width": 24,
+                              "height": 15,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.5019607843137255,
+                                    "g": 0.5372549019607843,
+                                    "b": 0.6235294117647059
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "characters": "16",
+                              "fontFamily": "Inter",
+                              "fontSize": 12,
+                              "fontWeight": 400,
+                              "italic": false,
+                              "textAlignHorizontal": "RIGHT",
+                              "textAlignVertical": "TOP",
+                              "textAutoResize": "HEIGHT"
+                            },
+                            {
+                              "id": "835188668:4471",
+                              "type": "TEXT",
+                              "name": "## CTA",
+                              "x": 55,
+                              "y": 4,
+                              "width": 51,
+                              "height": 18,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.44313725490196076,
+                                    "g": 0.7843137254901961,
+                                    "b": 1
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "characters": "## CTA",
+                              "fontFamily": "Roboto Mono",
+                              "fontSize": 14,
+                              "fontWeight": 600,
+                              "italic": false,
+                              "textAlignHorizontal": "LEFT",
+                              "textAlignVertical": "TOP",
+                              "textAutoResize": "WIDTH_AND_HEIGHT"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "835188668:4472",
+                          "type": "FRAME",
+                          "name": "Linha 17",
+                          "x": 0,
+                          "y": 432,
+                          "width": 682,
+                          "height": 26,
+                          "layoutMode": "HORIZONTAL",
+                          "itemSpacing": 17,
+                          "children": [
+                            {
+                              "id": "835188668:4473",
+                              "type": "TEXT",
+                              "name": "17",
+                              "x": 14,
+                              "y": 5.5,
+                              "width": 24,
+                              "height": 15,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.5019607843137255,
+                                    "g": 0.5372549019607843,
+                                    "b": 0.6235294117647059
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "characters": "17",
+                              "fontFamily": "Inter",
+                              "fontSize": 12,
+                              "fontWeight": 400,
+                              "italic": false,
+                              "textAlignHorizontal": "RIGHT",
+                              "textAlignVertical": "TOP",
+                              "textAutoResize": "HEIGHT"
+                            },
+                            {
+                              "id": "835188668:4474",
+                              "type": "TEXT",
+                              "name": "Reutilize a imagem do corpo. A apresentadora mantém",
+                              "x": 55,
+                              "y": 4,
+                              "width": 429,
+                              "height": 18,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.8745098039215686,
+                                    "g": 0.8862745098039215,
+                                    "b": 0.9294117647058824
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "characters": "Reutilize a imagem do corpo. A apresentadora mantém",
+                              "fontFamily": "Roboto Mono",
+                              "fontSize": 14,
+                              "fontWeight": 400,
+                              "italic": false,
+                              "textAlignHorizontal": "LEFT",
+                              "textAlignVertical": "TOP",
+                              "textAutoResize": "WIDTH_AND_HEIGHT"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "835188668:4475",
+                          "type": "FRAME",
+                          "name": "Linha 18",
+                          "x": 0,
+                          "y": 458,
+                          "width": 682,
+                          "height": 26,
+                          "layoutMode": "HORIZONTAL",
+                          "itemSpacing": 17,
+                          "children": [
+                            {
+                              "id": "835188668:4476",
+                              "type": "TEXT",
+                              "name": "18",
+                              "x": 14,
+                              "y": 5.5,
+                              "width": 24,
+                              "height": 15,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.5019607843137255,
+                                    "g": 0.5372549019607843,
+                                    "b": 0.6235294117647059
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "characters": "18",
+                              "fontFamily": "Inter",
+                              "fontSize": 12,
+                              "fontWeight": 400,
+                              "italic": false,
+                              "textAlignHorizontal": "RIGHT",
+                              "textAlignVertical": "TOP",
+                              "textAutoResize": "HEIGHT"
+                            },
+                            {
+                              "id": "835188668:4477",
+                              "type": "TEXT",
+                              "name": "o produto visível e convida a conferir a oferta.",
+                              "x": 55,
+                              "y": 4,
+                              "width": 404,
+                              "height": 18,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.8745098039215686,
+                                    "g": 0.8862745098039215,
+                                    "b": 0.9294117647058824
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "characters": "o produto visível e convida a conferir a oferta.",
+                              "fontFamily": "Roboto Mono",
+                              "fontSize": 14,
+                              "fontWeight": 400,
+                              "italic": false,
+                              "textAlignHorizontal": "LEFT",
+                              "textAlignVertical": "TOP",
+                              "textAutoResize": "WIDTH_AND_HEIGHT"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "835188668:4478",
+                          "type": "FRAME",
+                          "name": "Espaço",
+                          "x": 0,
+                          "y": 484,
+                          "width": 1,
+                          "height": 91
+                        },
+                        {
+                          "id": "835188668:4479",
+                          "type": "FRAME",
+                          "name": "Rodapé do editor",
+                          "x": 0,
+                          "y": 575,
+                          "width": 682,
+                          "height": 15,
+                          "layoutMode": "HORIZONTAL",
+                          "itemSpacing": 14,
+                          "children": [
+                            {
+                              "id": "835188668:4480",
+                              "type": "TEXT",
+                              "name": "Markdown",
+                              "x": 18,
+                              "y": 0,
+                              "width": 60,
+                              "height": 15,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.6705882352941176,
+                                    "g": 0.6980392156862745,
+                                    "b": 0.7725490196078432
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "characters": "Markdown",
+                              "fontFamily": "Inter",
+                              "fontSize": 12,
+                              "fontWeight": 400,
+                              "italic": false,
+                              "textAlignHorizontal": "LEFT",
+                              "textAlignVertical": "TOP",
+                              "textAutoResize": "WIDTH_AND_HEIGHT"
+                            },
+                            {
+                              "id": "835188668:4481",
+                              "type": "FRAME",
+                              "name": "Espaço",
+                              "x": 92,
+                              "y": 7,
+                              "width": 458,
+                              "height": 1
+                            },
+                            {
+                              "id": "835188668:4482",
+                              "type": "TEXT",
+                              "name": "18 linhas",
+                              "x": 564,
+                              "y": 0,
+                              "width": 49,
+                              "height": 15,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.5803921568627451,
+                                    "g": 0.611764705882353,
+                                    "b": 0.6980392156862745
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "characters": "18 linhas",
+                              "fontFamily": "Inter",
+                              "fontSize": 12,
+                              "fontWeight": 400,
+                              "italic": false,
+                              "textAlignHorizontal": "LEFT",
+                              "textAlignVertical": "TOP",
+                              "textAutoResize": "WIDTH_AND_HEIGHT"
+                            },
+                            {
+                              "id": "835188668:4483",
+                              "type": "TEXT",
+                              "name": "UTF-8",
+                              "x": 627,
+                              "y": 0,
+                              "width": 37,
+                              "height": 15,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.5803921568627451,
+                                    "g": 0.611764705882353,
+                                    "b": 0.6980392156862745
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "characters": "UTF-8",
+                              "fontFamily": "Inter",
+                              "fontSize": 12,
+                              "fontWeight": 400,
+                              "italic": false,
+                              "textAlignHorizontal": "LEFT",
+                              "textAlignVertical": "TOP",
+                              "textAutoResize": "WIDTH_AND_HEIGHT"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "835188668:4484",
+                  "type": "FRAME",
+                  "name": "Prévia e seções",
+                  "x": 702,
+                  "y": 0,
+                  "width": 326,
+                  "height": 538,
+                  "layoutMode": "VERTICAL",
+                  "itemSpacing": 16,
+                  "children": [
+                    {
+                      "id": "835188668:4485",
+                      "type": "FRAME",
+                      "name": "Prévia",
+                      "x": 0,
+                      "y": 0,
+                      "width": 326,
+                      "height": 187,
+                      "fills": [
+                        {
+                          "type": "SOLID",
+                          "visible": true,
+                          "opacity": 1,
+                          "blendMode": "NORMAL",
+                          "color": {
+                            "r": 0.0784313725490196,
+                            "g": 0.09019607843137255,
+                            "b": 0.12549019607843137
+                          },
+                          "boundVariables": {}
+                        }
+                      ],
+                      "strokes": [
+                        {
+                          "type": "SOLID",
+                          "visible": true,
+                          "opacity": 1,
+                          "blendMode": "NORMAL",
+                          "color": {
+                            "r": 0.1607843137254902,
+                            "g": 0.17647058823529413,
+                            "b": 0.23137254901960785
+                          },
+                          "boundVariables": {}
+                        }
+                      ],
+                      "cornerRadius": 15,
+                      "layoutMode": "VERTICAL",
+                      "itemSpacing": 14,
+                      "children": [
+                        {
+                          "id": "835188668:4486",
+                          "type": "TEXT",
+                          "name": "NO CATÁLOGO",
+                          "x": 18,
+                          "y": 18,
+                          "width": 93,
+                          "height": 13,
+                          "fills": [
+                            {
+                              "type": "SOLID",
+                              "visible": true,
+                              "opacity": 1,
+                              "blendMode": "NORMAL",
+                              "color": {
+                                "r": 0.5803921568627451,
+                                "g": 0.611764705882353,
+                                "b": 0.6980392156862745
+                              },
+                              "boundVariables": {}
+                            }
+                          ],
+                          "characters": "NO CATÁLOGO",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": 650,
+                          "italic": false,
+                          "textAlignHorizontal": "LEFT",
+                          "textAlignVertical": "TOP",
+                          "textAutoResize": "WIDTH_AND_HEIGHT",
+                          "letterSpacing": {
+                            "value": 1.2,
+                            "unit": "PIXELS"
+                          }
+                        },
+                        {
+                          "id": "835188668:4487",
+                          "type": "FRAME",
+                          "name": "Nome",
+                          "x": 18,
+                          "y": 45,
+                          "width": 210,
+                          "height": 19,
+                          "layoutMode": "HORIZONTAL",
+                          "itemSpacing": 9,
+                          "children": [
+                            {
+                              "id": "835188668:4488",
+                              "type": "FRAME",
+                              "name": "file-pen",
+                              "x": 0,
+                              "y": 0.5,
+                              "width": 18,
+                              "height": 18,
+                              "children": [
+                                {
+                                  "id": "835188668:4489",
+                                  "type": "VECTOR",
+                                  "name": "path",
+                                  "x": 3,
+                                  "y": 1.5,
+                                  "width": 12,
+                                  "height": 15,
+                                  "strokes": [
+                                    {
+                                      "type": "SOLID",
+                                      "visible": true,
+                                      "opacity": 1,
+                                      "blendMode": "NORMAL",
+                                      "color": {
+                                        "r": 0.6745098039215687,
+                                        "g": 0.615686274509804,
+                                        "b": 1
+                                      },
+                                      "boundVariables": {}
+                                    }
+                                  ]
+                                },
+                                {
+                                  "id": "835188668:4490",
+                                  "type": "VECTOR",
+                                  "name": "path",
+                                  "x": 2.9989015612492493,
+                                  "y": 1.5,
+                                  "width": 12.00109843875075,
+                                  "height": 14.997142857142858,
+                                  "strokes": [
+                                    {
+                                      "type": "SOLID",
+                                      "visible": true,
+                                      "opacity": 1,
+                                      "blendMode": "NORMAL",
+                                      "color": {
+                                        "r": 0.6745098039215687,
+                                        "g": 0.615686274509804,
+                                        "b": 1
+                                      },
+                                      "boundVariables": {}
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "id": "835188668:4491",
+                              "type": "TEXT",
+                              "name": "Esteira Inclinada Rápida",
+                              "x": 27,
+                              "y": 0,
+                              "width": 183,
+                              "height": 19,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.9607843137254902,
+                                    "g": 0.9647058823529412,
+                                    "b": 0.9882352941176471
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "characters": "Esteira Inclinada Rápida",
+                              "fontFamily": "Inter",
+                              "fontSize": 16,
+                              "fontWeight": 600,
+                              "italic": false,
+                              "textAlignHorizontal": "LEFT",
+                              "textAlignVertical": "TOP",
+                              "textAutoResize": "WIDTH_AND_HEIGHT"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "835188668:4492",
+                          "type": "FRAME",
+                          "name": "Metadados",
+                          "x": 18,
+                          "y": 78,
+                          "width": 290,
+                          "height": 24,
+                          "layoutMode": "HORIZONTAL",
+                          "itemSpacing": 10,
+                          "children": [
+                            {
+                              "id": "835188668:4493",
+                              "type": "FRAME",
+                              "name": "Estado · Pessoal",
+                              "x": 0,
+                              "y": 0,
+                              "width": 64,
+                              "height": 24,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.15294117647058825,
+                                    "g": 0.13725490196078433,
+                                    "b": 0.2627450980392157
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "cornerRadius": 7,
+                              "layoutMode": "HORIZONTAL",
+                              "itemSpacing": 6,
+                              "children": [
+                                {
+                                  "id": "835188668:4494",
+                                  "type": "TEXT",
+                                  "name": "Pessoal",
+                                  "x": 9,
+                                  "y": 4.5,
+                                  "width": 46,
+                                  "height": 15,
+                                  "fills": [
+                                    {
+                                      "type": "SOLID",
+                                      "visible": true,
+                                      "opacity": 1,
+                                      "blendMode": "NORMAL",
+                                      "color": {
+                                        "r": 0.6745098039215687,
+                                        "g": 0.615686274509804,
+                                        "b": 1
+                                      },
+                                      "boundVariables": {}
+                                    }
+                                  ],
+                                  "characters": "Pessoal",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 12,
+                                  "fontWeight": 550,
+                                  "italic": false,
+                                  "textAlignHorizontal": "LEFT",
+                                  "textAlignVertical": "TOP",
+                                  "textAutoResize": "WIDTH_AND_HEIGHT"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "835188668:4495",
+                              "type": "TEXT",
+                              "name": "esteira-inclinada-rapida",
+                              "x": 74,
+                              "y": 4.5,
+                              "width": 136,
+                              "height": 15,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.6705882352941176,
+                                    "g": 0.6980392156862745,
+                                    "b": 0.7725490196078432
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "characters": "esteira-inclinada-rapida",
+                              "fontFamily": "Inter",
+                              "fontSize": 12,
+                              "fontWeight": 400,
+                              "italic": false,
+                              "textAlignHorizontal": "LEFT",
+                              "textAlignVertical": "TOP",
+                              "textAutoResize": "WIDTH_AND_HEIGHT"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "835188668:4496",
+                          "type": "FRAME",
+                          "name": "Separador",
+                          "x": 18,
+                          "y": 116,
+                          "width": 290,
+                          "height": 1,
+                          "fills": [
+                            {
+                              "type": "SOLID",
+                              "visible": true,
+                              "opacity": 1,
+                              "blendMode": "NORMAL",
+                              "color": {
+                                "r": 0.1607843137254902,
+                                "g": 0.17647058823529413,
+                                "b": 0.23137254901960785
+                              },
+                              "boundVariables": {}
+                            }
+                          ]
+                        },
+                        {
+                          "id": "835188668:4497",
+                          "type": "TEXT",
+                          "name": "O primeiro título do documento define o nome exibido no catálogo.",
+                          "x": 18,
+                          "y": 131,
+                          "width": 290,
+                          "height": 38,
+                          "fills": [
+                            {
+                              "type": "SOLID",
+                              "visible": true,
+                              "opacity": 1,
+                              "blendMode": "NORMAL",
+                              "color": {
+                                "r": 0.6705882352941176,
+                                "g": 0.6980392156862745,
+                                "b": 0.7725490196078432
+                              },
+                              "boundVariables": {}
+                            }
+                          ],
+                          "characters": "O primeiro título do documento define o nome exibido no catálogo.",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": 400,
+                          "italic": false,
+                          "textAlignHorizontal": "LEFT",
+                          "textAlignVertical": "TOP",
+                          "textAutoResize": "HEIGHT",
+                          "lineHeight": {
+                            "value": 19,
+                            "unit": "PIXELS"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "835188668:4498",
+                      "type": "FRAME",
+                      "name": "Navegação do documento",
+                      "x": 0,
+                      "y": 203,
+                      "width": 326,
+                      "height": 227,
+                      "fills": [
+                        {
+                          "type": "SOLID",
+                          "visible": true,
+                          "opacity": 1,
+                          "blendMode": "NORMAL",
+                          "color": {
+                            "r": 0.0784313725490196,
+                            "g": 0.09019607843137255,
+                            "b": 0.12549019607843137
+                          },
+                          "boundVariables": {}
+                        }
+                      ],
+                      "strokes": [
+                        {
+                          "type": "SOLID",
+                          "visible": true,
+                          "opacity": 1,
+                          "blendMode": "NORMAL",
+                          "color": {
+                            "r": 0.1607843137254902,
+                            "g": 0.17647058823529413,
+                            "b": 0.23137254901960785
+                          },
+                          "boundVariables": {}
+                        }
+                      ],
+                      "cornerRadius": 15,
+                      "layoutMode": "VERTICAL",
+                      "itemSpacing": 7,
+                      "children": [
+                        {
+                          "id": "835188668:4499",
+                          "type": "FRAME",
+                          "name": "Seções",
+                          "x": 16,
+                          "y": 16,
+                          "width": 294,
+                          "height": 19,
+                          "layoutMode": "HORIZONTAL",
+                          "itemSpacing": 0,
+                          "children": [
+                            {
+                              "id": "835188668:4500",
+                              "type": "TEXT",
+                              "name": "NESTE DOCUMENTO",
+                              "x": 5,
+                              "y": 0,
+                              "width": 130,
+                              "height": 13,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.5803921568627451,
+                                    "g": 0.611764705882353,
+                                    "b": 0.6980392156862745
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "characters": "NESTE DOCUMENTO",
+                              "fontFamily": "Inter",
+                              "fontSize": 11,
+                              "fontWeight": 650,
+                              "italic": false,
+                              "textAlignHorizontal": "LEFT",
+                              "textAlignVertical": "TOP",
+                              "textAutoResize": "WIDTH_AND_HEIGHT",
+                              "letterSpacing": {
+                                "value": 1.2,
+                                "unit": "PIXELS"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "id": "835188668:4501",
+                          "type": "FRAME",
+                          "name": "Objetivo",
+                          "x": 16,
+                          "y": 42,
+                          "width": 294,
+                          "height": 37,
+                          "cornerRadius": 7,
+                          "layoutMode": "HORIZONTAL",
+                          "itemSpacing": 10,
+                          "children": [
+                            {
+                              "id": "835188668:4502",
+                              "type": "FRAME",
+                              "name": "hash",
+                              "x": 10,
+                              "y": 11,
+                              "width": 15,
+                              "height": 15,
+                              "children": [
+                                {
+                                  "id": "835188668:4503",
+                                  "type": "VECTOR",
+                                  "name": "path",
+                                  "x": 2.5,
+                                  "y": 1.88,
+                                  "width": 10,
+                                  "height": 11.25,
+                                  "strokes": [
+                                    {
+                                      "type": "SOLID",
+                                      "visible": true,
+                                      "opacity": 1,
+                                      "blendMode": "NORMAL",
+                                      "color": {
+                                        "r": 0.5803921568627451,
+                                        "g": 0.611764705882353,
+                                        "b": 0.6980392156862745
+                                      },
+                                      "boundVariables": {}
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "id": "835188668:4504",
+                              "type": "TEXT",
+                              "name": "Objetivo",
+                              "x": 35,
+                              "y": 10,
+                              "width": 56,
+                              "height": 17,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.6705882352941176,
+                                    "g": 0.6980392156862745,
+                                    "b": 0.7725490196078432
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "characters": "Objetivo",
+                              "fontFamily": "Inter",
+                              "fontSize": 14,
+                              "fontWeight": 500,
+                              "italic": false,
+                              "textAlignHorizontal": "LEFT",
+                              "textAlignVertical": "TOP",
+                              "textAutoResize": "WIDTH_AND_HEIGHT"
+                            },
+                            {
+                              "id": "835188668:4505",
+                              "type": "FRAME",
+                              "name": "Espaço",
+                              "x": 101,
+                              "y": 18,
+                              "width": 165,
+                              "height": 1
+                            },
+                            {
+                              "id": "835188668:4506",
+                              "type": "TEXT",
+                              "name": "3",
+                              "x": 276,
+                              "y": 11,
+                              "width": 8,
+                              "height": 15,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.5803921568627451,
+                                    "g": 0.611764705882353,
+                                    "b": 0.6980392156862745
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "characters": "3",
+                              "fontFamily": "Inter",
+                              "fontSize": 12,
+                              "fontWeight": 400,
+                              "italic": false,
+                              "textAlignHorizontal": "LEFT",
+                              "textAlignVertical": "TOP",
+                              "textAutoResize": "WIDTH_AND_HEIGHT"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "835188668:4507",
+                          "type": "FRAME",
+                          "name": "Gancho",
+                          "x": 16,
+                          "y": 86,
+                          "width": 294,
+                          "height": 37,
+                          "fills": [
+                            {
+                              "type": "SOLID",
+                              "visible": true,
+                              "opacity": 1,
+                              "blendMode": "NORMAL",
+                              "color": {
+                                "r": 0.15294117647058825,
+                                "g": 0.13725490196078433,
+                                "b": 0.2627450980392157
+                              },
+                              "boundVariables": {}
+                            }
+                          ],
+                          "cornerRadius": 7,
+                          "layoutMode": "HORIZONTAL",
+                          "itemSpacing": 10,
+                          "children": [
+                            {
+                              "id": "835188668:4508",
+                              "type": "FRAME",
+                              "name": "hash",
+                              "x": 10,
+                              "y": 11,
+                              "width": 15,
+                              "height": 15,
+                              "children": [
+                                {
+                                  "id": "835188668:4509",
+                                  "type": "VECTOR",
+                                  "name": "path",
+                                  "x": 2.5,
+                                  "y": 1.88,
+                                  "width": 10,
+                                  "height": 11.25,
+                                  "strokes": [
+                                    {
+                                      "type": "SOLID",
+                                      "visible": true,
+                                      "opacity": 1,
+                                      "blendMode": "NORMAL",
+                                      "color": {
+                                        "r": 0.6745098039215687,
+                                        "g": 0.615686274509804,
+                                        "b": 1
+                                      },
+                                      "boundVariables": {}
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "id": "835188668:4510",
+                              "type": "TEXT",
+                              "name": "Gancho",
+                              "x": 35,
+                              "y": 10,
+                              "width": 52,
+                              "height": 17,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.8431372549019608,
+                                    "g": 0.8156862745098039,
+                                    "b": 1
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "characters": "Gancho",
+                              "fontFamily": "Inter",
+                              "fontSize": 14,
+                              "fontWeight": 500,
+                              "italic": false,
+                              "textAlignHorizontal": "LEFT",
+                              "textAlignVertical": "TOP",
+                              "textAutoResize": "WIDTH_AND_HEIGHT"
+                            },
+                            {
+                              "id": "835188668:4511",
+                              "type": "FRAME",
+                              "name": "Espaço",
+                              "x": 97,
+                              "y": 18,
+                              "width": 170,
+                              "height": 1
+                            },
+                            {
+                              "id": "835188668:4512",
+                              "type": "TEXT",
+                              "name": "7",
+                              "x": 277,
+                              "y": 11,
+                              "width": 7,
+                              "height": 15,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.5803921568627451,
+                                    "g": 0.611764705882353,
+                                    "b": 0.6980392156862745
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "characters": "7",
+                              "fontFamily": "Inter",
+                              "fontSize": 12,
+                              "fontWeight": 400,
+                              "italic": false,
+                              "textAlignHorizontal": "LEFT",
+                              "textAlignVertical": "TOP",
+                              "textAutoResize": "WIDTH_AND_HEIGHT"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "835188668:4513",
+                          "type": "FRAME",
+                          "name": "Corpo",
+                          "x": 16,
+                          "y": 130,
+                          "width": 294,
+                          "height": 37,
+                          "cornerRadius": 7,
+                          "layoutMode": "HORIZONTAL",
+                          "itemSpacing": 10,
+                          "children": [
+                            {
+                              "id": "835188668:4514",
+                              "type": "FRAME",
+                              "name": "hash",
+                              "x": 10,
+                              "y": 11,
+                              "width": 15,
+                              "height": 15,
+                              "children": [
+                                {
+                                  "id": "835188668:4515",
+                                  "type": "VECTOR",
+                                  "name": "path",
+                                  "x": 2.5,
+                                  "y": 1.88,
+                                  "width": 10,
+                                  "height": 11.25,
+                                  "strokes": [
+                                    {
+                                      "type": "SOLID",
+                                      "visible": true,
+                                      "opacity": 1,
+                                      "blendMode": "NORMAL",
+                                      "color": {
+                                        "r": 0.5803921568627451,
+                                        "g": 0.611764705882353,
+                                        "b": 0.6980392156862745
+                                      },
+                                      "boundVariables": {}
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "id": "835188668:4516",
+                              "type": "TEXT",
+                              "name": "Corpo",
+                              "x": 35,
+                              "y": 10,
+                              "width": 42,
+                              "height": 17,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.6705882352941176,
+                                    "g": 0.6980392156862745,
+                                    "b": 0.7725490196078432
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "characters": "Corpo",
+                              "fontFamily": "Inter",
+                              "fontSize": 14,
+                              "fontWeight": 500,
+                              "italic": false,
+                              "textAlignHorizontal": "LEFT",
+                              "textAlignVertical": "TOP",
+                              "textAutoResize": "WIDTH_AND_HEIGHT"
+                            },
+                            {
+                              "id": "835188668:4517",
+                              "type": "FRAME",
+                              "name": "Espaço",
+                              "x": 87,
+                              "y": 18,
+                              "width": 174,
+                              "height": 1
+                            },
+                            {
+                              "id": "835188668:4518",
+                              "type": "TEXT",
+                              "name": "12",
+                              "x": 271,
+                              "y": 11,
+                              "width": 13,
+                              "height": 15,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.5803921568627451,
+                                    "g": 0.611764705882353,
+                                    "b": 0.6980392156862745
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "characters": "12",
+                              "fontFamily": "Inter",
+                              "fontSize": 12,
+                              "fontWeight": 400,
+                              "italic": false,
+                              "textAlignHorizontal": "LEFT",
+                              "textAlignVertical": "TOP",
+                              "textAutoResize": "WIDTH_AND_HEIGHT"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "835188668:4519",
+                          "type": "FRAME",
+                          "name": "CTA",
+                          "x": 16,
+                          "y": 174,
+                          "width": 294,
+                          "height": 37,
+                          "cornerRadius": 7,
+                          "layoutMode": "HORIZONTAL",
+                          "itemSpacing": 10,
+                          "children": [
+                            {
+                              "id": "835188668:4520",
+                              "type": "FRAME",
+                              "name": "hash",
+                              "x": 10,
+                              "y": 11,
+                              "width": 15,
+                              "height": 15,
+                              "children": [
+                                {
+                                  "id": "835188668:4521",
+                                  "type": "VECTOR",
+                                  "name": "path",
+                                  "x": 2.5,
+                                  "y": 1.88,
+                                  "width": 10,
+                                  "height": 11.25,
+                                  "strokes": [
+                                    {
+                                      "type": "SOLID",
+                                      "visible": true,
+                                      "opacity": 1,
+                                      "blendMode": "NORMAL",
+                                      "color": {
+                                        "r": 0.5803921568627451,
+                                        "g": 0.611764705882353,
+                                        "b": 0.6980392156862745
+                                      },
+                                      "boundVariables": {}
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "id": "835188668:4522",
+                              "type": "TEXT",
+                              "name": "CTA",
+                              "x": 35,
+                              "y": 10,
+                              "width": 29,
+                              "height": 17,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.6705882352941176,
+                                    "g": 0.6980392156862745,
+                                    "b": 0.7725490196078432
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "characters": "CTA",
+                              "fontFamily": "Inter",
+                              "fontSize": 14,
+                              "fontWeight": 500,
+                              "italic": false,
+                              "textAlignHorizontal": "LEFT",
+                              "textAlignVertical": "TOP",
+                              "textAutoResize": "WIDTH_AND_HEIGHT"
+                            },
+                            {
+                              "id": "835188668:4523",
+                              "type": "FRAME",
+                              "name": "Espaço",
+                              "x": 74,
+                              "y": 18,
+                              "width": 187,
+                              "height": 1
+                            },
+                            {
+                              "id": "835188668:4524",
+                              "type": "TEXT",
+                              "name": "16",
+                              "x": 271,
+                              "y": 11,
+                              "width": 13,
+                              "height": 15,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.5803921568627451,
+                                    "g": 0.611764705882353,
+                                    "b": 0.6980392156862745
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "characters": "16",
+                              "fontFamily": "Inter",
+                              "fontSize": 12,
+                              "fontWeight": 400,
+                              "italic": false,
+                              "textAlignHorizontal": "LEFT",
+                              "textAlignVertical": "TOP",
+                              "textAutoResize": "WIDTH_AND_HEIGHT"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "835188668:4525",
+                      "type": "FRAME",
+                      "name": "Verificação",
+                      "x": 0,
+                      "y": 446,
+                      "width": 326,
+                      "height": 92,
+                      "layoutMode": "VERTICAL",
+                      "itemSpacing": 8,
+                      "children": [
+                        {
+                          "id": "835188668:4526",
+                          "type": "FRAME",
+                          "name": "Disponível",
+                          "x": 15,
+                          "y": 15,
+                          "width": 173,
+                          "height": 16,
+                          "layoutMode": "HORIZONTAL",
+                          "itemSpacing": 8,
+                          "children": [
+                            {
+                              "id": "835188668:4527",
+                              "type": "FRAME",
+                              "name": "circle-check",
+                              "x": 0,
+                              "y": 0,
+                              "width": 16,
+                              "height": 16,
+                              "children": [
+                                {
+                                  "id": "835188668:4528",
+                                  "type": "VECTOR",
+                                  "name": "path",
+                                  "x": 1.33,
+                                  "y": 1.33,
+                                  "width": 13.34,
+                                  "height": 13.34,
+                                  "strokes": [
+                                    {
+                                      "type": "SOLID",
+                                      "visible": true,
+                                      "opacity": 1,
+                                      "blendMode": "NORMAL",
+                                      "color": {
+                                        "r": 0.36470588235294116,
+                                        "g": 0.8745098039215686,
+                                        "b": 0.6745098039215687
+                                      },
+                                      "boundVariables": {}
+                                    }
+                                  ]
+                                },
+                                {
+                                  "id": "835188668:4529",
+                                  "type": "VECTOR",
+                                  "name": "path",
+                                  "x": 5.33,
+                                  "y": 6,
+                                  "width": 5.34,
+                                  "height": 3.67,
+                                  "strokes": [
+                                    {
+                                      "type": "SOLID",
+                                      "visible": true,
+                                      "opacity": 1,
+                                      "blendMode": "NORMAL",
+                                      "color": {
+                                        "r": 0.36470588235294116,
+                                        "g": 0.8745098039215686,
+                                        "b": 0.6745098039215687
+                                      },
+                                      "boundVariables": {}
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "id": "835188668:4530",
+                              "type": "TEXT",
+                              "name": "Identificador disponível",
+                              "x": 24,
+                              "y": 0,
+                              "width": 149,
+                              "height": 16,
+                              "fills": [
+                                {
+                                  "type": "SOLID",
+                                  "visible": true,
+                                  "opacity": 1,
+                                  "blendMode": "NORMAL",
+                                  "color": {
+                                    "r": 0.36470588235294116,
+                                    "g": 0.8745098039215686,
+                                    "b": 0.6745098039215687
+                                  },
+                                  "boundVariables": {}
+                                }
+                              ],
+                              "characters": "Identificador disponível",
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": 550,
+                              "italic": false,
+                              "textAlignHorizontal": "LEFT",
+                              "textAlignVertical": "TOP",
+                              "textAutoResize": "WIDTH_AND_HEIGHT"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "835188668:4531",
+                          "type": "TEXT",
+                          "name": "A cópia fica selecionada no pedido atual. Você pode editá-la depois.",
+                          "x": 15,
+                          "y": 39,
+                          "width": 296,
+                          "height": 38,
+                          "fills": [
+                            {
+                              "type": "SOLID",
+                              "visible": true,
+                              "opacity": 1,
+                              "blendMode": "NORMAL",
+                              "color": {
+                                "r": 0.6705882352941176,
+                                "g": 0.6980392156862745,
+                                "b": 0.7725490196078432
+                              },
+                              "boundVariables": {}
+                            }
+                          ],
+                          "characters": "A cópia fica selecionada no pedido atual. Você pode editá-la depois.",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": 400,
+                          "italic": false,
+                          "textAlignHorizontal": "LEFT",
+                          "textAlignVertical": "TOP",
+                          "textAutoResize": "HEIGHT",
+                          "lineHeight": {
+                            "value": 19,
+                            "unit": "PIXELS"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "835188668:4532",
+              "type": "FRAME",
+              "name": "Separador",
+              "x": 26,
+              "y": 816,
+              "width": 1028,
+              "height": 1,
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "visible": true,
+                  "opacity": 1,
+                  "blendMode": "NORMAL",
+                  "color": {
+                    "r": 0.1607843137254902,
+                    "g": 0.17647058823529413,
+                    "b": 0.23137254901960785
+                  },
+                  "boundVariables": {}
+                }
+              ]
+            },
+            {
+              "id": "835188668:4533",
+              "type": "FRAME",
+              "name": "Controles",
+              "x": 26,
+              "y": 837,
+              "width": 1028,
+              "height": 40,
+              "layoutMode": "HORIZONTAL",
+              "itemSpacing": 12,
+              "children": [
+                {
+                  "id": "835188668:4534",
+                  "type": "TEXT",
+                  "name": "O formato oficial permanece intacto.",
+                  "x": 0,
+                  "y": 12,
+                  "width": 225,
+                  "height": 16,
+                  "fills": [
+                    {
+                      "type": "SOLID",
+                      "visible": true,
+                      "opacity": 1,
+                      "blendMode": "NORMAL",
+                      "color": {
+                        "r": 0.6705882352941176,
+                        "g": 0.6980392156862745,
+                        "b": 0.7725490196078432
+                      },
+                      "boundVariables": {}
+                    }
+                  ],
+                  "characters": "O formato oficial permanece intacto.",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": 400,
+                  "italic": false,
+                  "textAlignHorizontal": "LEFT",
+                  "textAlignVertical": "TOP",
+                  "textAutoResize": "WIDTH_AND_HEIGHT"
+                },
+                {
+                  "id": "835188668:4535",
+                  "type": "FRAME",
+                  "name": "Espaço",
+                  "x": 237,
+                  "y": 19.5,
+                  "width": 469,
+                  "height": 1
+                },
+                {
+                  "id": "835188668:4536",
+                  "type": "TEXT",
+                  "name": "Ctrl + Enter",
+                  "x": 718,
+                  "y": 12.5,
+                  "width": 65,
+                  "height": 15,
+                  "fills": [
+                    {
+                      "type": "SOLID",
+                      "visible": true,
+                      "opacity": 1,
+                      "blendMode": "NORMAL",
+                      "color": {
+                        "r": 0.5803921568627451,
+                        "g": 0.611764705882353,
+                        "b": 0.6980392156862745
+                      },
+                      "boundVariables": {}
+                    }
+                  ],
+                  "characters": "Ctrl + Enter",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": 400,
+                  "italic": false,
+                  "textAlignHorizontal": "LEFT",
+                  "textAlignVertical": "TOP",
+                  "textAutoResize": "WIDTH_AND_HEIGHT"
+                },
+                {
+                  "id": "835188668:4537",
+                  "type": "FRAME",
+                  "name": "Ação · Cancelar",
+                  "x": 795,
+                  "y": 0,
+                  "width": 87,
+                  "height": 40,
+                  "fills": [
+                    {
+                      "type": "SOLID",
+                      "visible": true,
+                      "opacity": 1,
+                      "blendMode": "NORMAL",
+                      "color": {
+                        "r": 0.10980392156862745,
+                        "g": 0.12549019607843137,
+                        "b": 0.17647058823529413
+                      },
+                      "boundVariables": {}
+                    }
+                  ],
+                  "strokes": [
+                    {
+                      "type": "SOLID",
+                      "visible": true,
+                      "opacity": 1,
+                      "blendMode": "NORMAL",
+                      "color": {
+                        "r": 0.20784313725490197,
+                        "g": 0.22745098039215686,
+                        "b": 0.2980392156862745
+                      },
+                      "boundVariables": {}
+                    }
+                  ],
+                  "cornerRadius": 8,
+                  "layoutMode": "HORIZONTAL",
+                  "itemSpacing": 7,
+                  "children": [
+                    {
+                      "id": "835188668:4538",
+                      "type": "TEXT",
+                      "name": "Cancelar",
+                      "x": 13,
+                      "y": 11.5,
+                      "width": 61,
+                      "height": 17,
+                      "fills": [
+                        {
+                          "type": "SOLID",
+                          "visible": true,
+                          "opacity": 1,
+                          "blendMode": "NORMAL",
+                          "color": {
+                            "r": 0.9607843137254902,
+                            "g": 0.9647058823529412,
+                            "b": 0.9882352941176471
+                          },
+                          "boundVariables": {}
+                        }
+                      ],
+                      "characters": "Cancelar",
+                      "fontFamily": "Inter",
+                      "fontSize": 14,
+                      "fontWeight": 600,
+                      "italic": false,
+                      "textAlignHorizontal": "LEFT",
+                      "textAlignVertical": "TOP",
+                      "textAutoResize": "WIDTH_AND_HEIGHT"
+                    }
+                  ]
+                },
+                {
+                  "id": "835188668:4539",
+                  "type": "FRAME",
+                  "name": "Ação · Salvar cópia",
+                  "x": 894,
+                  "y": 0,
+                  "width": 134,
+                  "height": 40,
+                  "fills": [
+                    {
+                      "type": "SOLID",
+                      "visible": true,
+                      "opacity": 1,
+                      "blendMode": "NORMAL",
+                      "color": {
+                        "r": 0.4470588235294118,
+                        "g": 0.3333333333333333,
+                        "b": 0.9529411764705882
+                      },
+                      "boundVariables": {}
+                    }
+                  ],
+                  "cornerRadius": 8,
+                  "layoutMode": "HORIZONTAL",
+                  "itemSpacing": 7,
+                  "children": [
+                    {
+                      "id": "835188668:4540",
+                      "type": "FRAME",
+                      "name": "check",
+                      "x": 13,
+                      "y": 11.5,
+                      "width": 17,
+                      "height": 17,
+                      "children": [
+                        {
+                          "id": "835188668:4541",
+                          "type": "VECTOR",
+                          "name": "path",
+                          "x": 2.83,
+                          "y": 4.25,
+                          "width": 11.34,
+                          "height": 7.789999999999999,
+                          "strokes": [
+                            {
+                              "type": "SOLID",
+                              "visible": true,
+                              "opacity": 1,
+                              "blendMode": "NORMAL",
+                              "color": {
+                                "r": 1,
+                                "g": 1,
+                                "b": 1
+                              },
+                              "boundVariables": {}
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "835188668:4542",
+                      "type": "TEXT",
+                      "name": "Salvar cópia",
+                      "x": 37,
+                      "y": 11.5,
+                      "width": 84,
+                      "height": 17,
+                      "fills": [
+                        {
+                          "type": "SOLID",
+                          "visible": true,
+                          "opacity": 1,
+                          "blendMode": "NORMAL",
+                          "color": {
+                            "r": 1,
+                            "g": 1,
+                            "b": 1
+                          },
+                          "boundVariables": {}
+                        }
+                      ],
+                      "characters": "Salvar cópia",
+                      "fontFamily": "Inter",
+                      "fontSize": 14,
+                      "fontWeight": 600,
+                      "italic": false,
+                      "textAlignHorizontal": "LEFT",
+                      "textAlignVertical": "TOP",
+                      "textAutoResize": "WIDTH_AND_HEIGHT"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "parent": {
+        "id": "835188668:1960",
+        "name": "B2 · 05  Editor de formato",
+        "type": "PAGE"
+      }
+    }
+  ]
+}

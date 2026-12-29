@@ -269,6 +269,27 @@ operação separada, com autorização explícita para os dados envolvidos.
 
 ## Compatibilidade da identidade
 
+O nome do aplicativo e dos novos executáveis é Zappex. O servidor MCP se
+identifica como `zappex`, anuncia ferramentas `zappex_*` e recursos `zappex://`.
+Chamadas antigas `flashflow_*` e recursos `flashflow://` continuam aceitos como
+aliases, sem duplicar o catálogo. Novas configurações usam a entrada `zappex`;
+entradas legadas já cadastradas são preservadas e não são migradas automaticamente.
+O módulo Go é `zappex`. Novos planos usam `zappex/1` e a API anuncia
+`zappex-orders/1`; planos históricos `flashflow/1` continuam legíveis com seus
+corpos, hashes e IDs originais. As variáveis canônicas usam `ZAPPEX_*` e o
+armazenamento padrão é `~/.zappex/data/zappex.sqlite`.
+A migração de uma instalação existente é uma operação explícita, com o
+aplicativo e o Chrome dedicado fechados: move a pasta `.flashflow` para
+`.zappex` e renomeia `data/flashflow.sqlite` para `data/zappex.sqlite`, preservando
+materiais, biblioteca, perfis, capturas e históricos. Não sobrescreva uma pasta
+de destino existente, não remova locks e não reescreva entradas históricas.
+As preferências visuais passam a ser gravadas em `zappex.interface.v1`, com
+leitura compatível da chave anterior. Namespaces internos de UUIDs determinísticos
+continuam estáveis para impedir duplicações ao revisar um pedido existente.
+O checkout fica na pasta `zappex`. Os arquivos de identidade visual e os
+scripts de distribuição usam esse nome. O histórico aprovado da B2 permanece
+em `design/b2`, separado da revisão atual em `design/zappex-b2`.
+
 O rascunho do pedido é guardado automaticamente no IndexedDB do WebView,
 incluindo arquivos anexados. A indicação no cadastro confirma quando a gravação
 terminou. Uma falha de armazenamento apresenta um aviso. O pedido só é

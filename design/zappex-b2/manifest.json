@@ -1,0 +1,116 @@
+{
+  "revision": "zappex-b2-2026-12-28",
+  "sourceDocument": "tab-dd4e94-2",
+  "baseline": "../b2",
+  "branding": {
+    "file": "../../branding/zappex.png",
+    "sha256": "6c1e055e9aaa4a323584f7990dbaa4246c250682941e36532e66daf1af039b25"
+  },
+  "files": [
+    {
+      "file": "01-pedidos-2.svg",
+      "bytes": 112971,
+      "sha256": "741cf3b24f158c5be639d10364b10f9260347c691b18cc8e2688d44bb273692a"
+    },
+    {
+      "file": "01-pedidos.json",
+      "bytes": 687492,
+      "sha256": "a3dcd785953935bff94338bae9a5509990ae104cbb2b56c5333c012eb89fddda"
+    },
+    {
+      "file": "01-pedidos.png",
+      "bytes": 220615,
+      "sha256": "f5458f038c9d026824612c611aff875b9b57846197d38d099a5290af00b4534b"
+    },
+    {
+      "file": "01-pedidos.svg",
+      "bytes": 137519,
+      "sha256": "7f1dcf4935c07c28ba0b050d370fef1f6cf2384cf41c28ea47a141b85abc3ee7"
+    },
+    {
+      "file": "02-fila-2.svg",
+      "bytes": 117410,
+      "sha256": "d45053fc82b2938d85355e9bb1cd54507ae36cccf0ddf31dcc16eed96fccc6b2"
+    },
+    {
+      "file": "02-fila-3.svg",
+      "bytes": 119802,
+      "sha256": "39d7f2160c17d270e37b7ccae9a2059b20c4fa841fd40a6f74a31072beeab03e"
+    },
+    {
+      "file": "02-fila-4.svg",
+      "bytes": 117531,
+      "sha256": "7493435995b81b8790da922b19e2ad8c3262e86ec9da54cc8e8963993ff00387"
+    },
+    {
+      "file": "02-fila.json",
+      "bytes": 1282195,
+      "sha256": "5424c9517868a29409a93164fabbef1e31d1d56494c63d4a7bab8a28af8dfd3f"
+    },
+    {
+      "file": "02-fila.svg",
+      "bytes": 119888,
+      "sha256": "af7ae5c6fed59ef3600661744b3be74aa201be6a2e1f75687b9a872349d9a1e1"
+    },
+    {
+      "file": "03-videos.json",
+      "bytes": 302868,
+      "sha256": "c7b30e2944ef7aa1a3503b1ffabe8e4dad5657923e651e68de5a37bd63973c45"
+    },
+    {
+      "file": "03-videos.svg",
+      "bytes": 114491,
+      "sha256": "66b4fc0a0bfa1b63fd3138a006f939e3ba93915d14051b5b0f12622d5f3d25f1"
+    },
+    {
+      "file": "04-biblioteca.json",
+      "bytes": 311813,
+      "sha256": "3cf1d38ee145ad34cc9a1a67ad39b39f8e94e5ac4251a01f75770df07918b594"
+    },
+    {
+      "file": "04-biblioteca.svg",
+      "bytes": 118359,
+      "sha256": "07ab667bcb2803015ce984adf039d5ccd0858055b33f70eb539f7ae8a5396547"
+    },
+    {
+      "file": "05-editor.json",
+      "bytes": 185105,
+      "sha256": "9f9f9eeb3360c3699909ae0e658bdf1ae7fd8a34885d7af8023145ed057f0904"
+    },
+    {
+      "file": "05-editor.svg",
+      "bytes": 93616,
+      "sha256": "a9ec731e00575a0f9278067e53a2625db458eb65d8d22aea31a6207aef51c9d2"
+    },
+    {
+      "file": "06-conexoes.json",
+      "bytes": 260236,
+      "sha256": "dd53991dd13ed5ca48767bbb81a0e4906eb0f1e691cb48c30b6577dda43f87d0"
+    },
+    {
+      "file": "06-conexoes.svg",
+      "bytes": 108441,
+      "sha256": "5ea8f7148c292887ba381d0a99cac58dfc845f4944d6b05dd2dd6cb844740bd1"
+    },
+    {
+      "file": "07-configuracoes.json",
+      "bytes": 288904,
+      "sha256": "710b286b335c2a6e95a5ade6a6908084920de422e827c7098c6481a9bd0c98eb"
+    },
+    {
+      "file": "07-configuracoes.svg",
+      "bytes": 111993,
+      "sha256": "0f3a7a6b88a2341b47d3a317a953ca7a19914ecadfe19216f517a3a2786e81d8"
+    },
+    {
+      "file": "browser-preview.png",
+      "bytes": 132673,
+      "sha256": "bab20f7f905114c9c54c8a41398af96c6791208d7cbbdd3cb846d5aa143e8272"
+    },
+    {
+      "file": "native-windows.png",
+      "bytes": 58640,
+      "sha256": "1bfb100a7c993a883492a7d85381a85e8a7af90b9ad23e49082f8afdde3a6147"
+    }
+  ]
+}

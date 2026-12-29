@@ -148,3 +148,8 @@ Atualizações e desinstalação preservam os pacotes e as pastas Markdown exist
 As bases admitem modos oficial, complementar e personalizado. O modo fica no
 SQLite e a base pessoal continua em base.md. Os contextos MCP usam caminhos
 virtuais com origem e mantêm a compatibilidade dos caminhos antigos.
+
+A revisão aprovada e a revisão Zappex da B2 ficam em design/b2 e design/zappex-b2,
+com SVG, árvores JSON e manifestos. Esses arquivos são exportações editáveis,
+sem um documento nativo .fig. A geração do instalador continua dependendo do
+pedido explícito do usuário, depois da revisão desta versão.
