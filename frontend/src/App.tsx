@@ -52,6 +52,7 @@ export default function App(): React.JSX.Element {
   const [toolbar, setToolbar] = React.useState<HTMLDivElement | null>(null);
   const [preferences, savePreferences] = usePreferences();
   const connections = useConnections(setError);
+  const previousReviews = React.useRef<Set<string> | null>(null);
   React.useEffect(() => {
     if (!notice) return;
     const timer = window.setTimeout(() => setNotice(''), 8000);
@@ -106,6 +107,24 @@ export default function App(): React.JSX.Element {
     void refreshOrders();
     void refreshFormats();
   }, [refreshOrders, refreshFormats]);
+  React.useEffect(() => {
+    if (!connections.status?.queue) return;
+    const pending = new Set(
+      connections.status.queue.tasks
+        .filter((task) => task.state === 'uncertain')
+        .map((task) => task.id),
+    );
+    if (
+      preferences.reviewNotifications &&
+      previousReviews.current &&
+      [...pending].some((id) => !previousReviews.current?.has(id))
+    ) {
+      setNotice(
+        'A fila precisa de atenção. Abra Fila para revisar os recibos antes de retomar.',
+      );
+    }
+    previousReviews.current = pending;
+  }, [connections.status, preferences.reviewNotifications]);
   async function handleClear(ids: string[]): Promise<void> {
     if (!ids.length) return;
     setBusy(true);

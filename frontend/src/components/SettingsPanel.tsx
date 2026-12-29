@@ -280,6 +280,25 @@ export function SettingsPanel({
         <Card className="settings-card">
           <header className="panel-heading">
             <h2 className="flex items-center gap-3">
+              <Icon name="bell" className="h-5 w-5 text-[var(--link)]" />
+              Notificações
+            </h2>
+          </header>
+          <Toggle
+            label="A fila precisa de atenção"
+            description="Avise no aplicativo quando um take exigir revisão."
+            checked={draft.reviewNotifications}
+            change={() =>
+              setDraft({
+                ...draft,
+                reviewNotifications: !draft.reviewNotifications,
+              })
+            }
+          />
+        </Card>
+        <Card className="settings-card">
+          <header className="panel-heading">
+            <h2 className="flex items-center gap-3">
               <Icon name="book" className="h-5 w-5 text-[var(--link)]" />
               Regras criativas
             </h2>
