@@ -71,8 +71,7 @@ incluem `ZAPPEX_HOME`, `DATABASE_PATH`, `MATERIALS_DIR`,
 `ZAPPEX_LIBRARY_DIR`, `LIBRARY_DIR`, `ZAPPEX_DOWNLOADS_DIR`,
 `ZAPPEX_BROWSER_HOME`, `ZAPPEX_BROWSER_CHROME` e
 `ZAPPEX_BROWSER_PROFILE`. Não há leitura automática de `.env`.
-As variáveis antigas `FLASHFLOW_*` ainda são aceitas como aliases; uma variável
-`ZAPPEX_*` definida tem prioridade, inclusive quando vazia.
+Use as variáveis `ZAPPEX_*`. As variáveis `FLASHFLOW_*` são ignoradas.
 
 A API escuta somente em `127.0.0.1:4319`. `ZAPPEX_API_ADDR` permite outra
 porta de loopback. Fechar o aplicativo encerra seu servidor e worker.

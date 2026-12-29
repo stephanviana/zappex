@@ -38,7 +38,7 @@ O MCP zappex aceita somente ferramentas `zappex_*` e recursos `zappex://`.
 Novos registros usam
 zappex e preservam entradas legadas. O módulo Go passa a ser zappex, novos planos
 usam zappex/1 e a API anuncia zappex-orders/1. As variáveis canônicas são `ZAPPEX_*`,
-com leitura dos aliases `FLASHFLOW_*`. Os novos caminhos usam .zappex e zappex.sqlite.
+sem fallback para `FLASHFLOW_*`. Os novos caminhos usam .zappex e zappex.sqlite.
 A migração de dados existentes exige autorização específica e o aplicativo
 fechado. Os planos anteriores mantêm seus corpos, hashes e IDs, sem migração
 do esquema SQLite. O executável distribuído

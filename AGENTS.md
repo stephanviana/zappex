@@ -129,8 +129,8 @@ operações sobre instalações existentes nem limpeza dos dados do usuário.
 
 O produto e o MCP usam o nome Zappex, com ferramentas `zappex_*` e recursos `zappex://`.
 O módulo Go é zappex, a API anuncia zappex-orders/1 e novos planos usam zappex/1.
-Variáveis `ZAPPEX_*` têm prioridade sobre aliases `FLASHFLOW_*`; os dados padrão
-ficam em .zappex/data/zappex.sqlite. Migrações de .flashflow exigem autorização
+A configuração usa variáveis `ZAPPEX_*`, sem fallback para `FLASHFLOW_*`.
+Os dados padrão ficam em .zappex/data/zappex.sqlite. Migrações de .flashflow exigem autorização
 específica, aplicativo e Chrome dedicados fechados, preservando arquivos e
 registros históricos. Namespaces de UUIDs determinísticos permanecem estáveis.
 Formatos novos usam IDs official/<id> ou personal/<id>. Pedidos
