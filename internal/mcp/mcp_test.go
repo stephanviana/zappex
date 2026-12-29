@@ -71,7 +71,7 @@ func (c *stdioRPCClient) callTool(name string, args any) map[string]any {
 	return res
 }
 
-func TestFlashFlowMCPStdioEndToEnd(t *testing.T) {
+func TestZappexMCPStdioEndToEnd(t *testing.T) {
 	source := t.TempDir()
 	t.Setenv("ZAPPEX_RULES_PACKAGE", source)
 	ctx, cancel := context.WithCancel(context.Background())
@@ -173,9 +173,9 @@ func TestFlashFlowMCPStdioEndToEnd(t *testing.T) {
 
 	// Wire StdioServer over pipes.
 	wsDir := filepath.Join(tmp, "pedidos")
-	mcpSrv, err := NewFlashFlowServer(baseURL, wsDir)
+	mcpSrv, err := NewZappexServer(baseURL, wsDir)
 	if err != nil {
-		t.Fatalf("new flashflow mcp server: %v", err)
+		t.Fatalf("new zappex mcp server: %v", err)
 	}
 	inR, inW := io.Pipe()
 	outR, outW := io.Pipe()
@@ -192,7 +192,7 @@ func TestFlashFlowMCPStdioEndToEnd(t *testing.T) {
 	if initRes["protocolVersion"] != "2024-11-05" {
 		t.Fatalf("unexpected protocolVersion: %#v", initRes)
 	}
-	if instructions, _ := initRes["instructions"].(string); !strings.Contains(instructions, "flashflow_wait_order") {
+	if instructions, _ := initRes["instructions"].(string); !strings.Contains(instructions, "zappex_wait_order") {
 		t.Fatal("missing order monitoring instructions")
 	}
 	deadline := time.Now().Add(5 * time.Second)
@@ -208,21 +208,26 @@ func TestFlashFlowMCPStdioEndToEnd(t *testing.T) {
 		t.Fatalf("expected 46 unified MCP tools registered, got %d", len(toolsList))
 	}
 
-	// Check flashflow_list_orders & flashflow_read_material.
-	listRes := rpc.callTool("flashflow_list_orders", map[string]any{})
+	// Check zappex_list_orders & zappex_read_material.
+	listRes := rpc.callTool("zappex_list_orders", map[string]any{})
 	listText := listRes["content"].([]any)[0].(map[string]any)["text"].(string)
 	if !strings.Contains(listText, "MCP Order") {
 		t.Fatalf("expected MCP Order in list: %s", listText)
 	}
+	legacyList := rpc.callTool("flashflow_list_orders", map[string]any{})
+	legacyText := legacyList["content"].([]any)[0].(map[string]any)["text"].(string)
+	if legacyText != listText {
+		t.Fatalf("legacy alias returned different orders: %s", legacyText)
+	}
 
-	matRes := rpc.callTool("flashflow_read_material", map[string]any{"number": 1, "materialId": upOut.Material.ID})
+	matRes := rpc.callTool("zappex_read_material", map[string]any{"number": 1, "materialId": upOut.Material.ID})
 	matItem := matRes["content"].([]any)[0].(map[string]any)
 	if matItem["type"] != "image" || matItem["mimeType"] != "image/png" {
 		t.Fatalf("expected PNG image tool result, got %#v", matItem)
 	}
 
-	// Checkout -> fill preparacao.json -> publish execute=true -> flashflow_wait_order.
-	chkRes := rpc.callTool("flashflow_checkout", map[string]any{"number": 1})
+	// Checkout -> fill preparacao.json -> publish execute=true -> zappex_wait_order.
+	chkRes := rpc.callTool("zappex_checkout", map[string]any{"number": 1})
 	chkText := chkRes["content"].([]any)[0].(map[string]any)["text"].(string)
 	var chk CheckoutResult
 	_ = json.Unmarshal([]byte(chkText), &chk)
@@ -244,11 +249,11 @@ func TestFlashFlowMCPStdioEndToEnd(t *testing.T) {
 	if err := library.WriteDraft(source, map[string]string{"base.md": "Regras atualizadas"}); err != nil {
 		t.Fatal(err)
 	}
-	captured := rpc.callTool("flashflow_library_read", map[string]any{"path": "base.md", "revision": chk.Context.Revision})
+	captured := rpc.callTool("zappex_library_read", map[string]any{"path": "base.md", "revision": chk.Context.Revision})
 	if !strings.Contains(captured["content"].([]any)[0].(map[string]any)["text"].(string), "Regras externas") {
 		t.Fatal("checkout lost its original rules")
 	}
-	current := rpc.callTool("flashflow_library_read", map[string]any{"path": "base.md"})
+	current := rpc.callTool("zappex_library_read", map[string]any{"path": "base.md"})
 	if !strings.Contains(current["content"].([]any)[0].(map[string]any)["text"].(string), "Regras atualizadas") {
 		t.Fatal("new package not visible")
 	}
@@ -256,8 +261,8 @@ func TestFlashFlowMCPStdioEndToEnd(t *testing.T) {
 		t.Fatal("checkout initialized personal directory")
 	}
 
-	rpc.callTool("flashflow_renew", map[string]any{"orderId": chk.Order.ID, "leaseId": chk.LeaseID})
-	rpc.callTool("flashflow_renew", map[string]any{"number": 1, "leaseId": chk.LeaseID})
+	rpc.callTool("zappex_renew", map[string]any{"orderId": chk.Order.ID, "leaseId": chk.LeaseID})
+	rpc.callTool("zappex_renew", map[string]any{"number": 1, "leaseId": chk.LeaseID})
 	rawPrep, _ := os.ReadFile(chk.PreparationFile)
 	var prep orders.OrderPublication
 	_ = json.Unmarshal(rawPrep, &prep)
@@ -269,7 +274,7 @@ func TestFlashFlowMCPStdioEndToEnd(t *testing.T) {
 	updatedRaw, _ := json.MarshalIndent(prep, "", "  ")
 	_ = os.WriteFile(chk.PreparationFile, updatedRaw, 0o600)
 
-	pubRes := rpc.callTool("flashflow_publish", map[string]any{
+	pubRes := rpc.callTool("zappex_publish", map[string]any{
 		"number":         1,
 		"execute":        true,
 		"userAuthorized": true,
@@ -279,13 +284,13 @@ func TestFlashFlowMCPStdioEndToEnd(t *testing.T) {
 		t.Fatalf("expected dispatched order after publish execute=true, got %s", pubText)
 	}
 
-	waitRes := rpc.callTool("flashflow_wait_order", map[string]any{"order": 1, "waitSeconds": 0})
+	waitRes := rpc.callTool("zappex_wait_order", map[string]any{"order": 1, "waitSeconds": 0})
 	waitText := waitRes["content"].([]any)[0].(map[string]any)["text"].(string)
 	if !strings.Contains(waitText, `"orderState": "dispatched"`) {
 		t.Fatalf("unexpected monitor snapshot: %s", waitText)
 	}
 
-	contextResult := rpc.callTool("flashflow_creative_context", map[string]any{})
+	contextResult := rpc.callTool("zappex_creative_context", map[string]any{})
 	if !strings.Contains(contextResult["content"].([]any)[0].(map[string]any)["text"].(string), "base.md") {
 		t.Fatal("missing creative rules")
 	}
@@ -293,12 +298,12 @@ func TestFlashFlowMCPStdioEndToEnd(t *testing.T) {
 	if err := os.WriteFile(sourceFile, pngSample(), 0600); err != nil {
 		t.Fatal(err)
 	}
-	imported := rpc.callTool("flashflow_import_material", map[string]any{"path": sourceFile})
+	imported := rpc.callTool("zappex_import_material", map[string]any{"path": sourceFile})
 	if !strings.Contains(imported["content"].([]any)[0].(map[string]any)["text"].(string), "material") {
 		t.Fatal(imported)
 	}
 	productionID := uuid.NewString()
-	direct := rpc.callTool("flashflow_create_production", map[string]any{"production": orders.Production{
+	direct := rpc.callTool("zappex_create_production", map[string]any{"production": orders.Production{
 		ID: productionID, Name: "Produção livre", ReferenceID: upOut.Material.ID, Scenes: []orders.Scene{
 			{ID: "opening", Name: "Abertura", ImagePrompt: "Fotografia livre", VideoPrompt: "Direção livre"},
 			{ID: "end", Name: "Final", ReuseImageFrom: "opening", VideoPrompt: "Final livre"},
@@ -306,9 +311,9 @@ func TestFlashFlowMCPStdioEndToEnd(t *testing.T) {
 	if !strings.Contains(direct["content"].([]any)[0].(map[string]any)["text"].(string), `"state": "prepared"`) {
 		t.Fatal(direct)
 	}
-	rpc.callTool("flashflow_approve", map[string]any{"number": productionID, "userAuthorized": true})
-	rpc.callTool("flashflow_list_videos", map[string]any{})
-	resRead := rpc.call("resources/read", map[string]any{"uri": "flashflow://library/status"})
+	rpc.callTool("zappex_approve", map[string]any{"number": productionID, "userAuthorized": true})
+	rpc.callTool("zappex_list_videos", map[string]any{})
+	resRead := rpc.call("resources/read", map[string]any{"uri": "zappex://library/status"})
 	contents := resRead["contents"].([]any)
 	if len(contents) != 1 {
 		t.Fatalf("expected library resource content, got %#v", contents)

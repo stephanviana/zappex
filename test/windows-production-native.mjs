@@ -60,7 +60,7 @@ async function binding(page, method, ...args) {
 }
 
 async function pairExecutor(page, mcp) {
-  const paired = await mcp.tool('flashflow_browser_pair');
+  const paired = await mcp.tool('zappex_browser_pair');
   await page.getByRole('button', { name: 'Conexões', exact: true }).click();
   await page.getByRole('button', { name: 'Atualizar', exact: true }).click();
   await page
@@ -87,7 +87,7 @@ async function pairExecutor(page, mcp) {
 
 async function createProduction(mcp, referenceId, scenes, name) {
   const id = randomUUID();
-  await mcp.tool('flashflow_create_production', {
+  await mcp.tool('zappex_create_production', {
     production: { id, name, referenceId, scenes },
   });
   return id;
@@ -97,7 +97,7 @@ async function watchProduction(mcp, observer, order, clientId) {
   const deadline = Date.now() + 240000;
   let pauseChecked = false;
   while (Date.now() < deadline) {
-    const progress = await observer.tool('flashflow_wait_order', {
+    const progress = await observer.tool('zappex_wait_order', {
       order,
       waitSeconds: 30,
     });
@@ -118,18 +118,18 @@ async function watchProduction(mcp, observer, order, clientId) {
     }
     assert.equal(progress.status, 'in_progress', JSON.stringify(progress));
     if (!pauseChecked && progress.files.length === 1) {
-      await mcp.tool('flashflow_queue_control', {
+      await mcp.tool('zappex_queue_control', {
         action: 'pause',
         clientId,
         userAuthorized: true,
       });
-      const paused = await observer.tool('flashflow_wait_order', {
+      const paused = await observer.tool('zappex_wait_order', {
         order,
         waitSeconds: 0,
       });
       assert.equal(paused.status, 'paused');
       assert.equal(paused.files.length, 1);
-      await mcp.tool('flashflow_queue_control', {
+      await mcp.tool('zappex_queue_control', {
         action: 'resume',
         clientId,
         userAuthorized: true,
@@ -160,7 +160,7 @@ async function assertGallery(page) {
 }
 
 async function assertRevocation(page, mcp, observer, clientId, referenceId) {
-  await mcp.tool('flashflow_queue_control', {
+  await mcp.tool('zappex_queue_control', {
     action: 'pause',
     clientId,
     userAuthorized: true,
@@ -178,7 +178,7 @@ async function assertRevocation(page, mcp, observer, clientId, referenceId) {
     ],
     'Revogação sintética',
   );
-  await mcp.tool('flashflow_approve', {
+  await mcp.tool('zappex_approve', {
     number: order,
     clientId,
     userAuthorized: true,
@@ -190,16 +190,16 @@ async function assertRevocation(page, mcp, observer, clientId, referenceId) {
     .getByText('Acesso do cliente revogado.', { exact: true })
     .waitFor();
   for (let attempt = 0; attempt < 40; attempt++) {
-    if (!(await observer.tool('flashflow_browser_executor_status')).running)
+    if (!(await observer.tool('zappex_browser_executor_status')).running)
       break;
     await delay(250);
   }
   assert.equal(
-    (await observer.tool('flashflow_browser_executor_status')).running,
+    (await observer.tool('zappex_browser_executor_status')).running,
     false,
   );
   const refused = await mcp.request('tools/call', {
-    name: 'flashflow_browser_start_worker',
+    name: 'zappex_browser_start_worker',
     arguments: {},
   });
   assert.equal(refused.isError, true, 'A revoked executor must not reconnect');
@@ -244,7 +244,7 @@ async function prepareRules(mcp) {
       windowsHide: true,
     },
   );
-  const context = await mcp.tool('flashflow_creative_context');
+  const context = await mcp.tool('zappex_creative_context');
   assert.ok(JSON.stringify(context).includes('common'));
 }
 
@@ -257,7 +257,7 @@ async function importReference(mcp) {
       'base64',
     ),
   );
-  return (await mcp.tool('flashflow_import_material', { path: photo })).material
+  return (await mcp.tool('zappex_import_material', { path: photo })).material
     .id;
 }
 
@@ -274,13 +274,13 @@ async function preparePausedDispatch(
     syntheticScenes,
     'Validação nativa Windows',
   );
-  await mcp.tool('flashflow_approve', {
+  await mcp.tool('zappex_approve', {
     number: order,
     clientId,
     userAuthorized: true,
   });
   assert.equal(
-    (await observer.tool('flashflow_wait_order', { order, waitSeconds: 0 }))
+    (await observer.tool('zappex_wait_order', { order, waitSeconds: 0 }))
       .status,
     'paused',
   );
@@ -293,7 +293,7 @@ async function checkConfirmedProduction(observer, files, submissions) {
   assertDownloadIntervals(session);
   assert.equal(submissions.filter((event) => event.rpc === 'ogiZ0b').length, 1);
   assert.equal(submissions.filter((event) => event.rpc === 'eb1hJf').length, 3);
-  assert.equal((await observer.tool('flashflow_list_videos')).length, 3);
+  assert.equal((await observer.tool('zappex_list_videos')).length, 3);
 }
 
 async function runProduction(page, mcp, observer) {
@@ -306,7 +306,7 @@ async function runProduction(page, mcp, observer) {
   );
   try {
     const clientId = await pairExecutor(page, mcp);
-    await mcp.tool('flashflow_queue_control', {
+    await mcp.tool('zappex_queue_control', {
       action: 'pause',
       clientId,
       userAuthorized: true,
@@ -320,14 +320,14 @@ async function runProduction(page, mcp, observer) {
       projectId,
     );
     assert.equal(fixture.submissions.length, 0);
-    await mcp.tool('flashflow_queue_control', {
+    await mcp.tool('zappex_queue_control', {
       action: 'resume',
       clientId,
       userAuthorized: true,
     });
     const files = await watchProduction(mcp, observer, order, clientId);
     await checkConfirmedProduction(observer, files, fixture.submissions);
-    await mcp.tool('flashflow_approve', {
+    await mcp.tool('zappex_approve', {
       number: order,
       clientId,
       userAuthorized: true,
@@ -361,20 +361,20 @@ async function verifyRestart(page, mcp, observer) {
   await assertVideoFiles(proof.files);
   assert.equal(
     (
-      await observer.tool('flashflow_wait_order', {
+      await observer.tool('zappex_wait_order', {
         order: proof.order,
         waitSeconds: 0,
       })
     ).status,
     'completed',
   );
-  assert.equal((await mcp.tool('flashflow_list_videos')).length, 3);
+  assert.equal((await mcp.tool('zappex_list_videos')).length, 3);
   assert.equal(
-    (await mcp.tool('flashflow_browser_executor_status')).running,
+    (await mcp.tool('zappex_browser_executor_status')).running,
     false,
   );
   const denied = await mcp.request('tools/call', {
-    name: 'flashflow_browser_start_worker',
+    name: 'zappex_browser_start_worker',
     arguments: {},
   });
   assert.equal(denied.isError, true);

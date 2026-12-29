@@ -175,7 +175,7 @@ export function McpAgentsPanel({
           {setup && (
             <div className="space-y-3 text-sm">
               <p>
-                Adicione o servidor flashflow nas configurações MCP do seu
+                Adicione o servidor zappex nas configurações MCP do seu
                 agente. Se ele solicitar campos separados, use o comando, os
                 argumentos e as variáveis de ambiente abaixo.
               </p>

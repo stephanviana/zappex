@@ -19,7 +19,7 @@ func TestManualSetupContainsOnlyLocalStdioEntry(t *testing.T) {
 	if err := json.Unmarshal([]byte(setup.JSON), &decoded); err != nil {
 		t.Fatal(err)
 	}
-	entry := decoded.Servers["flashflow"]
+	entry := decoded.Servers["zappex"]
 	if len(entry) != 3 || entry["command"] != command || setup.Env["ZAPPEX_API_URL"] != "http://127.0.0.1:4325" || setup.Env["ZAPPEX_AGENT_WORKSPACE"] != workspace || setup.Args[0] != "--mcp" {
 		t.Fatal(setup)
 	}

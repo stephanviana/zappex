@@ -40,7 +40,7 @@ func runCLI(ctx context.Context, args []string, stdin io.Reader, stdout, stderr 
 		return false, nil
 	}
 
-	fs := flag.NewFlagSet("flashflow", flag.ContinueOnError)
+	fs := flag.NewFlagSet("zappex", flag.ContinueOnError)
 	fs.SetOutput(stderr)
 
 	var mcpMode bool
@@ -52,8 +52,8 @@ func runCLI(ctx context.Context, args []string, stdin io.Reader, stdout, stderr 
 	var offline librarycli.Options
 	var seedDir string
 
-	fs.BoolVar(&mcpMode, "mcp", false, "Executa o servidor MCP FlashFlow por stdio")
-	fs.StringVar(&installClient, "install", "", "Instala o conector MCP FlashFlow em antigravity ou codex")
+	fs.BoolVar(&mcpMode, "mcp", false, "Executa o servidor MCP Zappex por stdio")
+	fs.StringVar(&installClient, "install", "", "Instala o conector MCP Zappex em antigravity ou codex")
 	fs.StringVar(&configFile, "config", "", "Caminho explícito do arquivo de configuração MCP")
 	fs.StringVar(&workspace, "workspace", "", "Pasta de trabalho de checkout para pedidos")
 	fs.StringVar(&serverURL, "server", "", "URL HTTP local da aplicação (padrão http://127.0.0.1:4319)")
@@ -136,7 +136,7 @@ func runCLI(ctx context.Context, args []string, stdin io.Reader, stdout, stderr 
 		wsDir = filepath.Join(appenv.DataHome(home), "pedidos")
 	}
 
-	srv, err := mcp.NewFlashFlowServer(apiURL, wsDir)
+	srv, err := mcp.NewZappexServer(apiURL, wsDir)
 	if err != nil {
 		return true, fmt.Errorf("erro ao iniciar MCP: %w", err)
 	}

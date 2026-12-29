@@ -103,7 +103,7 @@ app contabiliza as gerações do plano e vincula o orçamento à autorização.
 - Identificar a modalidade de preparação no cadastro e na reserva. Versões
   anteriores continuam usando seus contratos. A presença ou ausência de um
   JSON no disco não deve mudar o significado de um pedido existente.
-- Manter produtos e variações em `flashflow_publish`. Cada variação nova leva
+- Manter produtos e variações em `zappex_publish`. Cada variação nova leva
   uma lista `scenes` com `id`, `name`, `videoPrompt`, `copy` opcional e exatamente um entre
   `imagePrompt` e `reuseImageFrom`. A referência aponta diretamente para um
   gerador anterior da mesma variação. O servidor define os IDs de execução,

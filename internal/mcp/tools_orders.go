@@ -16,7 +16,7 @@ import (
 
 func registerOrderTools(srv *StdioServer, api *AgentClient, defaultWorkspace string) {
 	srv.RegisterTool(ToolDef{
-		Name:        "flashflow_list_orders",
+		Name:        "zappex_list_orders",
 		Description: "Lista os pedidos ativos no painel, incluindo status, formatos e modelos selecionados.",
 		InputSchema: map[string]any{
 			"type": "object",
@@ -50,7 +50,7 @@ func registerOrderTools(srv *StdioServer, api *AgentClient, defaultWorkspace str
 	})
 
 	srv.RegisterTool(ToolDef{
-		Name:        "flashflow_show_order",
+		Name:        "zappex_show_order",
 		Description: "Consulta os detalhes completos, materiais e variationPlan de um pedido pelo número ou UUID.",
 		InputSchema: schemaObject([]string{"number"}, map[string]any{"number": schemaOrderRef()}),
 		Annotations: &ToolAnnotations{ReadOnlyHint: boolPtr(true)},
@@ -74,7 +74,7 @@ func registerOrderTools(srv *StdioServer, api *AgentClient, defaultWorkspace str
 	})
 
 	srv.RegisterTool(ToolDef{
-		Name:        "flashflow_checkout",
+		Name:        "zappex_checkout",
 		Description: "Reserva o pedido, captura a biblioteca local, baixa materiais verificados e cria o rascunho preparacao.json no workspace.",
 		InputSchema: schemaObject([]string{"number"}, map[string]any{
 			"number":    schemaOrderRef(),
@@ -113,7 +113,7 @@ func registerOrderTools(srv *StdioServer, api *AgentClient, defaultWorkspace str
 	})
 
 	srv.RegisterTool(ToolDef{
-		Name:        "flashflow_renew",
+		Name:        "zappex_renew",
 		Description: "Renova a reserva (lease) de preparação de um pedido.",
 		InputSchema: schemaObject([]string{"leaseId"}, map[string]any{
 			"number":  schemaOrderRef(),
@@ -155,7 +155,7 @@ func registerOrderTools(srv *StdioServer, api *AgentClient, defaultWorkspace str
 	})
 
 	srv.RegisterTool(ToolDef{
-		Name:        "flashflow_publish",
+		Name:        "zappex_publish",
 		Description: "Publica a preparação de um pedido e opcionalmente despacha imediatamente quando execute=true e userAuthorized=true.",
 		InputSchema: schemaObject([]string{"number"}, map[string]any{
 			"number":         schemaOrderRef(),
@@ -224,7 +224,7 @@ func registerOrderTools(srv *StdioServer, api *AgentClient, defaultWorkspace str
 	})
 
 	srv.RegisterTool(ToolDef{
-		Name:        "flashflow_read_material",
+		Name:        "zappex_read_material",
 		Description: "Lê um material pertencente ao pedido como imagem, texto ou recurso binário verificado por SHA-256.",
 		InputSchema: schemaObject([]string{"number", "materialId"}, map[string]any{
 			"number":     schemaOrderRef(),
@@ -291,7 +291,7 @@ func registerOrderTools(srv *StdioServer, api *AgentClient, defaultWorkspace str
 				Content: []ToolContent{{
 					Type: "resource",
 					Resource: &ResourcePayload{
-						URI:      "flashflow://materials/" + foundMat.ID,
+						URI:      "zappex://materials/" + foundMat.ID,
 						MIMEType: foundMat.MIME,
 						Blob:     base64.StdEncoding.EncodeToString(bytes),
 					},
@@ -301,7 +301,7 @@ func registerOrderTools(srv *StdioServer, api *AgentClient, defaultWorkspace str
 	})
 
 	srv.RegisterTool(ToolDef{
-		Name:        "flashflow_approve",
+		Name:        "zappex_approve",
 		Description: "Executa uma preparação publicada quando autorizada pelo usuário (userAuthorized=true).",
 		InputSchema: schemaObject([]string{"number", "userAuthorized"}, map[string]any{
 			"number":         schemaOrderRef(),

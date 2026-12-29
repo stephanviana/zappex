@@ -42,7 +42,7 @@ func ManualSetup(opts Options) (Setup, error) {
 		return Setup{}, err
 	}
 	entry := Setup{Command: command, Args: []string{"--mcp"}, Env: env}
-	raw, err := json.MarshalIndent(map[string]any{"mcpServers": map[string]any{"flashflow": entry}}, "", "  ")
+	raw, err := json.MarshalIndent(map[string]any{"mcpServers": map[string]any{"zappex": entry}}, "", "  ")
 	entry.JSON = string(raw)
 	return entry, err
 }

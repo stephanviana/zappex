@@ -12,7 +12,7 @@ import (
 
 func registerQueueAndRecoveryTools(srv *StdioServer, api *AgentClient) {
 	srv.RegisterTool(ToolDef{
-		Name:        "flashflow_queue_status",
+		Name:        "zappex_queue_status",
 		Description: "Consulta a fila, executores autorizados, estado de pausa e contagens reais de takes.",
 		InputSchema: schemaObject(nil, map[string]any{"clientId": map[string]any{"type": "string"}}),
 		Annotations: &ToolAnnotations{ReadOnlyHint: boolPtr(true)},
@@ -34,7 +34,7 @@ func registerQueueAndRecoveryTools(srv *StdioServer, api *AgentClient) {
 	})
 
 	srv.RegisterTool(ToolDef{
-		Name:        "flashflow_order_diagnostics",
+		Name:        "zappex_order_diagnostics",
 		Description: "Consulta diagnóstico completo de takes, tentativas, checkpoints, MP4s confirmados e grupos bloqueados.",
 		InputSchema: schemaObject([]string{"order"}, map[string]any{"order": schemaOrderRef()}),
 		Annotations: &ToolAnnotations{ReadOnlyHint: boolPtr(true)},
@@ -58,7 +58,7 @@ func registerQueueAndRecoveryTools(srv *StdioServer, api *AgentClient) {
 	})
 
 	srv.RegisterTool(ToolDef{
-		Name:        "flashflow_queue_control",
+		Name:        "zappex_queue_control",
 		Description: "Pausa ou retoma trabalhos já autorizados na fila quando solicitado no chat.",
 		InputSchema: schemaObject([]string{"action", "userAuthorized"}, map[string]any{
 			"action":         map[string]any{"type": "string", "enum": []string{"pause", "resume"}},
@@ -90,7 +90,7 @@ func registerQueueAndRecoveryTools(srv *StdioServer, api *AgentClient) {
 	})
 
 	srv.RegisterTool(ToolDef{
-		Name:        "flashflow_cancel_order",
+		Name:        "zappex_cancel_order",
 		Description: "Cancela um pedido ainda sem despacho.",
 		InputSchema: schemaObject([]string{"order", "userAuthorized"}, map[string]any{
 			"order":          schemaOrderRef(),
@@ -117,7 +117,7 @@ func registerQueueAndRecoveryTools(srv *StdioServer, api *AgentClient) {
 	})
 
 	srv.RegisterTool(ToolDef{
-		Name:        "flashflow_clear_orders",
+		Name:        "zappex_clear_orders",
 		Description: "Remove da lista pedidos elegíveis preservando registros e reiniciando numeração ao esvaziar.",
 		InputSchema: schemaObject([]string{"orderIds", "userAuthorized"}, map[string]any{
 			"orderIds":       map[string]any{"type": "array", "items": map[string]any{"type": "string"}, "minItems": 1, "maxItems": 200},
@@ -140,7 +140,7 @@ func registerQueueAndRecoveryTools(srv *StdioServer, api *AgentClient) {
 	})
 
 	srv.RegisterTool(ToolDef{
-		Name:        "flashflow_set_auto_retry",
+		Name:        "zappex_set_auto_retry",
 		Description: "Ativa ou revoga política de até 1 repetição automática em 24h por falha anterior ao envio.",
 		InputSchema: schemaObject([]string{"order", "requestId", "enabled", "userAuthorized"}, map[string]any{
 			"order":          schemaOrderRef(),
@@ -174,7 +174,7 @@ func registerQueueAndRecoveryTools(srv *StdioServer, api *AgentClient) {
 	})
 
 	srv.RegisterTool(ToolDef{
-		Name:        "flashflow_close_dispatch",
+		Name:        "zappex_close_dispatch",
 		Description: "Encerra definitivamente um grupo elegível preservando resultados confirmados.",
 		InputSchema: schemaObject([]string{"order", "dispatchId", "reviewHash", "preparationHash", "userAuthorized"}, map[string]any{
 			"order":           schemaOrderRef(),
@@ -211,7 +211,7 @@ func registerQueueAndRecoveryTools(srv *StdioServer, api *AgentClient) {
 	})
 
 	srv.RegisterTool(ToolDef{
-		Name:        "flashflow_wait_order",
+		Name:        "zappex_wait_order",
 		Description: "Consulta somente leitura; aguarda até o pedido parar, concluir ou a janela terminar.",
 		InputSchema: schemaObject([]string{"order"}, map[string]any{
 			"order":       schemaOrderRef(),
@@ -266,7 +266,7 @@ func registerQueueAndRecoveryTools(srv *StdioServer, api *AgentClient) {
 	})
 
 	srv.RegisterTool(ToolDef{
-		Name:        "flashflow_replace_order_image_model",
+		Name:        "zappex_replace_order_image_model",
 		Description: "Substitui o modelo de imagem de um pedido despachado intacto e com fila pausada.",
 		InputSchema: schemaObject([]string{"number", "requestId", "preparationHash", "imageModel", "userAuthorized"}, map[string]any{
 			"number":          map[string]any{"type": "integer", "minimum": 1},

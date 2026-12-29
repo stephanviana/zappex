@@ -11,7 +11,7 @@ import (
 
 func registerBrowserTools(srv *StdioServer, runtime *flowexec.Runtime, api *AgentClient) {
 	register := func(name, description string, properties map[string]any, required []string, readOnly bool, handler func(context.Context, json.RawMessage) (any, error)) {
-		srv.RegisterTool(ToolDef{Name: "flashflow_browser_" + name, Description: description, InputSchema: schemaObject(required, properties), Annotations: &ToolAnnotations{ReadOnlyHint: boolPtr(readOnly)}, Handler: func(ctx context.Context, raw json.RawMessage) (CallResult, error) {
+		srv.RegisterTool(ToolDef{Name: "zappex_browser_" + name, Description: description, InputSchema: schemaObject(required, properties), Annotations: &ToolAnnotations{ReadOnlyHint: boolPtr(readOnly)}, Handler: func(ctx context.Context, raw json.RawMessage) (CallResult, error) {
 			out, err := handler(ctx, raw)
 			if err != nil {
 				return CallResult{}, err

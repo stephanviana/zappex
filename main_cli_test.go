@@ -51,7 +51,7 @@ func TestRunCLIModeDispatch(t *testing.T) {
 	if err != nil {
 		t.Fatalf("read MCP initialize reply: %v", err)
 	}
-	if !strings.Contains(line, `"name":"flashflow"`) {
+	if !strings.Contains(line, `"name":"zappex"`) {
 		t.Fatalf("expected unified flashflow server info, got %s", line)
 	}
 

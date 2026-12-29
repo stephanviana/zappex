@@ -100,11 +100,6 @@ Preserve identificadores e entradas persistidas ao alterar nomes no código.
 
 O pedido direto de preparar um pedido inclui executar pelo MCP, com execute=true
 e userAuthorized=true. Apenas preparação ou revisão sem execução usa false.
-Acompanhe cada UUID com flashflow_wait_order até conclusão ou interrupção,
+Acompanhe cada UUID com zappex_wait_order até conclusão ou interrupção,
 salvo dispensa explícita. Não repetir nem retomar falhas automaticamente.
 Consulte diagnósticos em pausa, falha, desconexão ou resultado incerto.
-
-Atualize README.md com comandos e configuração reais. Consulte agentmemory ao
-retomar decisões anteriores e confira sua validade no código. Preserve segredos
-fora do Git, documentos e memória. Comandos de manutenção não autorizam
-operações sobre instalações existentes nem limpeza dos dados do usuário.

@@ -20,7 +20,7 @@ func persistentExecutable(path string) (string, error) {
 		path = exe
 	}
 	if !filepath.IsAbs(path) {
-		return "", errors.New("O executável FlashFlow deve usar caminho absoluto.")
+		return "", errors.New("O executável Zappex deve usar caminho absoluto.")
 	}
 	path = filepath.Clean(path)
 	name := strings.ToLower(filepath.Base(path))
@@ -28,11 +28,11 @@ func persistentExecutable(path string) (string, error) {
 	bridge := filepath.Base(filepath.Dir(dir)) == ".cache" && strings.HasPrefix(filepath.Base(dir), "dev-")
 	if bridge || strings.Contains(filepath.ToSlash(path), "/go-build") ||
 		strings.HasSuffix(name, ".test") || strings.HasSuffix(name, ".test.exe") {
-		return "", errors.New("Instale o MCP pelo FlashFlow em um caminho permanente. A ponte e os testes usam executáveis temporários.")
+		return "", errors.New("Instale o MCP pelo Zappex em um caminho permanente. A ponte e os testes usam executáveis temporários.")
 	}
 	info, err := os.Stat(path)
 	if err != nil || !info.Mode().IsRegular() || (runtime.GOOS != "windows" && info.Mode().Perm()&0111 == 0) {
-		return "", errors.New("O executável FlashFlow não está disponível no caminho indicado.")
+		return "", errors.New("O executável Zappex não está disponível no caminho indicado.")
 	}
 	return path, nil
 }

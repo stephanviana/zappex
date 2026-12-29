@@ -115,10 +115,10 @@ Criação de projeto, configuração de geração, upload, seleção de frame e 
 usam controles da interface. Download usa o Chrome e só conclui após confirmar
 GUID, bytes e cabeçalho MP4. RPC de geração direta não é utilizada.
 
-As ferramentas de pedido incluem `flashflow_list_orders`, `flashflow_checkout`,
-`flashflow_publish`, `flashflow_approve` e `flashflow_wait_order`. Execução exige
+As ferramentas de pedido incluem `zappex_list_orders`, `zappex_checkout`,
+`zappex_publish`, `zappex_approve` e `zappex_wait_order`. Execução exige
 autorização específica no chat. Uma revisão ou recuperação não repete gerações
-anteriores. `flashflow_browser_recover_download` consome uma autorização de
+anteriores. `zappex_browser_recover_download` consome uma autorização de
 recuperação existente e baixa somente o vídeo já registrado.
 
 ### Formatos com cenas livres

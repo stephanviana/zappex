@@ -34,9 +34,9 @@ O ZIP inclui checksums para conferir os textos. O manifesto e os checksums são
 arquivos de distribuição e não são instalados na biblioteca editável. Atualizar
 o aplicativo preserva as instruções locais.
 
-O MCP flashflow_creative_context entrega os arquivos e seu hash. O agente pode
-usar flashflow_library_read e flashflow_library_save ou editar a pasta local.
-Ao reservar um pedido do painel, flashflow_checkout captura base.md e os MDs
+O MCP zappex_creative_context entrega os arquivos e seu hash. O agente pode
+usar zappex_library_read e zappex_library_save ou editar a pasta local.
+Ao reservar um pedido do painel, zappex_checkout captura base.md e os MDs
 selecionados no SQLite. A publicação usa a captura da reserva, mesmo após
 alterações locais. Não é necessária publicação manual da biblioteca.
 

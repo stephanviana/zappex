@@ -67,7 +67,7 @@ export class EmbeddedMcpClient {
       capabilities: {},
       clientInfo: { name: this.name, version: 'synthetic-validation' },
     });
-    assert.equal(hello.serverInfo.name, 'flashflow');
+    assert.equal(hello.serverInfo.name, 'zappex');
     assert.equal(hello.protocolVersion, protocolVersion);
     this.child.stdin.write(
       JSON.stringify({ jsonrpc: '2.0', method: 'notifications/initialized' }) +

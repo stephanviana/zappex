@@ -98,7 +98,7 @@ func runProductionDownloads(t *testing.T, panel bool, sizes ...int) {
 	if _, err := mutations.Control(ctx, receipt.ClientID, "pause", true); err != nil {
 		t.Fatal(err)
 	}
-	stdio, err := NewFlashFlowServer(srv.BaseURL(), filepath.Join(root, "workspace"))
+	stdio, err := NewZappexServer(srv.BaseURL(), filepath.Join(root, "workspace"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -115,7 +115,7 @@ func runProductionDownloads(t *testing.T, panel bool, sizes ...int) {
 	if err := os.WriteFile(photo, pngSample(), 0600); err != nil {
 		t.Fatal(err)
 	}
-	imported := rpc.callTool("flashflow_import_material", map[string]any{"path": photo})
+	imported := rpc.callTool("zappex_import_material", map[string]any{"path": photo})
 	var material struct {
 		Material struct {
 			ID string `json:"id"`
@@ -129,7 +129,7 @@ func runProductionDownloads(t *testing.T, panel bool, sizes ...int) {
 	if panel {
 		created = createPanelFixture(t, ctx, rpc, srv.BaseURL(), configuration.Paths.LibraryDir, productionID, material.Material.ID, expected)
 	} else {
-		created = rpc.callTool("flashflow_create_production", map[string]any{"production": orders.Production{ID: productionID, Name: "E2E", ReferenceID: material.Material.ID, Scenes: []orders.Scene{
+		created = rpc.callTool("zappex_create_production", map[string]any{"production": orders.Production{ID: productionID, Name: "E2E", ReferenceID: material.Material.ID, Scenes: []orders.Scene{
 			{ID: "first", Name: "Gancho", ImagePrompt: "Synthetic image prompt", VideoPrompt: "Synthetic video prompt"},
 			{ID: "second", Name: "Body", ReuseImageFrom: "first", VideoPrompt: "Synthetic video prompt"},
 			{ID: "third", Name: "CTA", ReuseImageFrom: "first", VideoPrompt: "Synthetic video prompt"},
@@ -138,7 +138,7 @@ func runProductionDownloads(t *testing.T, panel bool, sizes ...int) {
 	if created["isError"] == true {
 		t.Fatal(created)
 	}
-	rpc.callTool("flashflow_approve", map[string]any{"number": productionID, "userAuthorized": true})
+	rpc.callTool("zappex_approve", map[string]any{"number": productionID, "userAuthorized": true})
 	records, err := batches.NewDispatchStore(database).ListOpenForClient(ctx, receipt.ClientID)
 	if err != nil || len(records) != 1 {
 		t.Fatal(records, err)
@@ -153,9 +153,9 @@ func runProductionDownloads(t *testing.T, panel bool, sizes ...int) {
 	if _, err := runtime.Start(ctx); err != nil {
 		t.Fatal(err)
 	}
-	rpc.callTool("flashflow_queue_control", map[string]any{"action": "resume", "clientId": receipt.ClientID, "userAuthorized": true})
+	rpc.callTool("zappex_queue_control", map[string]any{"action": "resume", "clientId": receipt.ClientID, "userAuthorized": true})
 	for {
-		result := rpc.callTool("flashflow_wait_order", map[string]any{"order": productionID, "waitSeconds": 30})
+		result := rpc.callTool("zappex_wait_order", map[string]any{"order": productionID, "waitSeconds": 30})
 		var snapshot orders.OrderMonitorSnapshot
 		if err := json.Unmarshal([]byte(result["content"].([]any)[0].(map[string]any)["text"].(string)), &snapshot); err != nil {
 			t.Fatal(err)
@@ -178,8 +178,8 @@ func runProductionDownloads(t *testing.T, panel bool, sizes ...int) {
 			t.Fatal(ctx.Err())
 		}
 	}
-	rpc.callTool("flashflow_list_videos", map[string]any{})
-	rpc.callTool("flashflow_approve", map[string]any{"number": productionID, "userAuthorized": true})
+	rpc.callTool("zappex_list_videos", map[string]any{})
+	rpc.callTool("zappex_approve", map[string]any{"number": productionID, "userAuthorized": true})
 	runtime.Close()
 	if err := srv.Shutdown(context.Background()); err != nil {
 		t.Fatal(err)

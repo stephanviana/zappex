@@ -101,7 +101,7 @@ func (a *ExecutorAPI) Host() string { return a.host }
 // ClientID returns the paired clientId or returns a clear pairing-required error.
 func (a *ExecutorAPI) ClientID() (string, error) {
 	if a.clientID == "" {
-		return "", NewExecutionError("executor_not_paired", "Use flashflow_browser_pair e confirme a conexão em /connect.", true, false)
+		return "", NewExecutionError("executor_not_paired", "Use zappex_browser_pair e confirme a conexão em /connect.", true, false)
 	}
 	return a.clientID, nil
 }

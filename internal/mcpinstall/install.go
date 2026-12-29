@@ -21,7 +21,7 @@ const ClientAntigravity = "antigravity"
 // ClientCodex targets OpenAI Codex CLI TOML MCP configuration.
 const ClientCodex = "codex"
 
-// Options configures installing the integrated FlashFlow MCP entry (--mcp).
+// Options configures installing the integrated Zappex MCP entry (--mcp).
 type Options struct {
 	BackupAuthorized bool   `json:"backupAuthorized,omitempty"`
 	Client           string `json:"client"`
@@ -130,18 +130,18 @@ func Install(opts Options) (Result, error) {
 		}
 	}
 
-	prevBatch, err := existingServerMap(servers, "flashflow")
+	prevBatch, err := existingServerMap(servers, "zappex")
 	if err != nil {
 		return Result{}, err
 	}
-	prevEnv, err := readEnvMap(prevBatch, "flashflow.env")
+	prevEnv, err := readEnvMap(prevBatch, "zappex.env")
 	if err != nil {
 		return Result{}, err
 	}
 
 	workspace := opts.Workspace
 	if workspace == "" {
-		if w, ok := prevEnv["ZAPPEX_AGENT_WORKSPACE"]; ok && w != "" {
+		if w := appenv.FromMap(prevEnv, "ZAPPEX_AGENT_WORKSPACE"); w != "" {
 			workspace = w
 		} else {
 			workspace = filepath.Join(appenv.DataHome(home), "pedidos")
@@ -154,7 +154,7 @@ func Install(opts Options) (Result, error) {
 
 	serverURL := opts.ServerURL
 	if serverURL == "" {
-		if s, ok := prevEnv["ZAPPEX_API_URL"]; ok && s != "" {
+		if s := appenv.FromMap(prevEnv, "ZAPPEX_API_URL"); s != "" {
 			serverURL = s
 		} else {
 			serverURL = "http://127.0.0.1:4319"
@@ -176,7 +176,7 @@ func Install(opts Options) (Result, error) {
 	batchEntry["command"] = commandPath
 	batchEntry["args"] = []string{"--mcp"}
 	batchEntry["env"] = nextEnv
-	servers["flashflow"] = batchEntry
+	servers["zappex"] = batchEntry
 
 	root[serverKey] = servers
 	serialized, err := serializeConfigMap(root, codex)
@@ -277,12 +277,16 @@ func unwrapNestedMcpServers(servers map[string]any) error {
 		return nil
 	}
 	nested, ok := nestedRaw.(map[string]any)
-	if !ok || len(nested) != 1 || nested["flashflow"] == nil || servers["flashflow"] != nil {
-		return errors.New("Há uma camada mcpServers adicional com entradas conflitantes. A instalação preservou o arquivo original.")
+	if ok && len(nested) == 1 {
+		for _, name := range []string{"zappex", "flashflow"} {
+			if nested[name] != nil && servers[name] == nil {
+				servers[name] = nested[name]
+				delete(servers, "mcpServers")
+				return nil
+			}
+		}
 	}
-	servers["flashflow"] = nested["flashflow"]
-	delete(servers, "mcpServers")
-	return nil
+	return errors.New("Há uma camada mcpServers adicional com entradas conflitantes. A instalação preservou o arquivo original.")
 }
 
 func existingServerMap(servers map[string]any, name string) (map[string]any, error) {

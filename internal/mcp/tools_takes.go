@@ -8,7 +8,7 @@ import (
 
 func registerTakeAndRevisionTools(srv *StdioServer, api *AgentClient) {
 	srv.RegisterTool(ToolDef{
-		Name:        "flashflow_review_take",
+		Name:        "zappex_review_take",
 		Description: "Consulta um take com falha ou concluído, a imagem registrada, textos, tentativas e instruções capturadas.",
 		InputSchema: schemaObject([]string{"taskId"}, map[string]any{"taskId": map[string]any{"type": "string"}}),
 		Annotations: &ToolAnnotations{ReadOnlyHint: boolPtr(true)},
@@ -28,7 +28,7 @@ func registerTakeAndRevisionTools(srv *StdioServer, api *AgentClient) {
 	})
 
 	srv.RegisterTool(ToolDef{
-		Name:        "flashflow_prepare_take_revision",
+		Name:        "zappex_prepare_take_revision",
 		Description: "Prepara revisão de copy/prompt preservando a imagem confirmada e opcionalmente enfileira (execute=true, userAuthorized=true).",
 		InputSchema: schemaObject([]string{"taskId", "requestId", "expectedRevision", "content"}, map[string]any{
 			"taskId":           map[string]any{"type": "string"},
@@ -79,7 +79,7 @@ func registerTakeAndRevisionTools(srv *StdioServer, api *AgentClient) {
 	})
 
 	srv.RegisterTool(ToolDef{
-		Name:        "flashflow_approve_take_revision",
+		Name:        "zappex_approve_take_revision",
 		Description: "Enfileira uma versão revisada preparada anteriormente sem nova imagem.",
 		InputSchema: schemaObject([]string{"taskId", "revisionId", "userAuthorized"}, map[string]any{
 			"taskId":         map[string]any{"type": "string"},
@@ -117,7 +117,7 @@ func registerTakeAndRevisionTools(srv *StdioServer, api *AgentClient) {
 	})
 
 	srv.RegisterTool(ToolDef{
-		Name:        "flashflow_authorize_download_recovery",
+		Name:        "zappex_authorize_download_recovery",
 		Description: "Autoriza recuperar apenas o download de um vídeo já enviado pelo navegador em take incerto.",
 		InputSchema: schemaObject([]string{"taskId", "requestId", "expectedRevision", "userAuthorized"}, map[string]any{
 			"taskId":           map[string]any{"type": "string"},
@@ -149,7 +149,7 @@ func registerTakeAndRevisionTools(srv *StdioServer, api *AgentClient) {
 	})
 
 	srv.RegisterTool(ToolDef{
-		Name:        "flashflow_download_recovery_status",
+		Name:        "zappex_download_recovery_status",
 		Description: "Consulta a recuperação de download sem iniciar ou repetir gerações.",
 		InputSchema: schemaObject([]string{"recoveryId"}, map[string]any{"recoveryId": map[string]any{"type": "string"}}),
 		Annotations: &ToolAnnotations{ReadOnlyHint: boolPtr(true)},
@@ -169,7 +169,7 @@ func registerTakeAndRevisionTools(srv *StdioServer, api *AgentClient) {
 	})
 
 	srv.RegisterTool(ToolDef{
-		Name:        "flashflow_cancel_take",
+		Name:        "zappex_cancel_take",
 		Description: "Cancela um take pendente ('queued') preservando o histórico.",
 		InputSchema: schemaObject([]string{"order", "taskId", "expectedRevision", "userAuthorized"}, map[string]any{
 			"order":            schemaOrderRef(),
@@ -203,7 +203,7 @@ func registerTakeAndRevisionTools(srv *StdioServer, api *AgentClient) {
 	})
 
 	srv.RegisterTool(ToolDef{
-		Name:        "flashflow_resolve_take",
+		Name:        "zappex_resolve_take",
 		Description: "Registra a decisão autorizada sobre um take incerto, sem retomar a fila. Confira task.review e prefira recuperar o download se canRecover. Use failed para encerrar e not_submitted apenas após confirmar ausência de envio.",
 		InputSchema: schemaObject([]string{"order", "taskId", "expectedRevision", "outcome", "userAuthorized"}, map[string]any{
 			"order":            schemaOrderRef(),
@@ -247,7 +247,7 @@ func registerTakeAndRevisionTools(srv *StdioServer, api *AgentClient) {
 	})
 
 	srv.RegisterTool(ToolDef{
-		Name:        "flashflow_retry_take",
+		Name:        "zappex_retry_take",
 		Description: "Enfileira uma nova tentativa de take com falha confirmada respeitando imagem já existente e zero fallback.",
 		InputSchema: schemaObject([]string{"order", "taskId", "expectedRevision", "requestId", "confirmedFailure", "imageGenerations", "userAuthorized"}, map[string]any{
 			"order":            schemaOrderRef(),

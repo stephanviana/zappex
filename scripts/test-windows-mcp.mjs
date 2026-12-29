@@ -52,7 +52,7 @@ console.log(
       '$replies=@($output.Result.Split([char]10,[StringSplitOptions]::RemoveEmptyEntries) | ForEach-Object { $_ | ConvertFrom-Json })',
       '$hello=$replies | Where-Object { $_.id -eq 1 }',
       '$tools=$replies | Where-Object { $_.id -eq 2 }',
-      'if($hello.result.serverInfo.name -ne "flashflow" -or $tools.result.tools.Count -ne 46){throw "Unexpected embedded MCP response"}',
+      'if($hello.result.serverInfo.name -ne "zappex" -or $tools.result.tools.Count -ne 46){throw "Unexpected embedded MCP response"}',
       '@{server=$hello.result.serverInfo.name;tools=$tools.result.tools.Count;exitCode=$process.ExitCode} | ConvertTo-Json -Compress',
     ].join('; '),
   ),

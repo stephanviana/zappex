@@ -21,19 +21,19 @@ flowchart LR
 
 ## Fluxo disponível
 
-1. Consultar flashflow_creative_context e ler os arquivos aplicáveis.
-2. Importar a referência com flashflow_import_material ou usar um material já
+1. Consultar zappex_creative_context e ler os arquivos aplicáveis.
+2. Importar a referência com zappex_import_material ou usar um material já
    registrado. O caminho é local ao processo MCP.
-3. Registrar flashflow_create_production com UUID, nome, referenceId e scenes.
+3. Registrar zappex_create_production com UUID, nome, referenceId e scenes.
    Cada cena tem ID, nome e videoPrompt. Uma cena geradora tem imagePrompt.
    Uma reutilização indica reuseImageFrom com o ID do gerador anterior.
    A fala opcional precisa constar exatamente no prompt. contextHash opcional
    registra o hash do contexto usado pelo agente.
 4. O registro retorna o pedido preparado. Para executar após autorização do
-   usuário no chat, usar flashflow_approve com number igual ao UUID e
+   usuário no chat, usar zappex_approve com number igual ao UUID e
    userAuthorized=true. O destino exige um executor pareado e autorizado.
-5. Acompanhar flashflow_wait_order e os diagnósticos existentes pelo UUID.
-6. Consultar flashflow_list_videos ou a aba Vídeos. A pasta de um card é obtida
+5. Acompanhar zappex_wait_order e os diagnósticos existentes pelo UUID.
+6. Consultar zappex_list_videos ou a aba Vídeos. A pasta de um card é obtida
    pelo ID do registro. A interface não carrega os bytes do MP4.
 
 Produções desta versão suportam uma referência principal, 9:16, modelos

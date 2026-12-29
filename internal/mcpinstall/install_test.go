@@ -11,7 +11,7 @@ import (
 
 func absExeForTest(t *testing.T) string {
 	t.Helper()
-	name := "flashflow"
+	name := "zappex"
 	if runtime.GOOS == "windows" {
 		name += ".exe"
 	}
@@ -58,10 +58,10 @@ func TestAntigravityAndCodexInstallPreservesExistingAndCreatesBackups(t *testing
 		t.Fatalf("unmarshal json after: %v", err)
 	}
 	servers := parsed["mcpServers"].(map[string]any)
-	if servers["other-server"] == nil || servers["flashflow"] == nil {
-		t.Fatalf("expected both other-server and flashflow, got %#v", servers)
+	if servers["other-server"] == nil || servers["zappex"] == nil {
+		t.Fatalf("expected both other-server and zappex, got %#v", servers)
 	}
-	ffEntry := servers["flashflow"].(map[string]any)
+	ffEntry := servers["zappex"].(map[string]any)
 	ffArgs, _ := ffEntry["args"].([]any)
 	if len(ffArgs) != 1 || ffArgs[0] != "--mcp" {
 		t.Fatalf("expected args [\"--mcp\"], got %#v", ffEntry["args"])
@@ -69,7 +69,7 @@ func TestAntigravityAndCodexInstallPreservesExistingAndCreatesBackups(t *testing
 
 	// Refuse overwriting a remote server URL cleanly.
 	remoteCfg := filepath.Join(t.TempDir(), "remote.json")
-	_ = os.WriteFile(remoteCfg, []byte(`{"mcpServers":{"flashflow":{"url":"https://example.com"}}}`), 0o600)
+	_ = os.WriteFile(remoteCfg, []byte(`{"mcpServers":{"zappex":{"url":"https://example.com"}}}`), 0o600)
 	if _, err := Install(Options{BackupAuthorized: true, Client: ClientAntigravity, HomeDir: home, ConfigFile: remoteCfg, CommandPath: cmdPath}); err == nil {
 		t.Fatal("expected remote URL mcp_servers entry to fail safely")
 	}
@@ -125,7 +125,7 @@ func TestPersistentMCPEntry(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	entry := config["mcp_servers"].(map[string]any)["flashflow"].(map[string]any)
+	entry := config["mcp_servers"].(map[string]any)["zappex"].(map[string]any)
 	env, err := readEnvMap(entry, "env")
 	if err != nil || entry["command"] != opts.CommandPath || env["ZAPPEX_BROWSER_HOME"] != os.Getenv("ZAPPEX_BROWSER_HOME") || env["ZAPPEX_BROWSER_PROFILE"] != "profile-A" {
 		t.Fatalf("entry %#v, err %v", entry, err)
@@ -138,7 +138,7 @@ func TestPersistentMCPEntry(t *testing.T) {
 
 func TestRejectTemporaryOrMissingExecutable(t *testing.T) {
 	root := t.TempDir()
-	bridge := filepath.Join(root, ".cache", "dev-session", "flashflow-1.exe")
+	bridge := filepath.Join(root, ".cache", "dev-session", "zappex-1.exe")
 	if err := os.MkdirAll(filepath.Dir(bridge), 0700); err != nil {
 		t.Fatal(err)
 	}

@@ -148,7 +148,7 @@ func OpenExistingProject(ctx context.Context, sess *PageSession, projectID strin
 		return snap, nil
 	}
 	if snap.State == "login-required" {
-		return snap, Errorf("login_required", "Faça login no Google Flow usando flashflow_browser_login antes de abrir o projeto.")
+		return snap, Errorf("login_required", "Faça login no Google Flow usando zappex_browser_login antes de abrir o projeto.")
 	}
 	draft, _ := ComposerText(ctx, sess)
 	if strings.TrimSpace(draft) != "" {
@@ -212,7 +212,7 @@ func RequireIdleProject(ctx context.Context, sess *PageSession, projectID string
 		return snap, err
 	}
 	if snap.State == "login-required" {
-		return snap, Errorf("login_required", "Faça login no Google Flow usando flashflow_browser_login.")
+		return snap, Errorf("login_required", "Faça login no Google Flow usando zappex_browser_login.")
 	}
 	if snap.State != "ready" {
 		return snap, Errorf("wrong_page", "A aba selecionada (%s) não está pronta no projeto %s.", snap.URL, projectID)

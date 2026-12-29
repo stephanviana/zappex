@@ -13,7 +13,7 @@ import (
 
 func registerLibraryAndDispatchTools(srv *StdioServer, api *AgentClient) {
 	srv.RegisterTool(ToolDef{
-		Name:        "flashflow_status",
+		Name:        "zappex_status",
 		Description: "Consulta extensões/executores autorizados, conexão e contrato ativo da aplicação.",
 		InputSchema: schemaObject(nil, map[string]any{}),
 		Annotations: &ToolAnnotations{ReadOnlyHint: boolPtr(true)},
@@ -30,7 +30,7 @@ func registerLibraryAndDispatchTools(srv *StdioServer, api *AgentClient) {
 	})
 
 	srv.RegisterTool(ToolDef{
-		Name:        "flashflow_library_status",
+		Name:        "zappex_library_status",
 		Description: "Consulta o catálogo de instruções oficiais e pessoais, origens, hash e problemas.",
 		InputSchema: schemaObject(nil, map[string]any{}),
 		Annotations: &ToolAnnotations{ReadOnlyHint: boolPtr(true)},
@@ -44,7 +44,7 @@ func registerLibraryAndDispatchTools(srv *StdioServer, api *AgentClient) {
 	})
 
 	srv.RegisterTool(ToolDef{
-		Name:        "flashflow_library_read",
+		Name:        "zappex_library_read",
 		Description: "Lê um arquivo da biblioteca criativa local ou de uma captura (revision).",
 		InputSchema: schemaObject(nil, map[string]any{
 			"path":     map[string]any{"type": "string"},
@@ -65,7 +65,7 @@ func registerLibraryAndDispatchTools(srv *StdioServer, api *AgentClient) {
 	})
 
 	srv.RegisterTool(ToolDef{
-		Name:        "flashflow_library_save",
+		Name:        "zappex_library_save",
 		Description: "Grava na biblioteca pessoal com o draftHash do catálogo. O mesmo caminho tem prioridade sobre a versão oficial. Capturas anteriores são preservadas.",
 		InputSchema: schemaObject([]string{"text", "expectedDraftHash"}, map[string]any{
 			"path":              map[string]any{"type": "string"},
@@ -86,7 +86,7 @@ func registerLibraryAndDispatchTools(srv *StdioServer, api *AgentClient) {
 	})
 
 	srv.RegisterTool(ToolDef{
-		Name:        "flashflow_review_dispatch",
+		Name:        "zappex_review_dispatch",
 		Description: "Revisa um grupo de despacho bloqueado, pendente ou finalizado sem reenviar.",
 		InputSchema: schemaObject([]string{"number", "dispatchId"}, map[string]any{
 			"number":     schemaOrderRef(),
@@ -114,7 +114,7 @@ func registerLibraryAndDispatchTools(srv *StdioServer, api *AgentClient) {
 	})
 
 	srv.RegisterTool(ToolDef{
-		Name:        "flashflow_resume_dispatch",
+		Name:        "zappex_resume_dispatch",
 		Description: "Retoma somente um grupo comprovadamente não enviado antes da criação do projeto após autorização explícita.",
 		InputSchema: schemaObject([]string{"number", "dispatchId", "reviewHash", "preparationHash", "userAuthorized"}, map[string]any{
 			"number":          schemaOrderRef(),
@@ -152,7 +152,7 @@ func registerLibraryAndDispatchTools(srv *StdioServer, api *AgentClient) {
 	})
 
 	srv.RegisterResource(ResourceDef{
-		URI:         "flashflow://library/status",
+		URI:         "zappex://library/status",
 		Name:        "biblioteca",
 		Description: "Estado e histórico da biblioteca criativa",
 		MIMEType:    "application/json",
@@ -163,7 +163,7 @@ func registerLibraryAndDispatchTools(srv *StdioServer, api *AgentClient) {
 			}
 			raw, _ := json.Marshal(status)
 			return ResourcePayload{
-				URI:      "flashflow://library/status",
+				URI:      "zappex://library/status",
 				MIMEType: "application/json",
 				Text:     string(raw),
 			}, nil

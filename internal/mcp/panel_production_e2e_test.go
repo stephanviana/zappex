@@ -24,7 +24,7 @@ func createPanelFixture(t *testing.T, ctx context.Context, rpc *stdioRPCClient, 
 	if err := api.PostJSON(ctx, "/manage/orders", draft, &result); err != nil {
 		t.Fatal(err)
 	}
-	checked := rpc.callTool("flashflow_checkout", map[string]any{"number": id})
+	checked := rpc.callTool("zappex_checkout", map[string]any{"number": id})
 	var checkout CheckoutResult
 	raw := checked["content"].([]any)[0].(map[string]any)["text"].(string)
 	if err := json.Unmarshal([]byte(raw), &checkout); err != nil || len(checkout.VariationPlan) != 1 {
@@ -39,5 +39,5 @@ func createPanelFixture(t *testing.T, ctx context.Context, rpc *stdioRPCClient, 
 	if len(sizes) > 0 && sizes[0] == 1 {
 		pub.Products[0].Variations[0].Scenes = []orders.Scene{{ID: "produto", Name: "Produto", ImagePrompt: "Synthetic image prompt", VideoPrompt: "Som ambiente. Sem fala ou narração."}}
 	}
-	return rpc.callTool("flashflow_publish", map[string]any{"number": id, "preparation": pub, "execute": false})
+	return rpc.callTool("zappex_publish", map[string]any{"number": id, "preparation": pub, "execute": false})
 }
