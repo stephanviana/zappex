@@ -34,6 +34,7 @@ type EnvironmentInfo struct {
 	MaterialsDir     string               `json:"materialsDir"`
 	LibraryDir       string               `json:"libraryDir"`
 	VideosDir        string               `json:"videosDir"`
+	AgentWorkspace   string               `json:"agentWorkspace"`
 	ImageModels      []orders.ModelOption `json:"imageModels"`
 	VideoModels      []orders.ModelOption `json:"videoModels"`
 	CloneModes       []orders.ModelOption `json:"cloneModes"`
@@ -81,6 +82,7 @@ func (s *Service) Environment() EnvironmentInfo {
 		MaterialsDir:     s.paths.MaterialsDir,
 		LibraryDir:       s.paths.LibraryDir,
 		VideosDir:        s.paths.VideosDir,
+		AgentWorkspace:   agentWorkspace(),
 		ImageModels:      orders.ImageModels,
 		VideoModels:      orders.VideoModels,
 		CloneModes:       orders.CloneModes,
@@ -193,6 +195,8 @@ func (s *Service) OpenFolder(target string) error {
 		folder = s.paths.LibraryDir
 	case "videos":
 		folder = s.paths.VideosDir
+	case "workspace":
+		folder = agentWorkspace()
 	default:
 		return fmt.Errorf("pasta desconhecida: %s", target)
 	}

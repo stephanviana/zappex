@@ -1,5 +1,10 @@
 # Zappex
 
+Aplicativo Go na raiz, com módulo Go, workspace pnpm, lockfiles,
+scripts e testes próprios. O módulo Go é zappex.
+Wails 3.1.0, Go 1.27.4, React 19.3.1, TypeScript estrito, Tailwind CSS 4.3.5,
+componentes shadcn/ui locais, Vite 8.4.4 e pnpm 12.15.0. Não instalar CLI global.
+
 O backend Go possui domínio de pedidos/biblioteca, SQLite v20, materiais por hash,
 HTTP/WS em loopback, pareamento P-256, validador, fila persistente e executor
 Chrome via CDP. O MCP está embutido no próprio executável do aplicativo

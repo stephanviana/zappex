@@ -160,6 +160,7 @@ export interface FormatsSnapshot {
 }
 
 export interface EnvironmentInfo {
+  agentWorkspace: string;
   rootDir: string;
   databasePath: string;
   materialsDir: string;
@@ -245,7 +246,9 @@ export async function cleanupMaterials(ids: string[]): Promise<CleanupResult> {
   return callService<CleanupResult>('CleanupMaterials', ids);
 }
 
-export async function openFolder(target: 'library' | 'videos'): Promise<void> {
+export async function openFolder(
+  target: 'library' | 'videos' | 'workspace',
+): Promise<void> {
   return callService<void>('OpenFolder', target);
 }
 

@@ -177,6 +177,12 @@ stdio. Mantenha o app aberto para a API de pedidos e fila. O processo MCP
 não abre outra janela, banco de pedidos ou servidor HTTP. Os conectores
 legados continuam cadastrados até uma troca explícita.
 
+Use um caminho permanente para o app. A ponte de desenvolvimento recompila
+em caminhos temporários e o instalador recusa registrá-los. O Codex usa
+`--codex-home`, `CODEX_HOME` ou a pasta padrão, nessa ordem. A CLI também
+aceita `zappex --install codex`, `--server`, `--workspace` e `--config`.
+Os modos `--mcp`, `--install` e `--seed` são exclusivos.
+
 No Codex executado no WSL, o próprio executável Windows pode ser registrado
 pelo caminho Linux estável, usando a interoperabilidade já disponível no WSL:
 

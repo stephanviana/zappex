@@ -33,6 +33,17 @@ func TestGeneralRulesReadUsesEffectiveCatalogWithoutCreatingPersonalDirectory(t 
 	}
 }
 
+func TestWorkspacePathResolutionDoesNotInitializeDirectory(t *testing.T) {
+	target := filepath.Join(t.TempDir(), "agent", "workspace")
+	t.Setenv("ZAPPEX_AGENT_WORKSPACE", target)
+	if resolved := agentWorkspace(); resolved != target {
+		t.Fatal(resolved)
+	}
+	if _, err := os.Stat(target); !os.IsNotExist(err) {
+		t.Fatal("path resolution created a directory", err)
+	}
+}
+
 func TestCopyAllRulesKeepsOriginsAndGeneralRulesMode(t *testing.T) {
 	root := t.TempDir()
 	official := filepath.Join(root, "official")
