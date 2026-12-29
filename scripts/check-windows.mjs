@@ -12,12 +12,12 @@ const tools = await prepareWindowsTools([
 ]);
 const script = await windowsPath(resolve(tools, 'inspect-window.mjs'));
 const variables = [
-  'FLASHFLOW_DEV_DEBUG_PORT',
-  'FLASHFLOW_DEV_VITE_PORT',
-  'FLASHFLOW_DEV_EXPECT_HEADING',
-  'FLASHFLOW_DEV_SCREENSHOT',
-  'FLASHFLOW_DEV_HMR_TOKEN',
-  'FLASHFLOW_DEV_HMR_ACTION',
+  'ZAPPEX_DEV_DEBUG_PORT',
+  'ZAPPEX_DEV_VITE_PORT',
+  'ZAPPEX_DEV_EXPECT_HEADING',
+  'ZAPPEX_DEV_SCREENSHOT',
+  'ZAPPEX_DEV_HMR_TOKEN',
+  'ZAPPEX_DEV_HMR_ACTION',
 ]
   .filter((name) => process.env[name] !== undefined)
   .map((name) => `$env:${name}=${windowsLiteral(process.env[name])}`);

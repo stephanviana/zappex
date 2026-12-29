@@ -18,11 +18,11 @@ import (
 func TestConfigProfilesAndSettingsPersistence(t *testing.T) {
 	home := t.TempDir()
 	browserHome := filepath.Join(home, "custom-browser")
-	t.Setenv("FLASHFLOW_HOME", home)
-	t.Setenv("FLASHFLOW_BROWSER_HOME", browserHome)
-	t.Setenv("FLASHFLOW_BROWSER_PROFILE", "")
-	t.Setenv("FLASHFLOW_BROWSER_CHROME", "")
-	t.Setenv("FLASHFLOW_DOWNLOADS_DIR", filepath.Join(home, "Downloads"))
+	t.Setenv("ZAPPEX_HOME", home)
+	t.Setenv("ZAPPEX_BROWSER_HOME", browserHome)
+	t.Setenv("ZAPPEX_BROWSER_PROFILE", "")
+	t.Setenv("ZAPPEX_BROWSER_CHROME", "")
+	t.Setenv("ZAPPEX_DOWNLOADS_DIR", filepath.Join(home, "Downloads"))
 
 	cfg, err := LoadConfig()
 	if err != nil {

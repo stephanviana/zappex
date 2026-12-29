@@ -21,7 +21,7 @@ for (const directory of directories) {
 }
 sessions.sort((a, b) => b.at - a.at);
 if (!sessions.length) throw Error('Start pnpm dev:win before this test');
-const path = process.env.FLASHFLOW_DEV_SESSION ?? sessions[0].path;
+const path = process.env.ZAPPEX_DEV_SESSION ?? sessions[0].path;
 const state = async () => JSON.parse(await readFile(path, 'utf8'));
 async function waitForNewProcess(previous) {
   let lastError;
@@ -35,8 +35,8 @@ async function waitForNewProcess(previous) {
           {
             env: {
               ...process.env,
-              FLASHFLOW_DEV_DEBUG_PORT: String(current.debugPort),
-              FLASHFLOW_DEV_VITE_PORT: new URL(current.frontend).port,
+              ZAPPEX_DEV_DEBUG_PORT: String(current.debugPort),
+              ZAPPEX_DEV_VITE_PORT: new URL(current.frontend).port,
             },
           },
         );

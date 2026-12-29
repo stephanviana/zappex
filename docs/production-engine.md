@@ -133,7 +133,7 @@ os vídeos omitidos. O painel indica Encerrado parcialmente quando aplicável.
 A seção Conexões oferece perfis e executável Chrome. A troca exige que o
 executor esteja desconectado e o navegador dedicado fechado. Não remove locks,
 perfis ou sessões. Configurações inválidas são preservadas. Um perfil fixado
-por FLASHFLOW_BROWSER_PROFILE permanece sob controle do ambiente.
+por ZAPPEX_BROWSER_PROFILE permanece sob controle do ambiente.
 
 A biblioteca possui CLI Markdown offline e pacote ZIP independente com checksums. Veja
 ../creative-rules/README.md para instalação e comandos. A leitura e a

@@ -2,14 +2,15 @@ package browser
 
 import (
 	"context"
-	"os"
 	"strings"
+
+	"zappex/internal/appenv"
 )
 
 // ChangeProfile only edits application-owned settings after checking native locks.
 func ChangeProfile(ctx context.Context, cfg Config, name string, create bool) (Config, error) {
-	if os.Getenv("FLASHFLOW_BROWSER_PROFILE") != "" {
-		return Config{}, Errorf("profile_environment_override", "O perfil está fixado por FLASHFLOW_BROWSER_PROFILE no ambiente do aplicativo.")
+	if appenv.Get("ZAPPEX_BROWSER_PROFILE") != "" {
+		return Config{}, Errorf("profile_environment_override", "O perfil está fixado por ZAPPEX_BROWSER_PROFILE no ambiente do aplicativo.")
 	}
 	name = strings.TrimSpace(name)
 	if _, err := ProfileDirectory(cfg.Home, name); err != nil || name == "" {

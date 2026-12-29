@@ -4,6 +4,8 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+
+	"zappex/internal/appenv"
 )
 
 type DesktopPaths struct {
@@ -20,7 +22,7 @@ func Resolve() (DesktopPaths, error) {
 	if err != nil {
 		return DesktopPaths{}, fmt.Errorf("pasta do usuário indisponível")
 	}
-	rootDir := os.Getenv("FLASHFLOW_HOME")
+	rootDir := appenv.Get("ZAPPEX_HOME")
 	if rootDir == "" {
 		rootDir = filepath.Join(home, ".flashflow")
 	}
@@ -47,7 +49,7 @@ func Resolve() (DesktopPaths, error) {
 		return DesktopPaths{}, fmt.Errorf("pasta de materiais inválida")
 	}
 
-	libraryDir := os.Getenv("FLASHFLOW_LIBRARY_DIR")
+	libraryDir := appenv.Get("ZAPPEX_LIBRARY_DIR")
 	if libraryDir == "" {
 		libraryDir = os.Getenv("LIBRARY_DIR")
 	}
@@ -59,7 +61,7 @@ func Resolve() (DesktopPaths, error) {
 		return DesktopPaths{}, fmt.Errorf("pasta da biblioteca inválida")
 	}
 
-	downloadsDir := os.Getenv("FLASHFLOW_DOWNLOADS_DIR")
+	downloadsDir := appenv.Get("ZAPPEX_DOWNLOADS_DIR")
 	if downloadsDir == "" {
 		downloadsDir = filepath.Join(home, "Downloads")
 	}

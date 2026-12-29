@@ -59,8 +59,8 @@ export async function launchWindows(
     [
       ...assignments,
       `$env:FRONTEND_DEVSERVER_URL=${windowsLiteral(frontend)}`,
-      `$env:FLASHFLOW_DEV_DEBUG_PORT=${windowsLiteral(debugPort)}`,
-      `$env:FLASHFLOW_DEV_WEBVIEW_PROFILE=Join-Path $env:TEMP ${windowsLiteral(`flashflow-${basename(session)}`)}`,
+      `$env:ZAPPEX_DEV_DEBUG_PORT=${windowsLiteral(debugPort)}`,
+      `$env:ZAPPEX_DEV_WEBVIEW_PROFILE=Join-Path $env:TEMP ${windowsLiteral(`flashflow-${basename(session)}`)}`,
       `$process=Start-Process -FilePath ${windowsLiteral(path)} -WorkingDirectory ([IO.Path]::GetDirectoryName(${windowsLiteral(path)})) -RedirectStandardOutput ${windowsLiteral(stdout)} -RedirectStandardError ${windowsLiteral(stderr)} -PassThru`,
       '$process | Select-Object Id,Path | ConvertTo-Json -Compress',
     ].join('; '),

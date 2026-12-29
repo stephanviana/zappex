@@ -17,6 +17,8 @@ import (
 
 	"zappex/internal/materials"
 	"zappex/internal/security"
+
+	"zappex/internal/appenv"
 )
 
 type storedConnection struct {
@@ -46,7 +48,7 @@ func (e *ExecutorAPIError) Error() string { return e.Message }
 // OpenExecutorAPI opens identity & stored executor connection for apiBase (default http://127.0.0.1:4319).
 func OpenExecutorAPI(home, apiBase string) (*ExecutorAPI, error) {
 	if strings.TrimSpace(apiBase) == "" {
-		apiBase = strings.TrimSpace(os.Getenv("FLASHFLOW_API_URL"))
+		apiBase = strings.TrimSpace(appenv.Get("ZAPPEX_API_URL"))
 	}
 	if apiBase == "" {
 		apiBase = "http://127.0.0.1:4319"

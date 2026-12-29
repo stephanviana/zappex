@@ -11,7 +11,7 @@ import (
 
 func TestIndependentPackageInstallAndRestore(t *testing.T) {
 	source, _ := filepath.Abs("../../creative-rules")
-	t.Setenv("FLASHFLOW_RULES_PACKAGE", source)
+	t.Setenv("ZAPPEX_RULES_PACKAGE", source)
 	root := t.TempDir()
 	sourceFiles, err := library.DraftFiles(source)
 	if err != nil {
@@ -24,9 +24,9 @@ func TestIndependentPackageInstallAndRestore(t *testing.T) {
 	if _, err := Run(Options{Action: "package", Directory: source, File: archive}); err == nil {
 		t.Fatal("archive overwritten")
 	}
-	t.Setenv("FLASHFLOW_RULES_PACKAGE", archive)
-	t.Setenv("FLASHFLOW_HOME", root)
-	t.Setenv("FLASHFLOW_LIBRARY_DIR", "")
+	t.Setenv("ZAPPEX_RULES_PACKAGE", archive)
+	t.Setenv("ZAPPEX_HOME", root)
+	t.Setenv("ZAPPEX_LIBRARY_DIR", "")
 	t.Setenv("LIBRARY_DIR", "")
 	result, err := Run(Options{Action: "catalog"})
 	if err != nil {

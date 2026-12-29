@@ -15,10 +15,10 @@ import (
 
 func TestServiceUsesDesktopRootAndDatabaseOverride(t *testing.T) {
 	root := t.TempDir()
-	t.Setenv("FLASHFLOW_HOME", root)
+	t.Setenv("ZAPPEX_HOME", root)
 	t.Setenv("DATABASE_PATH", "")
 	t.Setenv("MATERIALS_DIR", "")
-	t.Setenv("FLASHFLOW_LIBRARY_DIR", "")
+	t.Setenv("ZAPPEX_LIBRARY_DIR", "")
 	t.Setenv("LIBRARY_DIR", "")
 	service, err := New()
 	if err != nil {
@@ -47,10 +47,10 @@ func TestServiceUsesDesktopRootAndDatabaseOverride(t *testing.T) {
 
 func TestServiceEndToEndLibraryCreateAndClearOrder(t *testing.T) {
 	root := t.TempDir()
-	t.Setenv("FLASHFLOW_HOME", root)
+	t.Setenv("ZAPPEX_HOME", root)
 	t.Setenv("DATABASE_PATH", "")
 	t.Setenv("MATERIALS_DIR", "")
-	t.Setenv("FLASHFLOW_LIBRARY_DIR", "")
+	t.Setenv("ZAPPEX_LIBRARY_DIR", "")
 	t.Setenv("LIBRARY_DIR", "")
 
 	libDir := filepath.Join(root, "biblioteca")

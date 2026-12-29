@@ -20,7 +20,7 @@ func TestManualSetupContainsOnlyLocalStdioEntry(t *testing.T) {
 		t.Fatal(err)
 	}
 	entry := decoded.Servers["flashflow"]
-	if len(entry) != 3 || entry["command"] != command || setup.Env["FLASHFLOW_API_URL"] != "http://127.0.0.1:4325" || setup.Env["FLASHFLOW_AGENT_WORKSPACE"] != workspace || setup.Args[0] != "--mcp" {
+	if len(entry) != 3 || entry["command"] != command || setup.Env["ZAPPEX_API_URL"] != "http://127.0.0.1:4325" || setup.Env["ZAPPEX_AGENT_WORKSPACE"] != workspace || setup.Args[0] != "--mcp" {
 		t.Fatal(setup)
 	}
 	if _, err := ManualSetup(Options{CommandPath: command, ServerURL: "https://external.example"}); err == nil {

@@ -16,9 +16,9 @@ async function inspect(heading, action) {
     {
       env: {
         ...process.env,
-        FLASHFLOW_DEV_EXPECT_HEADING: heading,
-        FLASHFLOW_DEV_HMR_TOKEN: token,
-        FLASHFLOW_DEV_HMR_ACTION: action,
+        ZAPPEX_DEV_EXPECT_HEADING: heading,
+        ZAPPEX_DEV_HMR_TOKEN: token,
+        ZAPPEX_DEV_HMR_ACTION: action,
       },
     },
   );

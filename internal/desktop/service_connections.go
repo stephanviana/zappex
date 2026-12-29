@@ -17,6 +17,8 @@ import (
 	"zappex/internal/queue"
 	"zappex/internal/security"
 	"zappex/internal/server"
+
+	"zappex/internal/appenv"
 )
 
 // ClientOverview pairs a client record with live WebSocket connection status.
@@ -282,7 +284,7 @@ func (s *Service) SeedCreativeRules() (library.Status, error) {
 }
 
 func resolveAPIAddr() string {
-	if explicit := os.Getenv("FLASHFLOW_API_ADDR"); explicit != "" {
+	if explicit := appenv.Get("ZAPPEX_API_ADDR"); explicit != "" {
 		return explicit
 	}
 	if port := os.Getenv("PORT"); port != "" {

@@ -73,7 +73,7 @@ func (c *stdioRPCClient) callTool(name string, args any) map[string]any {
 
 func TestFlashFlowMCPStdioEndToEnd(t *testing.T) {
 	source := t.TempDir()
-	t.Setenv("FLASHFLOW_RULES_PACKAGE", source)
+	t.Setenv("ZAPPEX_RULES_PACKAGE", source)
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
 

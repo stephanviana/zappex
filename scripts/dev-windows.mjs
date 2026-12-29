@@ -19,13 +19,13 @@ import {
   isWindowsRunning,
 } from './windows-process.mjs';
 
-const frontendPort = Number(process.env.FLASHFLOW_DEV_VITE_PORT ?? 5177);
-const debugPort = Number(process.env.FLASHFLOW_DEV_DEBUG_PORT ?? 9338);
-const apiPort = Number(process.env.FLASHFLOW_DEV_API_PORT ?? 4319);
+const frontendPort = Number(process.env.ZAPPEX_DEV_VITE_PORT ?? 5177);
+const debugPort = Number(process.env.ZAPPEX_DEV_DEBUG_PORT ?? 9338);
+const apiPort = Number(process.env.ZAPPEX_DEV_API_PORT ?? 4319);
 const session = resolve(projectRoot, '.cache', `dev-${randomUUID()}`);
 const frontend = `http://127.0.0.1:${frontendPort}`;
 const isolated = process.argv.includes('--isolated');
-let environment = { FLASHFLOW_API_ADDR: `127.0.0.1:${apiPort}` };
+let environment = { ZAPPEX_API_ADDR: `127.0.0.1:${apiPort}` };
 let nativeProcess;
 let server;
 const watchers = [];
@@ -142,9 +142,9 @@ try {
     }),
   );
   const rulesPackage =
-    process.env.FLASHFLOW_RULES_PACKAGE ||
+    process.env.ZAPPEX_RULES_PACKAGE ||
     resolve(projectRoot, 'creative-rules');
-  environment.FLASHFLOW_RULES_PACKAGE = /^[a-z]:[\\/]|^\\\\/i.test(rulesPackage)
+  environment.ZAPPEX_RULES_PACKAGE = /^[a-z]:[\\/]|^\\\\/i.test(rulesPackage)
     ? rulesPackage
     : await windowsPath(resolve(rulesPackage));
   if (isolated) {
@@ -153,12 +153,12 @@ try {
     );
     environment = {
       ...environment,
-      FLASHFLOW_HOME: nativeRoot,
+      ZAPPEX_HOME: nativeRoot,
       DATABASE_PATH: nativeRoot + '\\data\\flashflow.sqlite',
       MATERIALS_DIR: nativeRoot + '\\data\\materials',
-      FLASHFLOW_LIBRARY_DIR: nativeRoot + '\\library',
-      FLASHFLOW_BROWSER_HOME: nativeRoot + '\\browser',
-      FLASHFLOW_DOWNLOADS_DIR: nativeRoot + '\\downloads',
+      ZAPPEX_LIBRARY_DIR: nativeRoot + '\\library',
+      ZAPPEX_BROWSER_HOME: nativeRoot + '\\browser',
+      ZAPPEX_DOWNLOADS_DIR: nativeRoot + '\\downloads',
     };
   }
   server = await createServer({

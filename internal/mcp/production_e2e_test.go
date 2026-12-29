@@ -32,17 +32,17 @@ func runProductionDownloads(t *testing.T, panel bool, sizes ...int) {
 	if len(sizes) > 0 {
 		expected = sizes[0]
 	}
-	if os.Getenv("FLASHFLOW_BROWSER_TEST") != "1" {
+	if os.Getenv("ZAPPEX_BROWSER_TEST") != "1" {
 		t.Skip("Use pnpm test:production para o teste integrado sintético.")
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 4*time.Minute)
 	defer cancel()
 	root := t.TempDir()
 	browserHome := filepath.Join(root, "browser")
-	t.Setenv("FLASHFLOW_HOME", root)
-	t.Setenv("FLASHFLOW_BROWSER_HOME", browserHome)
-	t.Setenv("FLASHFLOW_BROWSER_PROFILE", "")
-	t.Setenv("FLASHFLOW_DOWNLOADS_DIR", filepath.Join(root, "downloads"))
+	t.Setenv("ZAPPEX_HOME", root)
+	t.Setenv("ZAPPEX_BROWSER_HOME", browserHome)
+	t.Setenv("ZAPPEX_BROWSER_PROFILE", "")
+	t.Setenv("ZAPPEX_DOWNLOADS_DIR", filepath.Join(root, "downloads"))
 	cfg, err := browser.LoadConfig()
 	if err != nil {
 		t.Fatal(err)

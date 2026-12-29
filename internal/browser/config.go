@@ -7,6 +7,8 @@ import (
 	"regexp"
 	"runtime"
 	"strings"
+
+	"zappex/internal/appenv"
 )
 
 // DefaultProfileName is the default Chrome user-data directory under the browser home.
@@ -45,36 +47,36 @@ func ProfileDirectory(browserHome, name string) (string, error) {
 	return filepath.Join(browserHome, "profiles", trimmed), nil
 }
 
-// LoadConfig resolves Chrome configuration from FLASHFLOW_BROWSER_* environment variables and settings.json.
+// LoadConfig resolves Chrome configuration from ZAPPEX_BROWSER_* environment variables and settings.json.
 func LoadConfig() (Config, error) {
 	home, err := os.UserHomeDir()
 	if err != nil {
 		return Config{}, Errorf("browser_config_invalid", "Pasta do usuário indisponível: %v", err)
 	}
-	rootDir := strings.TrimSpace(os.Getenv("FLASHFLOW_HOME"))
+	rootDir := strings.TrimSpace(appenv.Get("ZAPPEX_HOME"))
 	if rootDir == "" {
 		rootDir = filepath.Join(home, ".flashflow")
 	}
-	browserHome := strings.TrimSpace(os.Getenv("FLASHFLOW_BROWSER_HOME"))
+	browserHome := strings.TrimSpace(appenv.Get("ZAPPEX_BROWSER_HOME"))
 	if browserHome == "" {
 		browserHome = filepath.Join(rootDir, "browser")
 	}
 	browserHome, err = filepath.Abs(browserHome)
 	if err != nil {
-		return Config{}, Errorf("browser_config_invalid", "FLASHFLOW_BROWSER_HOME inválido: %v", err)
+		return Config{}, Errorf("browser_config_invalid", "ZAPPEX_BROWSER_HOME inválido: %v", err)
 	}
 
-	downloadsDir := strings.TrimSpace(os.Getenv("FLASHFLOW_DOWNLOADS_DIR"))
+	downloadsDir := strings.TrimSpace(appenv.Get("ZAPPEX_DOWNLOADS_DIR"))
 	if downloadsDir == "" {
 		downloadsDir = filepath.Join(home, "Downloads")
 	}
 	downloadsDir, err = filepath.Abs(downloadsDir)
 	if err != nil {
-		return Config{}, Errorf("browser_config_invalid", "FLASHFLOW_DOWNLOADS_DIR inválido: %v", err)
+		return Config{}, Errorf("browser_config_invalid", "ZAPPEX_DOWNLOADS_DIR inválido: %v", err)
 	}
 
 	settings, _ := readSettings(browserHome)
-	activeProfile := strings.TrimSpace(os.Getenv("FLASHFLOW_BROWSER_PROFILE"))
+	activeProfile := strings.TrimSpace(appenv.Get("ZAPPEX_BROWSER_PROFILE"))
 	if activeProfile == "" && settings != nil && settings.ActiveProfile != "" {
 		activeProfile = settings.ActiveProfile
 	}
@@ -88,7 +90,7 @@ func LoadConfig() (Config, error) {
 	}
 
 	profiles := mergeProfiles(DefaultProfileName, settings, activeProfile)
-	executable := strings.TrimSpace(os.Getenv("FLASHFLOW_BROWSER_CHROME"))
+	executable := strings.TrimSpace(appenv.Get("ZAPPEX_BROWSER_CHROME"))
 	if executable == "" && settings != nil && settings.Platform == runtime.GOOS {
 		executable = settings.Chrome
 	}
@@ -109,7 +111,7 @@ func ChromeExecutable(cfg Config) (string, error) {
 		exe := filepath.Clean(cfg.Executable)
 		info, err := os.Lstat(exe)
 		if err != nil || info.Mode()&os.ModeSymlink != 0 || !info.Mode().IsRegular() {
-			return "", Errorf("chrome_missing", "Executável Chrome configurado em FLASHFLOW_BROWSER_CHROME não existe ou não é um arquivo regular: %s", exe)
+			return "", Errorf("chrome_missing", "Executável Chrome configurado em ZAPPEX_BROWSER_CHROME não existe ou não é um arquivo regular: %s", exe)
 		}
 		return exe, nil
 	}
@@ -119,7 +121,7 @@ func ChromeExecutable(cfg Config) (string, error) {
 			return candidate, nil
 		}
 	}
-	return "", Errorf("chrome_missing", "Google Chrome não encontrado. Defina FLASHFLOW_BROWSER_CHROME; nenhuma instalação automática é feita.")
+	return "", Errorf("chrome_missing", "Google Chrome não encontrado. Defina ZAPPEX_BROWSER_CHROME; nenhuma instalação automática é feita.")
 }
 
 // SaveBrowserExecutable validates and persists a custom Chrome binary path into settings.json.

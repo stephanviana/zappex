@@ -11,7 +11,7 @@ func TestEffectiveCatalogAndPersonalEdits(t *testing.T) {
 	root := t.TempDir()
 	pkg := filepath.Join(root, "package")
 	local := filepath.Join(root, "personal")
-	t.Setenv("FLASHFLOW_RULES_PACKAGE", pkg)
+	t.Setenv("ZAPPEX_RULES_PACKAGE", pkg)
 	write := func(folder string, files map[string]string) {
 		t.Helper()
 		if err := library.WriteDraft(folder, files); err != nil {
@@ -76,7 +76,7 @@ func TestEffectiveCatalogAndPersonalEdits(t *testing.T) {
 func TestConcurrentPersonalEditsPreserveFirstSave(t *testing.T) {
 	root := t.TempDir()
 	source := filepath.Join(root, "package")
-	t.Setenv("FLASHFLOW_RULES_PACKAGE", source)
+	t.Setenv("ZAPPEX_RULES_PACKAGE", source)
 	if err := library.WriteDraft(source, map[string]string{"base.md": "base", "formatos/sample.md": "# Sample"}); err != nil {
 		t.Fatal(err)
 	}

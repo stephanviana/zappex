@@ -41,21 +41,7 @@ próprio. Para instalar o navegador de desenvolvimento, use
 
 ## Execução e dados
 
-O painel oferece pedidos, materiais, vídeos e conexões. O cadastro permite
-personalizar formatos da biblioteca Markdown externa. O backend Go possui SQLite v20, validador de
-preparações, pareamento P-256, HTTP/WS local,
-fila persistente, revisão de takes e recuperação autorizada de downloads.
-
-O armazenamento padrão é `~/.flashflow/`, com banco em
-`data/flashflow.sqlite`, materiais em `data/materials`, biblioteca em
-`biblioteca` e perfil Chrome em `browser`. O aplicativo não importa dados da
-instalação antiga automaticamente. Caminhos configuráveis pelo ambiente nativo
-incluem `FLASHFLOW_HOME`, `DATABASE_PATH`, `MATERIALS_DIR`,
-`FLASHFLOW_LIBRARY_DIR`, `LIBRARY_DIR`, `FLASHFLOW_DOWNLOADS_DIR`,
-`FLASHFLOW_BROWSER_HOME`, `FLASHFLOW_BROWSER_CHROME` e
-`FLASHFLOW_BROWSER_PROFILE`. Não há leitura automática de `.env`.
-
-A API escuta somente em `127.0.0.1:4319`. `FLASHFLOW_API_ADDR` permite outra
+A API escuta somente em `127.0.0.1:4319`. `ZAPPEX_API_ADDR` permite outra
 porta de loopback. Fechar o aplicativo encerra seu servidor e worker.
 
 Em Conexões, use Abrir login para entrar no Chrome comum e feche a janela ao
@@ -199,37 +185,15 @@ mantém executáveis, logs e `session.json` em `.cache/dev-<UUID>/`, com perfil
 WebView2 temporário próprio. CDP fica no loopback, porta 9338. Fechar a janela
 ou pressionar Ctrl+C encerra a sessão e o Vite.
 
-`FLASHFLOW_DEV_VITE_PORT` e `FLASHFLOW_DEV_DEBUG_PORT` configuram as portas.
-`FLASHFLOW_DEV_API_PORT` configura a API local (4319 por padrão). As três
+`ZAPPEX_DEV_VITE_PORT` e `ZAPPEX_DEV_DEBUG_PORT` configuram as portas.
+`ZAPPEX_DEV_API_PORT` configura a API local (4319 por padrão). As três
 portas precisam estar livres e ser distintas. Para validar ao lado de outra
 instância, escolha outras portas e use `--isolated`.
 A ponte não altera firewall ou rede do sistema. `pnpm check:win` consulta a
 janela real; `pnpm test:win:hmr` e `pnpm test:win:reload` conferem atualizações
 em uma sessão ativa. Essas ferramentas de teste exigem Node no Windows.
 O reinício é solicitado por arquivo exclusivo da sessão, sem editar código
-compartilhado. `FLASHFLOW_DEV_SESSION` seleciona o session.json para esse teste.
-
-`pnpm build:win` gera o executável único `bin/flashflow.exe` para Windows amd64,
-sem criar instalador. `pnpm dev` abre a aplicação no Linux.
-O build incorpora o ícone e a versão do FlashFlow nos recursos do executável.
-Os arquivos de identidade visual e sua origem ficam em `branding/`.
-A distribuição usa o subsistema gráfico do Windows para abrir sem terminal.
-Os modos CLI e MCP mantêm os canais de entrada e saída redirecionados; comandos
-interativos podem usar o console existente do processo pai.
-
-Quando solicitado, `pnpm build:win:installer` gera
-`release/FlashFlow-Setup-0.1.0.exe`, seu SHA-256 e o manifesto dos arquivos.
-O empacotamento usa NSIS 3.12 portátil, baixado para `.cache/installer-tools`
-com SHA-256 fixado, sem instalar ferramentas globais. Requer Windows ou WSL
-com interoperabilidade Windows. O instalador por usuário oferece atalhos,
-desinstalação e o pacote opcional Creative Rules ao lado do executável.
-Os atalhos usam um arquivo de ícone com nome derivado do conteúdo para evitar
-que o launcher do Windows mantenha a imagem de uma versão anterior em cache.
-A biblioteca editável em `~/.flashflow/biblioteca` permanece preservada;
-instalar as instruções nela usa `flashflow --seed DESTINO`, somente quando nova
-ou scaffold vazio. O desinstalador preserva os dados do usuário e arquivos
-adicionados à pasta de instalação. A remoção de instalações legadas é uma
-operação separada, com autorização explícita para os dados envolvidos.
+compartilhado. `ZAPPEX_DEV_SESSION` seleciona o session.json para esse teste.
 
 ## Limite da validação
 

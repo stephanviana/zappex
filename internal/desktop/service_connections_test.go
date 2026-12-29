@@ -29,10 +29,10 @@ func fakeTestPublicKey(t *testing.T) security.PublicKey {
 
 func TestDesktopServiceLocalAPIAndConnections(t *testing.T) {
 	source, _ := filepath.Abs("../../creative-rules")
-	t.Setenv("FLASHFLOW_RULES_PACKAGE", source)
+	t.Setenv("ZAPPEX_RULES_PACKAGE", source)
 	tmp := t.TempDir()
-	t.Setenv("FLASHFLOW_HOME", tmp)
-	t.Setenv("FLASHFLOW_API_ADDR", "127.0.0.1:0")
+	t.Setenv("ZAPPEX_HOME", tmp)
+	t.Setenv("ZAPPEX_API_ADDR", "127.0.0.1:0")
 
 	svc, err := New()
 	if err != nil {
@@ -91,9 +91,9 @@ func TestDesktopServiceDoesNotMutateForeignFixture(t *testing.T) {
 	if err := os.WriteFile(dbPath, []byte("not-empty"), 0o600); err != nil {
 		t.Fatalf("write dummy: %v", err)
 	}
-	t.Setenv("FLASHFLOW_HOME", tmp)
+	t.Setenv("ZAPPEX_HOME", tmp)
 	t.Setenv("DATABASE_PATH", dbPath)
-	t.Setenv("FLASHFLOW_API_ADDR", "127.0.0.1:0")
+	t.Setenv("ZAPPEX_API_ADDR", "127.0.0.1:0")
 
 	svc, err := New()
 	if err != nil {

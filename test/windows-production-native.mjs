@@ -24,13 +24,13 @@ assert.equal(
   true,
   'Production validation requires --isolated',
 );
-assert.ok(session.environment.FLASHFLOW_HOME.includes('flashflow-validation-'));
-session.environment.FLASHFLOW_AGENT_WORKSPACE = join(
-  session.environment.FLASHFLOW_HOME,
+assert.ok(session.environment.ZAPPEX_HOME.includes('flashflow-validation-'));
+session.environment.ZAPPEX_AGENT_WORKSPACE = join(
+  session.environment.ZAPPEX_HOME,
   'workspace',
 );
 const proofFile = join(
-  session.environment.FLASHFLOW_HOME,
+  session.environment.ZAPPEX_HOME,
   'production-proof.json',
 );
 
@@ -234,12 +234,12 @@ async function prepareRules(mcp) {
   );
   await promisify(execFile)(
     session.path,
-    ['--seed', session.environment.FLASHFLOW_LIBRARY_DIR],
+    ['--seed', session.environment.ZAPPEX_LIBRARY_DIR],
     {
       env: {
         ...process.env,
         ...session.environment,
-        FLASHFLOW_RULES_PACKAGE: rulesPackage,
+        ZAPPEX_RULES_PACKAGE: rulesPackage,
       },
       windowsHide: true,
     },
@@ -249,7 +249,7 @@ async function prepareRules(mcp) {
 }
 
 async function importReference(mcp) {
-  const photo = join(session.environment.FLASHFLOW_HOME, 'ref.png');
+  const photo = join(session.environment.ZAPPEX_HOME, 'ref.png');
   await writeFile(
     photo,
     Buffer.from(
@@ -300,7 +300,7 @@ async function runProduction(page, mcp, observer) {
   await prepareRules(mcp);
   const projectId = randomUUID();
   const fixture = await startFlowFixture(
-    join(session.environment.FLASHFLOW_BROWSER_HOME, 'chrome-profile'),
+    join(session.environment.ZAPPEX_BROWSER_HOME, 'chrome-profile'),
     projectId,
     { channel: 'chrome' },
   );

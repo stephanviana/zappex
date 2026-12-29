@@ -14,6 +14,8 @@ import (
 	"strings"
 
 	"zappex/internal/library"
+
+	"zappex/internal/appenv"
 )
 
 // ErrExistingLibrary indicates the target directory already holds custom, legacy, or captured library files.
@@ -180,7 +182,7 @@ func isSeedableTarget(destDir string) (bool, error) {
 
 func packageDirectory() (string, error) {
 	candidates := []string{}
-	if explicit := os.Getenv("FLASHFLOW_RULES_PACKAGE"); explicit != "" {
+	if explicit := appenv.Get("ZAPPEX_RULES_PACKAGE"); explicit != "" {
 		candidates = append(candidates, explicit)
 	} else {
 		if executable, err := os.Executable(); err == nil {
@@ -200,5 +202,5 @@ func packageDirectory() (string, error) {
 			return candidate, nil
 		}
 	}
-	return "", errors.New("Pacote Creative Rules não encontrado. Instale-o separadamente e configure FLASHFLOW_RULES_PACKAGE.")
+	return "", errors.New("Pacote Creative Rules não encontrado. Instale-o separadamente e configure ZAPPEX_RULES_PACKAGE.")
 }

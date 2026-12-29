@@ -15,6 +15,8 @@ import (
 	"zappex/internal/librarycli"
 	"zappex/internal/mcp"
 	"zappex/internal/mcpinstall"
+
+	"zappex/internal/appenv"
 )
 
 func hasCLIMode(args []string) bool {
@@ -119,14 +121,14 @@ func runCLI(ctx context.Context, args []string, stdin io.Reader, stdout, stderr 
 		return true, errors.New("informe --mcp, --install ou --seed")
 	}
 
-	apiURL := os.Getenv("FLASHFLOW_API_URL")
+	apiURL := appenv.Get("ZAPPEX_API_URL")
 	if serverURL != "" {
 		apiURL = serverURL
 	}
 	if apiURL == "" {
 		apiURL = "http://127.0.0.1:4319"
 	}
-	wsDir := os.Getenv("FLASHFLOW_AGENT_WORKSPACE")
+	wsDir := appenv.Get("ZAPPEX_AGENT_WORKSPACE")
 	if workspace != "" {
 		wsDir = workspace
 	}

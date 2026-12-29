@@ -7,12 +7,12 @@ import (
 
 func TestResolvePrecedence(t *testing.T) {
 	root := t.TempDir()
-	t.Setenv("FLASHFLOW_HOME", root)
+	t.Setenv("ZAPPEX_HOME", root)
 	t.Setenv("DATABASE_PATH", "")
 	t.Setenv("MATERIALS_DIR", "")
-	t.Setenv("FLASHFLOW_LIBRARY_DIR", "")
+	t.Setenv("ZAPPEX_LIBRARY_DIR", "")
 	t.Setenv("LIBRARY_DIR", "")
-	t.Setenv("FLASHFLOW_DOWNLOADS_DIR", filepath.Join(root, "dl"))
+	t.Setenv("ZAPPEX_DOWNLOADS_DIR", filepath.Join(root, "dl"))
 
 	resolved, err := Resolve()
 	if err != nil {
@@ -38,9 +38,9 @@ func TestResolvePrecedence(t *testing.T) {
 	if err != nil || resolved.LibraryDir != libFallback {
 		t.Fatalf("expected LIBRARY_DIR fallback, got %q (%v)", resolved.LibraryDir, err)
 	}
-	t.Setenv("FLASHFLOW_LIBRARY_DIR", libPrimary)
+	t.Setenv("ZAPPEX_LIBRARY_DIR", libPrimary)
 	resolved, err = Resolve()
 	if err != nil || resolved.LibraryDir != libPrimary {
-		t.Fatalf("expected FLASHFLOW_LIBRARY_DIR precedence, got %q (%v)", resolved.LibraryDir, err)
+		t.Fatalf("expected ZAPPEX_LIBRARY_DIR precedence, got %q (%v)", resolved.LibraryDir, err)
 	}
 }

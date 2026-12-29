@@ -6,6 +6,8 @@ import (
 	"path/filepath"
 	"runtime"
 	"strings"
+
+	"zappex/internal/appenv"
 )
 
 // The stdio host will launch this path again after the current app exits.
@@ -37,8 +39,8 @@ func persistentExecutable(path string) (string, error) {
 
 // The IDE may run in a different working directory and environment.
 func applyBrowserEnvironment(env map[string]string) error {
-	for _, key := range []string{"FLASHFLOW_HOME", "FLASHFLOW_BROWSER_HOME", "FLASHFLOW_DOWNLOADS_DIR", "FLASHFLOW_BROWSER_CHROME"} {
-		if value := strings.TrimSpace(os.Getenv(key)); value != "" {
+	for _, key := range []string{"ZAPPEX_HOME", "ZAPPEX_BROWSER_HOME", "ZAPPEX_DOWNLOADS_DIR", "ZAPPEX_BROWSER_CHROME"} {
+		if value := strings.TrimSpace(appenv.Get(key)); value != "" {
 			absolute, err := filepath.Abs(value)
 			if err != nil {
 				return err
@@ -46,8 +48,8 @@ func applyBrowserEnvironment(env map[string]string) error {
 			env[key] = absolute
 		}
 	}
-	if profile := strings.TrimSpace(os.Getenv("FLASHFLOW_BROWSER_PROFILE")); profile != "" {
-		env["FLASHFLOW_BROWSER_PROFILE"] = profile
+	if profile := strings.TrimSpace(appenv.Get("ZAPPEX_BROWSER_PROFILE")); profile != "" {
+		env["ZAPPEX_BROWSER_PROFILE"] = profile
 	}
 	return nil
 }

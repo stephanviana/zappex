@@ -110,8 +110,8 @@ func TestPersistentMCPEntry(t *testing.T) {
 	root := t.TempDir()
 	codexHome := filepath.Join(root, "custom codex")
 	t.Setenv("CODEX_HOME", codexHome)
-	t.Setenv("FLASHFLOW_BROWSER_HOME", filepath.Join(root, "browser"))
-	t.Setenv("FLASHFLOW_BROWSER_PROFILE", "profile-A")
+	t.Setenv("ZAPPEX_BROWSER_HOME", filepath.Join(root, "browser"))
+	t.Setenv("ZAPPEX_BROWSER_PROFILE", "profile-A")
 	opts := Options{Client: ClientCodex, HomeDir: root, CommandPath: absExeForTest(t)}
 	res, err := Install(opts)
 	if err != nil || res.ConfigFile != filepath.Join(codexHome, "config.toml") || res.BackupFile != "" {
@@ -127,7 +127,7 @@ func TestPersistentMCPEntry(t *testing.T) {
 	}
 	entry := config["mcp_servers"].(map[string]any)["flashflow"].(map[string]any)
 	env, err := readEnvMap(entry, "env")
-	if err != nil || entry["command"] != opts.CommandPath || env["FLASHFLOW_BROWSER_HOME"] != os.Getenv("FLASHFLOW_BROWSER_HOME") || env["FLASHFLOW_BROWSER_PROFILE"] != "profile-A" {
+	if err != nil || entry["command"] != opts.CommandPath || env["ZAPPEX_BROWSER_HOME"] != os.Getenv("ZAPPEX_BROWSER_HOME") || env["ZAPPEX_BROWSER_PROFILE"] != "profile-A" {
 		t.Fatalf("entry %#v, err %v", entry, err)
 	}
 	args, _ := json.Marshal(entry["args"])

@@ -139,7 +139,7 @@ func Install(opts Options) (Result, error) {
 
 	workspace := opts.Workspace
 	if workspace == "" {
-		if w, ok := prevEnv["FLASHFLOW_AGENT_WORKSPACE"]; ok && w != "" {
+		if w, ok := prevEnv["ZAPPEX_AGENT_WORKSPACE"]; ok && w != "" {
 			workspace = w
 		} else {
 			workspace = filepath.Join(home, ".flashflow", "pedidos")
@@ -152,7 +152,7 @@ func Install(opts Options) (Result, error) {
 
 	serverURL := opts.ServerURL
 	if serverURL == "" {
-		if s, ok := prevEnv["FLASHFLOW_API_URL"]; ok && s != "" {
+		if s, ok := prevEnv["ZAPPEX_API_URL"]; ok && s != "" {
 			serverURL = s
 		} else {
 			serverURL = "http://127.0.0.1:4319"
@@ -167,8 +167,8 @@ func Install(opts Options) (Result, error) {
 	if err := applyBrowserEnvironment(nextEnv); err != nil {
 		return Result{}, err
 	}
-	nextEnv["FLASHFLOW_API_URL"] = normalizedServer
-	nextEnv["FLASHFLOW_AGENT_WORKSPACE"] = absWorkspace
+	nextEnv["ZAPPEX_API_URL"] = normalizedServer
+	nextEnv["ZAPPEX_AGENT_WORKSPACE"] = absWorkspace
 
 	batchEntry := cloneAnyMap(prevBatch)
 	batchEntry["command"] = commandPath

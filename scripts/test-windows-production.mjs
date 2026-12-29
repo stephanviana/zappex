@@ -57,9 +57,9 @@ const result = await promisify(execFile)(
   {
     env: {
       ...process.env,
-      FLASHFLOW_DEV_SESSION: receipt,
-      FLASHFLOW_DEV_DEBUG_PORT: String(session.debugPort),
-      FLASHFLOW_DEV_VITE_PORT: new URL(session.frontend).port,
+      ZAPPEX_DEV_SESSION: receipt,
+      ZAPPEX_DEV_DEBUG_PORT: String(session.debugPort),
+      ZAPPEX_DEV_VITE_PORT: new URL(session.frontend).port,
     },
     timeout: 180000,
   },

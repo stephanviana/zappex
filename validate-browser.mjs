@@ -145,7 +145,7 @@ CREATE TABLE production_orders(number INTEGER PRIMARY KEY,id TEXT,public_number 
     );
   const original = database.prepare('SELECT * FROM production_orders').all();
   const readOnlyChild = await startServer(4399, {
-    FLASHFLOW_HOME: join(temporary, 'ro-home'),
+    ZAPPEX_HOME: join(temporary, 'ro-home'),
     DATABASE_PATH: dbPath,
   });
   try {
@@ -248,8 +248,8 @@ CREATE TABLE production_orders(number INTEGER PRIMARY KEY,id TEXT,public_number 
   const originalFormat = join(official, 'formatos', 'modelo.md');
   await writeFile(originalFormat, '# Modelo oficial\nTexto original');
   const rwChild = await startServer(4399, {
-    FLASHFLOW_HOME: writeHome,
-    FLASHFLOW_RULES_PACKAGE: official,
+    ZAPPEX_HOME: writeHome,
+    ZAPPEX_RULES_PACKAGE: official,
   });
   try {
     const page = await browser.newPage();

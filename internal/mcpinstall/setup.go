@@ -35,7 +35,7 @@ func ManualSetup(opts Options) (Setup, error) {
 	if err != nil {
 		return Setup{}, err
 	}
-	env := map[string]string{"FLASHFLOW_API_URL": server, "FLASHFLOW_AGENT_WORKSPACE": workspace}
+	env := map[string]string{"ZAPPEX_API_URL": server, "ZAPPEX_AGENT_WORKSPACE": workspace}
 	if err := applyBrowserEnvironment(env); err != nil {
 		return Setup{}, err
 	}

@@ -7,13 +7,15 @@ import (
 	"path/filepath"
 
 	"zappex/internal/library"
+
+	"zappex/internal/appenv"
 )
 
 // Store reads the optional distribution on demand. Never discover rules from
 // an arbitrary working directory when opening a project or starting the app.
 func Store(root string) *library.Store {
 	return &library.Store{Root: root, Defaults: func() (map[string]string, error) {
-		source := os.Getenv("FLASHFLOW_RULES_PACKAGE")
+		source := appenv.Get("ZAPPEX_RULES_PACKAGE")
 		if source == "" {
 			executable, err := os.Executable()
 			if err != nil {

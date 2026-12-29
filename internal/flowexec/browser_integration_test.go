@@ -18,7 +18,7 @@ import (
 
 func fixtureBrowser(t *testing.T, project string) browser.Config {
 	t.Helper()
-	if os.Getenv("FLASHFLOW_BROWSER_TEST") != "1" {
+	if os.Getenv("ZAPPEX_BROWSER_TEST") != "1" {
 		t.Skip("Use pnpm test:executor para executar Chromium isolado.")
 	}
 	home := t.TempDir()
