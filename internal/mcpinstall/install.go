@@ -278,12 +278,10 @@ func unwrapNestedMcpServers(servers map[string]any) error {
 	}
 	nested, ok := nestedRaw.(map[string]any)
 	if ok && len(nested) == 1 {
-		for _, name := range []string{"zappex", "flashflow"} {
-			if nested[name] != nil && servers[name] == nil {
-				servers[name] = nested[name]
-				delete(servers, "mcpServers")
-				return nil
-			}
+		if nested["zappex"] != nil && servers["zappex"] == nil {
+			servers["zappex"] = nested["zappex"]
+			delete(servers, "mcpServers")
+			return nil
 		}
 	}
 	return errors.New("Há uma camada mcpServers adicional com entradas conflitantes. A instalação preservou o arquivo original.")

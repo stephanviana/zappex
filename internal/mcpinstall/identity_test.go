@@ -62,11 +62,22 @@ func TestZappexInstallPreservesLegacyEntries(t *testing.T) {
 	}
 }
 
-func TestUnwrapNestedIdentityPreservesBothNames(t *testing.T) {
+func TestUnwrapNestedIdentityUsesZappexOnly(t *testing.T) {
 	for _, name := range []string{"zappex", "flashflow"} {
 		t.Run(name, func(t *testing.T) {
 			entry := map[string]any{"command": "preserve-me"}
 			servers := map[string]any{"mcpServers": map[string]any{name: entry}}
+			if name == "flashflow" {
+				before, _ := json.Marshal(servers)
+				if err := unwrapNestedMcpServers(servers); err == nil {
+					t.Fatal("legacy nested identity accepted")
+				}
+				after, _ := json.Marshal(servers)
+				if !bytes.Equal(before, after) {
+					t.Fatal("legacy configuration was mutated")
+				}
+				return
+			}
 			if err := unwrapNestedMcpServers(servers); err != nil {
 				t.Fatal(err)
 			}
