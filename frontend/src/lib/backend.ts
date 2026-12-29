@@ -297,6 +297,11 @@ export interface PairingRequest {
 }
 
 export interface QueueTaskSummary {
+  batchId?: string;
+  batchName?: string;
+  format?: string;
+  attemptCount?: number;
+  step?: string | null;
   review?: {
     projectId: string;
     operationId?: string;

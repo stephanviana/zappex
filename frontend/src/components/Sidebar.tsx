@@ -12,6 +12,7 @@ const groups: {
     label: 'Produção',
     pages: [
       { id: 'orders', label: 'Pedidos', icon: 'layers' },
+      { id: 'queue', label: 'Fila', icon: 'queue' },
       { id: 'videos', label: 'Vídeos gerados', icon: 'clapperboard' },
     ],
   },
@@ -109,7 +110,7 @@ export function Sidebar({
           className="queue-state"
           data-running={status?.queue?.running ?? false}
           title={status?.queue?.running ? 'Fila em execução' : 'Fila pausada'}
-          onClick={() => navigate('connections')}
+          onClick={() => navigate('queue')}
         >
           <Icon name={status?.queue?.running ? 'play' : 'pause'} />
           <span className="monitor-label">

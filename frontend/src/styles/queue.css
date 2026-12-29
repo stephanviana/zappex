@@ -1,0 +1,248 @@
+.queue-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.queue-stat {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+}
+.queue-stat p {
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+.queue-stat strong {
+  font-size: 25px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+.icon-tile.blue {
+  background: #142d3f;
+  color: #71c8ff;
+}
+.icon-tile.green {
+  background: #15312c;
+  color: var(--success);
+}
+.icon-tile.amber {
+  background: #382c19;
+  color: var(--warning);
+}
+.queue-banner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 20px;
+  background: #282218;
+  border: 1px solid #604720;
+  border-radius: 14px;
+  margin-bottom: 18px;
+}
+.queue-banner h2 {
+  font-weight: 650;
+  color: var(--warning);
+  font-size: 17px;
+}
+.queue-banner p {
+  margin-top: 6px;
+  color: #d1d1d6;
+  font-size: 13px;
+}
+.queue-production,
+.queue-details {
+  padding: 20px;
+}
+.queue-production {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.queue-details {
+  display: flex;
+  flex-direction: column;
+  min-height: 506px;
+  overflow-wrap: anywhere;
+}
+.queue-details .queue-review-item {
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+.queue-details > button:last-of-type {
+  margin-top: auto;
+}
+.queue-details .connection-facts {
+  padding-block: 6px;
+}
+.queue-grid {
+  grid-template-columns: minmax(0, 2.08fr) minmax(280px, 1fr);
+  align-items: start;
+}
+.queue-progress {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 24px 0;
+  font-size: 12px;
+  font-weight: 600;
+}
+.queue-progress progress {
+  flex: 1;
+  min-width: 0;
+  height: 5px;
+  border: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #303443;
+  accent-color: var(--success);
+}
+.queue-progress progress::-webkit-progress-bar {
+  background: #303443;
+}
+.queue-progress progress::-webkit-progress-value {
+  background: var(--success);
+  border-radius: 10px;
+}
+.queue-table-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+}
+.queue-table {
+  width: 100%;
+  min-width: 380px;
+  font-size: 12px;
+  border-collapse: collapse;
+}
+.queue-table thead th {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-align: left;
+  font-size: 10px;
+  color: #949cb2;
+  padding: 10px;
+}
+.queue-table tbody th {
+  text-align: left;
+  font-weight: 500;
+  min-width: 130px;
+  max-width: 200px;
+}
+.queue-table tbody th,
+.queue-table td {
+  padding: 14px 10px;
+  border-top: 1px solid var(--border);
+}
+.queue-table .selected {
+  background: var(--accent);
+}
+.queue-table .selected.review {
+  background: #28231c;
+}
+.queue-table small {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted-foreground);
+  font-size: 11px;
+}
+.task-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted-foreground);
+  white-space: nowrap;
+}
+.task-state svg {
+  width: 14px;
+  height: 14px;
+}
+.task-state.success {
+  color: var(--success);
+}
+.task-state.warning {
+  color: var(--warning);
+}
+.task-state.destructive {
+  color: var(--destructive);
+}
+.task-state.default {
+  color: #71c8ff;
+}
+@media (max-width: 1080px) {
+  .queue-stat {
+    padding: 14px;
+    gap: 8px;
+  }
+  .queue-stat .icon-tile {
+    width: 34px;
+    height: 34px;
+  }
+  .queue-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .queue-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .queue-stat {
+    flex-wrap: wrap;
+  }
+  .queue-stat p {
+    font-size: 11px;
+  }
+  .queue-banner {
+    padding: 14px;
+  }
+  .queue-banner .icon-tile {
+    display: none;
+  }
+}
+
+.queue-banner {
+  min-height: 105px;
+  flex-wrap: wrap;
+}
+.queue-banner > div:first-of-type {
+  flex: 1;
+  min-width: 240px;
+}
+.queue-review-inline {
+  margin-left: auto;
+  max-width: 100%;
+}
+.inline-review {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.inline-review > div {
+  justify-content: flex-end;
+}
+
+.queue-production:only-child {
+  min-height: 506px;
+  display: flex;
+  flex-direction: column;
+}
+.queue-production > p:last-child {
+  margin-top: auto;
+  padding-top: 24px;
+}
+@media (max-width: 760px) {
+  .queue-banner > div:first-of-type {
+    min-width: 0;
+    flex-basis: 100%;
+  }
+  .queue-review-inline {
+    margin-left: 0;
+  }
+  .inline-review > div {
+    justify-content: flex-start;
+  }
+  .queue-details {
+    min-height: 400px;
+  }
+}

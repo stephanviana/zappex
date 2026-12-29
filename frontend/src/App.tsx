@@ -16,6 +16,7 @@ import { ScreenHeader } from './components/ScreenHeader';
 import { Icon } from './components/icons';
 import { ConnectionsPanel } from './components/ConnectionsPanel';
 import { VideosPanel } from './components/VideosPanel';
+import { QueuePanel } from './components/QueuePanel';
 import { OrderForm } from './components/OrderForm';
 import { OrdersList } from './components/OrdersList';
 import { Button } from './components/ui/button';
@@ -129,6 +130,7 @@ export default function App(): React.JSX.Element {
       setBusy(false);
     }
   }
+  const refreshConnections = async (): Promise<void> => connections.refresh();
   return (
     <div
       className="app-shell"
@@ -224,13 +226,23 @@ export default function App(): React.JSX.Element {
                 onRefresh={refreshOrders}
                 onClear={handleClear}
                 onCancel={handleCancel}
-                onReview={() => setPage('connections')}
+                onReview={() => setPage('queue')}
                 onVideos={() => setPage('videos')}
               />
             </div>
           </div>
         </section>
         {page === 'videos' && <VideosPanel />}
+        {page === 'queue' && (
+          <QueuePanel
+            status={connections.status}
+            loading={connections.loading}
+            refresh={refreshConnections}
+            onError={setError}
+            onNotice={setNotice}
+            onVideos={() => setPage('videos')}
+          />
+        )}
         {page === 'connections' && (
           <ConnectionsPanel
             onRefreshLibrary={refreshFormats}

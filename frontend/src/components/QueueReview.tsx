@@ -9,6 +9,8 @@ import { Button } from './ui/button';
 
 type Decision = 'failed' | 'not_submitted';
 interface QueueReviewProps {
+  hideControls?: boolean;
+  compact?: boolean;
   clientId: string;
   queue: QueueSnapshot;
   reload: () => Promise<void>;
@@ -22,6 +24,8 @@ export function QueueReview({
   reload,
   onNotice,
   onError,
+  hideControls = false,
+  compact = false,
 }: QueueReviewProps): React.JSX.Element {
   const [busy, setBusy] = React.useState(false);
   const pending = queue.tasks.filter((task) => task.state === 'uncertain');
@@ -49,11 +53,12 @@ export function QueueReview({
   }
 
   return (
-    <div className="space-y-3">
+    <div className={compact ? 'queue-review-inline' : 'space-y-3'}>
       {pending.map((task) => (
         <ReviewItem
           key={task.id + '-' + task.revision}
           task={task}
+          compact={compact}
           busy={busy}
           resolve={(outcome) =>
             void perform(
@@ -82,58 +87,63 @@ export function QueueReview({
           }
         />
       ))}
-      {queue.projectReviews?.map((project) => (
-        <div
-          key={project.batchId}
-          className="space-y-1 text-xs [overflow-wrap:anywhere]"
-        >
-          <p className="font-semibold">Criação incerta · {project.name}</p>
-          <p>
-            Confira o projeto no Flow. Peça ao agente para revisar o grupo e, se
-            decidir encerrar, preservar o projeto sem criar outro.
-          </p>
-          {project.orderId && <p>Pedido {project.orderId}</p>}
-          <p>Grupo {project.dispatchId || project.batchId}</p>
+      {!hideControls &&
+        queue.projectReviews?.map((project) => (
+          <div
+            key={project.batchId}
+            className="space-y-1 text-xs [overflow-wrap:anywhere]"
+          >
+            <p className="font-semibold">Criação incerta · {project.name}</p>
+            <p>
+              Confira o projeto no Flow. Peça ao agente para revisar o grupo e,
+              se decidir encerrar, preservar o projeto sem criar outro.
+            </p>
+            {project.orderId && <p>Pedido {project.orderId}</p>}
+            <p>Grupo {project.dispatchId || project.batchId}</p>
+          </div>
+        ))}
+      {!hideControls && (
+        <div className="flex flex-wrap items-center gap-2">
+          <Button
+            size="sm"
+            variant="outline"
+            disabled={
+              busy ||
+              (!queue.running &&
+                (queue.blockedByReview ||
+                  (!queue.operatorPaused && !queue.counts.queued)))
+            }
+            onClick={() =>
+              void perform(
+                () => controlQueue(clientId, queue.running ? 'pause' : 'start'),
+                queue.running
+                  ? 'Fila pausada.'
+                  : 'Fila liberada para os takes já autorizados.',
+              )
+            }
+          >
+            {queue.running ? 'Pausar fila' : 'Retomar fila'}
+          </Button>
+          {!queue.running && !!queue.counts.queued && (
+            <p className="text-xs text-muted-foreground">
+              A retomada executa apenas os takes já autorizados na fila.
+            </p>
+          )}
         </div>
-      ))}
-      <div className="flex flex-wrap items-center gap-2">
-        <Button
-          size="sm"
-          variant="outline"
-          disabled={
-            busy ||
-            (!queue.running &&
-              (queue.blockedByReview ||
-                (!queue.operatorPaused && !queue.counts.queued)))
-          }
-          onClick={() =>
-            void perform(
-              () => controlQueue(clientId, queue.running ? 'pause' : 'start'),
-              queue.running
-                ? 'Fila pausada.'
-                : 'Fila liberada para os takes já autorizados.',
-            )
-          }
-        >
-          {queue.running ? 'Pausar fila' : 'Retomar fila'}
-        </Button>
-        {!queue.running && !!queue.counts.queued && (
-          <p className="text-xs text-muted-foreground">
-            A retomada executa apenas os takes já autorizados na fila.
-          </p>
-        )}
-      </div>
+      )}
     </div>
   );
 }
 
 function ReviewItem({
   task,
+  compact,
   busy,
   resolve,
   recover,
 }: {
   task: QueueTaskSummary;
+  compact: boolean;
   busy: boolean;
   resolve: (outcome: Decision) => void;
   recover: () => void;
@@ -143,16 +153,24 @@ function ReviewItem({
   return (
     <section
       aria-label="Revisar take incerto"
-      className="space-y-2 rounded-lg border border-border bg-muted/40 p-3 text-sm [overflow-wrap:anywhere]"
+      className={
+        compact
+          ? 'queue-review-item inline-review'
+          : 'queue-review-item space-y-2 rounded-lg border border-border bg-muted/40 p-3 text-sm [overflow-wrap:anywhere]'
+      }
     >
-      <h3 className="font-semibold">
-        {task.product} · {task.video} · {task.take}
-      </h3>
-      <p className="text-xs">
-        {task.lastError?.message ||
-          'O resultado desta tentativa ficou incerto.'}
-      </p>
-      {info && (
+      {!compact && (
+        <>
+          <h3 className="font-semibold">
+            {task.product} · {task.video} · {task.take}
+          </h3>
+          <p className="text-xs">
+            {task.lastError?.message ||
+              'O resultado desta tentativa ficou incerto.'}
+          </p>
+        </>
+      )}
+      {!compact && info && (
         <div className="space-y-1 text-xs text-muted-foreground">
           {info.projectId && <p>Projeto {info.projectId}</p>}
           {info.imageId && <p>Imagem {info.imageId}</p>}
@@ -204,18 +222,13 @@ function ReviewItem({
         </div>
       ) : (
         <>
-          {info?.canRecover && (
+          {!compact && info?.canRecover && (
             <p className="text-xs">
               Consulte a operação e baixe o MP4 pelo Chrome, sem gerar outro
               vídeo.
             </p>
           )}
           <div className="flex flex-wrap gap-2">
-            {info?.canRecover && (
-              <Button size="sm" disabled={busy} onClick={recover}>
-                {busy ? 'Aguarde…' : 'Recuperar vídeo'}
-              </Button>
-            )}
             <Button
               size="sm"
               variant="outline"
@@ -232,6 +245,20 @@ function ReviewItem({
                 onClick={() => setChoice('not_submitted')}
               >
                 Não enviado
+              </Button>
+            )}
+            {info?.canRecover && (
+              <Button
+                size="sm"
+                className={
+                  compact
+                    ? 'bg-warning text-[#241b0e] hover:bg-[#ffda93]'
+                    : undefined
+                }
+                disabled={busy}
+                onClick={recover}
+              >
+                {busy ? 'Aguarde…' : 'Recuperar vídeo'}
               </Button>
             )}
           </div>
