@@ -1,5 +1,7 @@
 import type * as React from 'react';
 import type { ConnectionOverview } from '../lib/backend';
+import type { DiagnosticAction } from '../lib/environment-diagnostics';
+import { DiagnosticsDialog } from './DiagnosticsDialog';
 import { McpAgentsPanel } from './McpAgentsPanel';
 import { BrowserPanel } from './BrowserPanel';
 import { AuthorizedClients } from './AuthorizedClients';
@@ -16,6 +18,7 @@ interface Props {
   onError: (message: string) => void;
   onNotice: (message: string) => void;
   onQueue: () => void;
+  onNavigate: (action: DiagnosticAction) => void;
 }
 export function ConnectionsPanel({
   status,
@@ -25,6 +28,7 @@ export function ConnectionsPanel({
   onError,
   onNotice,
   onQueue,
+  onNavigate,
 }: Props): React.JSX.Element {
   const connected =
     status?.clients.some((client) => client.connected && !client.revokedAt) ??
@@ -32,6 +36,7 @@ export function ConnectionsPanel({
   return (
     <section className="screen" aria-label="Conexões">
       <ScreenHeader title="Conexões">
+        <DiagnosticsDialog navigate={onNavigate} onNotice={onNotice} />
         <Button
           variant="outline"
           disabled={loading}

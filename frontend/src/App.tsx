@@ -266,6 +266,7 @@ export default function App(): React.JSX.Element {
             onError={setError}
             onNotice={setNotice}
             onQueue={() => setPage('queue')}
+            onNavigate={setPage}
           />
         )}
         {page === 'settings' && (
