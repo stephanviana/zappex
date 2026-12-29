@@ -41,6 +41,15 @@ próprio. Para instalar o navegador de desenvolvimento, use
 
 ## Execução e dados
 
+No Windows, a janela abre centralizada na área útil do monitor principal.
+O tamanho inicial de até 1280 × 850 é reduzido conforme a resolução e a escala
+do Windows, com margem para manter a barra de título e os controles visíveis.
+Depois de abrir, a janela permite redimensionamento e maximização normais.
+O teste nativo de abertura pode ser executado no PowerShell com
+`$env:ZAPPEX_TEST_WINDOW='1'; go test . -run TestMainWindow -count=1`.
+Ele abre e fecha uma janela de teste com perfil temporário, sem acessar os
+pedidos ou perfis do aplicativo. Remova a variável ao terminar o teste.
+
 O armazenamento padrão é `~/.zappex/`, com banco em
 `data/zappex.sqlite`, materiais em `data/materials`, biblioteca em
 `biblioteca` e perfil Chrome em `browser`. O aplicativo não importa dados da

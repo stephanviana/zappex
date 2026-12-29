@@ -62,7 +62,7 @@ func main() {
 	}
 	configureDevelopment(&options)
 	app := application.New(options)
-	app.Window.NewWithOptions(application.WebviewWindowOptions{Title: "Zappex", Width: 1280, Height: 850, URL: "/"})
+	createMainWindow(app)
 	if err := app.Run(); err != nil {
 		log.Fatal(err)
 	}
