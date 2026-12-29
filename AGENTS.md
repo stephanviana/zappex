@@ -140,3 +140,11 @@ preservando MP4, modo, análise e as regras de preserve-copy.
 O checkout fica em zappex. A identidade visual ativa usa branding/zappex.*
 e o instalador usa scripts/installer/zappex.nsi. O histórico B2 preserva os
 nomes e o visual originais em design/b2.
+
+O pacote distribuído é um ZIP versionado apontado por creative-rules-package.json.
+A Biblioteca permite importar outro ZIP com checksums. Versões importadas ficam
+em rules-packages, com seleção no SQLite e prioridade sobre o pacote distribuído.
+Atualizações e desinstalação preservam os pacotes e as pastas Markdown existentes.
+As bases admitem modos oficial, complementar e personalizado. O modo fica no
+SQLite e a base pessoal continua em base.md. Os contextos MCP usam caminhos
+virtuais com origem e mantêm a compatibilidade dos caminhos antigos.

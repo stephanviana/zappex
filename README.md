@@ -249,6 +249,24 @@ A distribuição usa o subsistema gráfico do Windows para abrir sem terminal.
 Os modos CLI e MCP mantêm os canais de entrada e saída redirecionados; comandos
 interativos podem usar o console existente do processo pai.
 
+Quando solicitado, `pnpm build:win:installer` gera
+`release/Zappex-Setup-0.1.0.exe`, seu SHA-256 e o manifesto dos arquivos.
+O empacotamento usa NSIS 3.12 portátil, baixado para `.cache/installer-tools`
+com SHA-256 fixado, sem instalar ferramentas globais. Requer Windows ou WSL
+com interoperabilidade Windows. O instalador por usuário oferece atalhos,
+desinstalação e um ZIP opcional Creative Rules com versão e hash no nome,
+ao lado do executável. O descritor `creative-rules-package.json` identifica a
+origem distribuída. A atualização preserva pastas Markdown e pacotes anteriores.
+O ZIP de mesmo nome não é sobrescrito. A desinstalação preserva os pacotes de
+instruções, além dos dados e personalizações.
+Os atalhos usam um arquivo de ícone com nome derivado do conteúdo para evitar
+que o launcher do Windows mantenha a imagem de uma versão anterior em cache.
+A biblioteca editável em `~/.zappex/biblioteca` permanece preservada;
+instalar as instruções nela usa `zappex --seed DESTINO`, somente quando nova
+ou scaffold vazio. O desinstalador preserva os dados do usuário e arquivos
+adicionados à pasta de instalação. A remoção de instalações legadas é uma
+operação separada, com autorização explícita para os dados envolvidos.
+
 ## Compatibilidade da identidade
 
 O rascunho do pedido é guardado automaticamente no IndexedDB do WebView,

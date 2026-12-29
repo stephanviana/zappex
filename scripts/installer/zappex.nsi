@@ -65,12 +65,12 @@ Section "Zappex" Application
 SectionEnd
 
 Section "Instruções criativas (Creative Rules)" CreativeRules
-  SetOutPath "$INSTDIR\creative-rules"
-  File "${STAGE}\creative-rules\base.md"
-  File "${STAGE}\creative-rules\README.md"
-  File "${STAGE}\creative-rules\manifest.json"
-  SetOutPath "$INSTDIR\creative-rules\formatos"
-  File "${STAGE}\creative-rules\formatos\*.md"
+  SetOutPath "$INSTDIR"
+  ; Versioned archives preserve existing Markdown and earlier package versions.
+  SetOverwrite off
+  File "${STAGE}\${RULES_ARCHIVE}"
+  SetOverwrite on
+  File "${STAGE}\creative-rules-package.json"
 SectionEnd
 
 Section "Uninstall"
@@ -78,9 +78,8 @@ Section "Uninstall"
   Delete "$DESKTOP\Zappex.lnk"
   Delete "$SMPROGRAMS\Zappex\Zappex.lnk"
   RMDir "$SMPROGRAMS\Zappex"
-  !include "${STAGE}\uninstall-rules.nsh"
-  RMDir "$INSTDIR\creative-rules\formatos"
-  RMDir "$INSTDIR\creative-rules"
+  ; Creative Rules archives and folders are independent user-retained content.
+  Delete "$INSTDIR\creative-rules-package.json"
   Delete "$INSTDIR\zappex.exe"
   Delete "$INSTDIR\THIRD_PARTY_NOTICES.md"
   Delete "$INSTDIR\install-manifest.json"

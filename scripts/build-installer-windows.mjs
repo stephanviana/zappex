@@ -1,10 +1,10 @@
 import { createHash } from 'node:crypto';
+import { stageRulesPackage } from './stage-rules-package.mjs';
 import {
   cp,
   mkdir,
   mkdtemp,
   readFile,
-  readdir,
   stat,
   writeFile,
 } from 'node:fs/promises';
@@ -30,29 +30,15 @@ const release = resolve(projectRoot, 'release');
 await mkdir(stage, { recursive: true });
 await mkdir(release, { recursive: true });
 
-const iconBytes = await readFile(
-  resolve(projectRoot, 'branding/zappex.ico'),
-);
+const iconBytes = await readFile(resolve(projectRoot, 'branding/zappex.ico'));
 const iconHash = createHash('sha256').update(iconBytes).digest('hex');
 const iconFilename = `zappex-icon-${iconHash.slice(0, 12)}.ico`;
 const files = ['zappex.exe', 'THIRD_PARTY_NOTICES.md', iconFilename];
 await cp(resolve(projectRoot, 'bin/zappex.exe'), resolve(stage, files[0]));
 await cp(resolve(projectRoot, files[1]), resolve(stage, files[1]));
-await cp(
-  resolve(projectRoot, 'branding/zappex.ico'),
-  resolve(stage, files[2]),
-);
-const rules = ['base.md', 'README.md', 'manifest.json'];
-for (const item of await readdir(
-  resolve(projectRoot, 'creative-rules/formatos'),
-))
-  if (/^[a-z0-9-]+\.md$/.test(item)) rules.push(`formatos/${item}`);
-for (const relative of rules) {
-  const target = resolve(stage, 'creative-rules', relative);
-  await mkdir(resolve(target, '..'), { recursive: true });
-  await cp(resolve(projectRoot, 'creative-rules', relative), target);
-  files.push(`creative-rules/${relative}`);
-}
+await cp(resolve(projectRoot, 'branding/zappex.ico'), resolve(stage, files[2]));
+const rulesPackage = await stageRulesPackage(projectRoot, stage);
+files.push(...rulesPackage.files);
 const payload = {};
 for (const relative of files)
   payload[relative] = createHash('sha256')
@@ -61,19 +47,25 @@ for (const relative of files)
 await writeFile(
   resolve(stage, 'install-manifest.json'),
   JSON.stringify(
-    { product: 'Zappex', version: metadata.version, payload },
+    {
+      product: 'Zappex',
+      version: metadata.version,
+      payload,
+      components: {
+        application: {
+          optional: false,
+          files: files.filter((name) => !rulesPackage.files.includes(name)),
+        },
+        creativeRules: {
+          optional: true,
+          version: rulesPackage.version,
+          files: rulesPackage.files,
+        },
+      },
+    },
     null,
     2,
   ) + '\n',
-);
-await writeFile(
-  resolve(stage, 'uninstall-rules.nsh'),
-  rules
-    .map(
-      (relative) =>
-        `Delete "$INSTDIR\\creative-rules\\${relative.replaceAll('/', '\\')}"`,
-    )
-    .join('\n') + '\n',
 );
 
 const tools = await prepareInstallerTools();
@@ -84,6 +76,7 @@ const argumentsList = [
   '/V2',
   '/NOCD',
   `/DVERSION=${metadata.version}`,
+  `/DRULES_ARCHIVE=${rulesPackage.filename}`,
   `/DICON_FILE=${iconFilename}`,
   `/DSTAGE=${await windowsPath(stage)}`,
   `/DOUTPUT=${await windowsPath(output)}`,
