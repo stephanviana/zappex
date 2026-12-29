@@ -1,5 +1,6 @@
 import * as React from 'react';
 import {
+  callService,
   openFolder,
   type EnvironmentInfo,
   type FormatCatalogueEntry,
@@ -44,6 +45,7 @@ export function SettingsPanel({
   preferences,
   savePreferences,
   environment,
+  connected,
   onError,
   onNotice,
 }: {
@@ -57,13 +59,61 @@ export function SettingsPanel({
   onLibrary: () => void;
 }): React.JSX.Element {
   const [draft, setDraft] = React.useState(preferences);
-  const dirty = JSON.stringify(draft) !== JSON.stringify(preferences);
-  function save(): void {
+  const [chrome, setChrome] = React.useState('');
+  const [originalChrome, setOriginalChrome] = React.useState('');
+  const [loaded, setLoaded] = React.useState(false);
+  const [busy, setBusy] = React.useState(false);
+  React.useEffect(() => {
+    let current = true;
+    void callService<{ executable?: string }>('BrowserProfiles')
+      .then((result) => {
+        if (current) {
+          setChrome(result.executable ?? '');
+          setOriginalChrome(result.executable ?? '');
+          setLoaded(true);
+        }
+      })
+      .catch((error: unknown) => {
+        if (current)
+          onError(
+            error instanceof Error
+              ? error.message
+              : 'Não foi possível ler o navegador.',
+          );
+      });
+    return (): void => {
+      current = false;
+    };
+  }, [onError]);
+  const dirty =
+    JSON.stringify(draft) !== JSON.stringify(preferences) ||
+    chrome !== originalChrome;
+  async function save(): Promise<void> {
+    setBusy(true);
+    onError('');
     try {
+      if (chrome !== originalChrome) {
+        if (connected)
+          throw new Error(
+            'Desconecte o executor e feche o Chrome dedicado antes de alterar.',
+          );
+        const result = await callService<{ executable?: string }>(
+          'SetBrowserExecutable',
+          chrome,
+        );
+        setOriginalChrome(result.executable ?? '');
+        setChrome(result.executable ?? '');
+      }
       savePreferences(draft);
       onNotice('Configurações salvas.');
-    } catch {
-      onError('Não foi possível salvar as configurações.');
+    } catch (error) {
+      onError(
+        error instanceof Error
+          ? error.message
+          : 'Não foi possível salvar as configurações.',
+      );
+    } finally {
+      setBusy(false);
     }
   }
   async function folder(
@@ -84,11 +134,11 @@ export function SettingsPanel({
       <ScreenHeader title="Configurações">
         <Button
           variant={dirty ? 'default' : 'outline'}
-          disabled={!dirty}
+          disabled={busy || !dirty}
           onClick={() => void save()}
         >
           <Icon name="check" />
-          Salvar alterações
+          {busy ? 'Salvando…' : 'Salvar alterações'}
         </Button>
       </ScreenHeader>
       <div className="page-content settings-grid">
@@ -146,7 +196,7 @@ export function SettingsPanel({
           <header className="panel-heading">
             <h2 className="flex items-center gap-3">
               <Icon name="folder" className="h-5 w-5 text-[var(--link)]" />
-              Pastas
+              Pastas e navegador
             </h2>
           </header>
           <div className="space-y-3">
@@ -197,6 +247,25 @@ export function SettingsPanel({
               </label>
             ))}
           </div>
+          <label className="mt-4 pt-4 border-t block text-xs font-semibold">
+            Executável do Chrome
+            <div className="path-field">
+              <Icon
+                name="globe"
+                className="h-4 w-4 shrink-0 text-muted-foreground"
+              />
+              <Input
+                aria-label="Executável do Chrome"
+                value={chrome}
+                disabled={connected || !loaded || busy}
+                onChange={(event) => setChrome(event.target.value)}
+                placeholder="Detectar automaticamente"
+              />
+            </div>
+          </label>
+          <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+            Feche o Chrome dedicado e desconecte o executor antes de alterar.
+          </p>
         </Card>
       </div>
     </section>
