@@ -139,7 +139,7 @@ func (c *AgentClient) RequireContract(ctx context.Context) error {
 	if err := c.GetJSON(ctx, "/manage/agent/capabilities", &caps); err != nil {
 		return fmt.Errorf("o servidor não forneceu o contrato de preparação: %w", err)
 	}
-	if caps.Contract != library.PreparationContract && caps.Contract != "flashflow-orders/1" {
+	if caps.Contract != library.PreparationContract {
 		return fmt.Errorf("contrato incompatível: cliente %s; servidor %s. Atualize a aplicação", library.PreparationContract, caps.Contract)
 	}
 	return nil
