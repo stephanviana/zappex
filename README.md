@@ -161,12 +161,16 @@ recuperação existente e baixa somente o vídeo já registrado.
 O Zappex sorteia uma pausa a cada etapa, dentro das faixas definidas em
 [`internal/flowtiming/intervals.go`](internal/flowtiming/intervals.go).
 
-| Início da pausa                          | Próxima etapa                | Pausa   |
-| ---------------------------------------- | ---------------------------- | ------- |
-| Referência enviada, confirmada e anexada | Preparar a geração da imagem | 20–30 s |
-| Imagem gerada ou reutilizada confirmada  | Preparar a geração do vídeo  | 30–45 s |
+| Início da pausa                                      | Próxima etapa                  | Pausa    |
+| ---------------------------------------------------- | ------------------------------ | -------- |
+| Referência enviada, confirmada e anexada             | Preparar a geração da imagem   | 20–30 s  |
+| Imagem gerada ou reutilizada confirmada              | Preparar a geração do vídeo    | 30–45 s  |
+| Download do MP4 confirmado, inclusive em recuperação | Liberar o próximo take na fila | 90–120 s |
 
-Quando a imagem é reutilizada, a primeira pausa é dispensada.
+Quando a imagem é reutilizada, a primeira pausa é dispensada. A última vale
+para todos os clientes. O horário de liberação fica salvo no SQLite e continua
+valendo após reiniciar. Os tempos de processamento e confirmação do Flow
+se somam às pausas. Um alerta de atividade incomum continua exigindo revisão.
 
 ### Formatos com cenas livres
 
@@ -329,7 +333,7 @@ compilação e não substitui executar essa versão na máquina de destino.
 - pnpm test:win:mcp confere o modo MCP do próprio executável Windows.
 - pnpm test:win:production CAMINHO/session.json exige uma sessão nova com
   --isolated. Valida dois clientes MCP sintéticos, biblioteca externa, referência,
-  pareamento no WebView2, três MP4s, reutilização, intervalo de 45 s, pausa,
+  pareamento no WebView2, três MP4s, reutilização, espera mínima de 90 s após cada MP4, pausa,
   revogação e preservação após reinício. Usa Chrome nativo com todas as
   requisições da página interceptadas, sem acessar o Google Flow real.
 - A seção Conexões permite criar e selecionar perfis e definir o Chrome.

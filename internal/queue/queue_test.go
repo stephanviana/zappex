@@ -106,6 +106,7 @@ func TestQueueEngineDispatchReuseAndSpacing(t *testing.T) {
 	ctx := context.Background()
 	dbPath := filepath.Join(t.TempDir(), "queue.sqlite")
 	clientID, batchID := seedClientBatchAndQueueControl(t, dbPath)
+	otherClient, otherBatch := seedClientBatchAndQueueControl(t, dbPath)
 
 	database, err := db.OpenReadWrite(ctx, dbPath)
 	if err != nil {
@@ -188,16 +189,31 @@ func TestQueueEngineDispatchReuseAndSpacing(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	// Before 45s passes (t=10000 < 5000+45000), task #2 must NOT dispatch.
-	if err := eng.Tick(ctx, 10_000); err != nil {
-		t.Fatalf("tick spacing guard: %v", err)
+	pending, err := qDB.GetTask(ctx, summaries[1].ID)
+	if err != nil {
+		t.Fatal(err)
 	}
-	if len(tr.sent) != 1 {
-		t.Fatal("expected 45-second inter-download delay before dispatching next take")
+	until := pending.NextAttemptAt
+	if until < 5000+90_000 || until > 5000+120_000 {
+		t.Fatalf("unexpected download delay: %d ms", until-5000)
 	}
 
-	// After 45s passes (t=50_001), task #2 dispatches WITH resolved SourceImage!
-	if err := eng.Tick(ctx, 50_001); err != nil {
+	// A task added on another client after completion must observe the same deadline.
+	var otherProject string
+	if err := database.QueryRowContext(ctx, "SELECT project_id FROM flow_batches WHERE id=?", otherBatch).Scan(&otherProject); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := mut.EnqueueApproved(ctx, otherClient, uuid.NewString(), []TaskInput{
+		sampleTask(otherBatch, otherProject, uuid.NewString(), ""),
+	}, 6000); err != nil {
+		t.Fatal(err)
+	}
+	tr.connected[otherClient] = "conn-2"
+	eng = NewEngine(NewQueueDatabase(database), tr)
+	if err := eng.Tick(ctx, until-1); err != nil || len(tr.sent) != 1 {
+		t.Fatal("early dispatch after scheduler restart", err, tr.sent)
+	}
+	if err := eng.Tick(ctx, until); err != nil {
 		t.Fatalf("tick 2: %v", err)
 	}
 	if len(tr.sent) != 2 || tr.sent[1].SourceImage == nil || tr.sent[1].SourceImage.MediaID != imgMedia || tr.sent[1].SourceImage.TaskID != summaries[0].ID {
@@ -299,6 +315,10 @@ func TestDownloadRecoveryAndCompletedRevision(t *testing.T) {
 	completedTask, _ := qDB.GetTask(ctx, sums[0].ID)
 	if completedTask.State != "completed" || completedTask.Result == nil || completedTask.Result.FilePath != "C:/Flow/recov.mp4" {
 		t.Fatalf("expected task completed via recovery, got %#v", completedTask)
+	}
+	var until int64
+	if err := database.QueryRowContext(ctx, "SELECT value FROM application_metadata WHERE key=?", nextDispatchKey).Scan(&until); err != nil || until < 1700+90_000 || until > 1700+120_000 {
+		t.Fatal("invalid deadline after download recovery", until, err)
 	}
 
 	// Queue must be paused before preparing completed take revision.

@@ -9,6 +9,7 @@ import (
 
 	"github.com/google/uuid"
 	"zappex/internal/batches"
+	"zappex/internal/flowtiming"
 )
 
 // Transport abstracts WebSocket delivery to an authenticated active flow-browser client.
@@ -67,11 +68,13 @@ func (e *Engine) Tick(ctx context.Context, nowMs int64) error {
 		return err
 	}
 
-	var activeCount int
+	// The minimum also covers recent downloads from before deadline persistence.
+	var blocked bool
 	if err := e.q.DB().QueryRowContext(ctx,
-		`SELECT COUNT(*) FROM queue_tasks WHERE state IN ('dispatching','submitted','generating','download_pending')
-		   OR (state='completed' AND updated_at>?)`, nowMs-FlowDownloadIntervalMs,
-	).Scan(&activeCount); err != nil || activeCount > 0 {
+		`SELECT EXISTS(SELECT 1 FROM application_metadata WHERE key=? AND CAST(value AS INTEGER)>?)
+		 OR EXISTS(SELECT 1 FROM queue_tasks WHERE state IN ('dispatching','submitted','generating','download_pending')
+		   OR (state='completed' AND updated_at>?))`, nextDispatchKey, nowMs, nowMs-flowtiming.MinAfterDownload.Milliseconds(),
+	).Scan(&blocked); err != nil || blocked {
 		return err
 	}
 

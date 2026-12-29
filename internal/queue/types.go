@@ -5,8 +5,6 @@ import (
 )
 
 const (
-	// FlowDownloadIntervalMs enforces the 45-second interval after each confirmed MP4 download.
-	FlowDownloadIntervalMs int64 = 45_000
 	// TaskExecutionTimeoutMs matches the 15-minute maximum active take attempt window.
 	TaskExecutionTimeoutMs int64 = 15 * 60 * 1000
 	// AutoRetryWindowMs matches the 24-hour pre-send retry window.

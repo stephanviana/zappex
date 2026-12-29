@@ -82,8 +82,8 @@ export function assertDownloadIntervals(session) {
     assert.equal(attempts.length, 3);
     for (let index = 1; index < attempts.length; index++)
       assert.ok(
-        attempts[index].started_at - attempts[index - 1].finished_at >= 45000,
-        'Missing 45 second download interval',
+        attempts[index].started_at - attempts[index - 1].finished_at >= 90000,
+        'Missing minimum 90 second download interval',
       );
     const stages = database
       .prepare(

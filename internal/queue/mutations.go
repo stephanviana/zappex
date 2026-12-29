@@ -299,11 +299,7 @@ func (m *QueueMutations) ApplyProgress(ctx context.Context, clientID, connection
 		if err := AppendEventTx(ctx, tx, msg.TaskID, "completed", nowMs, msg.AttemptID, "completed", ""); err != nil {
 			return err
 		}
-		// Enforce mandatory 45s interval before next queued take on this client.
-		if _, err := tx.ExecContext(ctx,
-			`UPDATE queue_tasks SET next_attempt_at=MAX(next_attempt_at, ?) WHERE client_id=? AND state='queued'`,
-			nowMs+FlowDownloadIntervalMs, clientID,
-		); err != nil {
+		if err := scheduleAfterDownload(ctx, tx, nowMs); err != nil {
 			return err
 		}
 	case "failed", "uncertain":

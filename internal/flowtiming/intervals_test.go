@@ -13,6 +13,7 @@ func TestFlowPauses(t *testing.T) {
 	}{
 		{"image", BeforeImage, 20 * time.Second, 30 * time.Second},
 		{"video", BeforeVideo, 30 * time.Second, 45 * time.Second},
+		{"next take", AfterDownload, 90 * time.Second, 120 * time.Second},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			var shortest, longest = tc.max, tc.min

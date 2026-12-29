@@ -141,7 +141,8 @@ A biblioteca possui CLI Markdown offline e pacote ZIP independente com checksums
 validação não inicializam pastas nem convertem layouts automaticamente.
 
 pnpm test:production percorre o MCP, a API real, a fila e o executor Go em
-Chromium interceptado até confirmar três MP4s, mantendo o intervalo de 45 s.
+Chromium interceptado até confirmar três MP4s, com pausas de 90 a 120 s
+entre a confirmação de um MP4 e a liberação do próximo take.
 Usa um projeto sintético previamente confirmado. A criação pela home tem
 cobertura separada. O teste também verifica o histórico após reiniciar a API.
 
@@ -155,7 +156,8 @@ pnpm test:win:production CAMINHO/session.json usa uma sessão --isolated nova
 e dois clientes MCP de teste ligados ao próprio executável da janela Windows.
 O pareamento passa pelo WebView2. Um Chrome Windows com respostas interceptadas
 executa três cenas, uma imagem nova e duas reutilizações. O teste confere
-GUIDs, tamanhos, cabeçalhos MP4, intervalo de 45 s, cards, pausa e revogação.
+GUIDs, tamanhos, cabeçalhos MP4, espera mínima de 90 s após cada MP4, cards,
+pausa e revogação.
 Após reiniciar somente a instância da sessão, compara entradas, tentativas,
 checkpoints, arquivos e pausa persistida e recusa reconexão da identidade revogada.
 A criação do projeto usa um vínculo sintético previamente confirmado.

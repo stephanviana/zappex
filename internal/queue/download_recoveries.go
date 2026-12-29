@@ -242,6 +242,9 @@ func (d *DownloadRecoveries) Action(ctx context.Context, clientID string, act Do
 		if err := AppendEventTx(ctx, tx, taskID, "completed", nowMs, attemptID, "download_recovered", ""); err != nil {
 			return DownloadRecoveryRecord{}, err
 		}
+		if err := scheduleAfterDownload(ctx, tx, nowMs); err != nil {
+			return DownloadRecoveryRecord{}, err
+		}
 	case "fail":
 		if state != "claimed" {
 			return DownloadRecoveryRecord{}, security.Conflict("Estado inválido para fail.")
