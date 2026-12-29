@@ -63,7 +63,7 @@ pnpm test:production inclui três MP4s sintéticos e reinício da API.
 pnpm test:win:production CAMINHO/session.json valida uma sessão isolada nova
 com dois clientes MCP sintéticos, WebView2, Chrome Windows interceptado,
 downloads, pausa, revogação e reinício. A aceitação nos clientes reais é separada.
-FLASHFLOW_DEV_API_PORT permite coexistir com outra instância em loopback.
+ZAPPEX_DEV_API_PORT permite coexistir com outra instância em loopback.
 Reinícios de teste usam restart.request da própria sessão; não editar fontes
 compartilhadas para reiniciar uma instância de validação.
 

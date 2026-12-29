@@ -4,7 +4,6 @@ import (
 	"archive/zip"
 	"crypto/sha256"
 	"encoding/hex"
-	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
@@ -31,7 +30,6 @@ func BundledFiles() (map[string]string, error) {
 }
 
 func packageFiles(source string) (map[string]string, error) {
-	files := make(map[string]string)
 	requiresChecksums := false
 	var sourceFS fs.FS = os.DirFS(source)
 	if info, err := os.Stat(source); err == nil && info.Mode().IsRegular() {
@@ -50,8 +48,17 @@ func packageFiles(source string) (map[string]string, error) {
 		requiresChecksums = true
 		sourceFS = archive
 	}
+	return packageFSFiles(sourceFS, requiresChecksums)
+}
+
+func packageFSFiles(sourceFS fs.FS, requiresChecksums bool) (map[string]string, error) {
+	files := make(map[string]string)
+	checksums, err := readChecksums(sourceFS, requiresChecksums)
+	if err != nil {
+		return nil, err
+	}
 	remaining := int64(library.MaxLibraryTotalSize)
-	err := fs.WalkDir(sourceFS, ".", func(p string, d fs.DirEntry, err error) error {
+	err = fs.WalkDir(sourceFS, ".", func(p string, d fs.DirEntry, err error) error {
 		if err != nil {
 			return err
 		}
@@ -60,6 +67,9 @@ func packageFiles(source string) (map[string]string, error) {
 				return nil
 			}
 			if strings.HasPrefix(p, "formatos/") {
+				if checksums != nil && !requiresChecksums {
+					return fs.SkipDir
+				}
 				return errors.New("Cada formato precisa estar diretamente em formatos/.")
 			}
 			return fs.SkipDir
@@ -68,6 +78,11 @@ func packageFiles(source string) (map[string]string, error) {
 			return errors.New("Estrutura inválida no pacote Creative Rules.")
 		}
 		if p != library.BaseDocument && !strings.HasPrefix(p, "formatos/") {
+			return nil
+		}
+		// Installed package manifests select the exact official release. Preserve
+		// unrelated files on disk without exposing old formats in the catalog.
+		if checksums != nil && !requiresChecksums && checksums[p] == "" {
 			return nil
 		}
 		if !d.Type().IsRegular() {
@@ -96,19 +111,8 @@ func packageFiles(source string) (map[string]string, error) {
 	if err != nil {
 		return nil, err
 	}
-	if info, err := fs.Stat(sourceFS, "checksums.json"); err == nil && info.Size() > 65536 {
-		return nil, errors.New("Manifesto de checksums excede o limite.")
-	}
-	checksumRaw, checksumErr := fs.ReadFile(sourceFS, "checksums.json")
-	if checksumErr != nil && !errors.Is(checksumErr, fs.ErrNotExist) {
-		return nil, checksumErr
-	}
-	if requiresChecksums && checksumErr != nil {
-		return nil, errors.New("O ZIP da Creative Rules precisa incluir checksums.json.")
-	}
-	if raw, readErr := checksumRaw, checksumErr; readErr == nil {
-		var checksums map[string]string
-		if json.Unmarshal(raw, &checksums) != nil || len(checksums) != len(files) {
+	if checksums != nil {
+		if len(checksums) != len(files) {
 			return nil, errors.New("Manifesto de checksums inválido.")
 		}
 		for name, text := range files {
@@ -124,7 +128,6 @@ func packageFiles(source string) (map[string]string, error) {
 	return files, nil
 }
 
-// Seed installs initial creative rules only when destDir is new or holds an empty uncaptured modular scaffold.
 func Seed(destDir string) (bool, error) {
 	canSeed, err := isSeedableTarget(destDir)
 	if err != nil {

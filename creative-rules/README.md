@@ -46,5 +46,9 @@ Uma variação pode conter uma única cena sem fala. Reutilizações apontam dir
 gerador original da mesma variação. Os exemplos de templates nos documentos
 orientam a escrita pelo agente. Instruções nunca autorizam execução ou gastos.
 
-Capturas e manifestos anteriores são preservados. Conversões, importação de
-backups e recompilação de templates antigos foram retiradas da arquitetura.
+Pacotes oficiais instalados com `checksums.json` usam sua lista exata de
+arquivos. Documentos antigos que permaneçam na pasta após uma atualização não
+entram no catálogo. Nenhum arquivo antigo é apagado pela leitura. Arquivos
+oficiais listados precisam existir e corresponder aos hashes. Pacotes em pasta
+sem checksums mantêm a leitura compatível. ZIP exige checksums e rejeita
+arquivos de instruções adicionais que não façam parte do manifesto.
