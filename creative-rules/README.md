@@ -22,12 +22,12 @@ inicial vazia. As consultas sem `--directory` usam o mesmo catálogo do
 aplicativo. O empacotamento lê apenas a pasta indicada ou a pasta pessoal.
 
 ```sh
-flashflow --library catalog
-flashflow --seed CAMINHO_DA_BIBLIOTECA
-flashflow --library status --directory BIBLIOTECA
-flashflow --library validate --directory BIBLIOTECA
-flashflow --library catalog --directory BIBLIOTECA
-flashflow --library package --directory BIBLIOTECA --file creative-rules.zip
+zappex --library catalog
+zappex --seed CAMINHO_DA_BIBLIOTECA
+zappex --library status --directory BIBLIOTECA
+zappex --library validate --directory BIBLIOTECA
+zappex --library catalog --directory BIBLIOTECA
+zappex --library package --directory BIBLIOTECA --file creative-rules.zip
 ```
 
 O ZIP inclui checksums para conferir os textos. O manifesto e os checksums são
@@ -52,3 +52,10 @@ entram no catálogo. Nenhum arquivo antigo é apagado pela leitura. Arquivos
 oficiais listados precisam existir e corresponder aos hashes. Pacotes em pasta
 sem checksums mantêm a leitura compatível. ZIP exige checksums e rejeita
 arquivos de instruções adicionais que não façam parte do manifesto.
+
+Para empacotar as instruções oficiais durante o desenvolvimento, use
+`pnpm package:rules`. O comando gera `release/Creative-Rules-<versão>.zip` com
+Markdown, manifesto e checksums, sem compilar o aplicativo desktop. Um destino
+existente é preservado. Esse comando só deve ser executado quando houver pedido
+de gerar o pacote. A manutenção pelo aplicativo continua disponível em
+`zappex --library package --directory PASTA --file DESTINO.zip`.

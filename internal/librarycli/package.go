@@ -6,11 +6,23 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
+	"fmt"
 	"sort"
+	"strings"
 	"zappex/internal/library"
 )
 
-func Package(files map[string]string, destination string) (any, error) {
+func Package(files map[string]string, destination string, versions ...string) (any, error) {
+	instructions := map[string]string{}
+	for path, text := range files {
+		if path == library.BaseDocument || strings.HasPrefix(path, "formatos/") && strings.HasSuffix(path, ".md") {
+			if strings.Count(path, "/") > 1 {
+				return nil, fmt.Errorf("cada formato do pacote precisa estar diretamente em formatos/")
+			}
+			instructions[path] = text
+		}
+	}
+	files = instructions
 	if err := library.ValidateMarkdown(files); err != nil {
 		return nil, err
 	}
@@ -43,6 +55,16 @@ func Package(files map[string]string, destination string) (any, error) {
 	}
 	if _, err := entry.Write(raw); err != nil {
 		return nil, err
+	}
+	if len(versions) > 0 {
+		manifest, _ := json.Marshal(map[string]string{"name": "creative-rules", "version": versions[0]})
+		entry, err := archive.Create("manifest.json")
+		if err != nil {
+			return nil, err
+		}
+		if _, err = entry.Write(manifest); err != nil {
+			return nil, err
+		}
 	}
 	if err := archive.Close(); err != nil {
 		return nil, err

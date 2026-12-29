@@ -6,6 +6,7 @@
   "packageManager": "pnpm@12.15.0",
   "scripts": {
     "build:ui": "pnpm --dir frontend build",
+    "package:rules": "node scripts/package-rules.mjs",
     "dev": "pnpm build:ui && ZAPPEX_RULES_PACKAGE=\"${ZAPPEX_RULES_PACKAGE:-./creative-rules}\" go run -tags gtk3 .",
     "dev:win": "pnpm build:ui && node scripts/dev-windows.mjs",
     "build:win": "pnpm build:ui && node scripts/build-windows.mjs",

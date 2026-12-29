@@ -227,6 +227,11 @@ com o executável permanente. Não iniciou turnos de IA nem gerações.
 A aceitação no Antigravity e a conferência do Google Flow real continuam
 separadas; testes sintéticos não autorizam gerações pagas.
 
+`pnpm package:rules` é o comando de desenvolvimento para gerar um ZIP independente
+com a versão do manifest.json do pacote. O comando preserva um destino existente
+e não gera executável nem instalador do aplicativo. Execute-o somente quando
+for solicitado gerar o pacote de distribuição.
+
 Os testes de desenvolvimento adicionais usam somente armazenamento sintético.
 
 - `node scripts/test-stage-rules-package.mjs` confere o ZIP e seu descritor em pasta temporária.

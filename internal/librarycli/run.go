@@ -56,7 +56,11 @@ func Run(options Options) (any, error) {
 			return catalog.Entries()
 		}
 		if options.Action == "package" {
-			return Package(files, options.File)
+			info, err := creativerules.DescribePackage(os.DirFS(options.Directory), files)
+			if err != nil {
+				return nil, err
+			}
+			return Package(files, options.File, info.Version)
 		}
 		hash, err := library.FilesHash(files)
 		return map[string]any{"valid": err == nil, "hash": hash}, err
