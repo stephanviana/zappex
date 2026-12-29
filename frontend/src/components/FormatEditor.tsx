@@ -1,166 +1,412 @@
 import * as React from 'react';
 import { createPortal } from 'react-dom';
 import { callService, type FormatCatalogueEntry } from '../lib/backend';
+import { Icon } from './icons';
 import { Button } from './ui/button';
+import { Badge } from './ui/badge';
 import { Input } from './ui/input';
-import { Textarea } from './ui/textarea';
-
-type Document = { text: string; hash: string };
-
+interface Document {
+  text: string;
+  hash: string;
+}
+interface Props {
+  entry?: FormatCatalogueEntry;
+  disabled?: boolean;
+  triggerLabel?: string;
+  triggerVariant?: 'default' | 'ghost';
+  existingIds?: string[];
+  onSaved: (id: string) => Promise<void>;
+}
 export function FormatEditor({
   entry,
-  disabled,
+  disabled = false,
+  triggerLabel,
+  triggerVariant,
+  existingIds = [],
   onSaved,
-}: {
-  entry: FormatCatalogueEntry;
-  disabled: boolean;
-  onSaved: (id: string) => Promise<void>;
-}): React.JSX.Element {
+}: Props): React.JSX.Element {
   const dialog = React.useRef<HTMLDialogElement>(null);
+  const editor = React.useRef<HTMLTextAreaElement>(null);
+  const highlighted = React.useRef<HTMLPreElement>(null);
+  const gutter = React.useRef<HTMLDivElement>(null);
   const [documentData, setDocumentData] = React.useState<Document>();
   const [id, setId] = React.useState('');
   const [text, setText] = React.useState('');
+  const [initialText, setInitialText] = React.useState('');
   const [busy, setBusy] = React.useState(false);
   const [error, setError] = React.useState('');
-  const create = entry.source === 'official';
-
+  const [activeLine, setActiveLine] = React.useState(0);
+  const [discard, setDiscard] = React.useState(false);
+  const create = !entry || entry.source === 'official';
+  const cloneFormat = entry?.id.split('/').at(-1) === 'clone';
+  const cloneCopyExists =
+    cloneFormat && create && existingIds.includes('personal/clone');
+  const dirty = text !== initialText || (create && id.length > 0);
+  const lines = text.split('\n');
+  const headings = lines.flatMap((line, index) =>
+    /^#{1,6}\s+/.test(line)
+      ? [{ label: line.replace(/^#+\s+/, ''), line: index }]
+      : [],
+  );
+  const sections = headings.filter(
+    ({ line }, index) => index !== 0 || !lines[line].startsWith('# '),
+  );
+  const currentSection = sections.findLast(({ line }) => line <= activeLine);
+  const title = headings[0]?.label ?? 'Novo formato';
+  const validId =
+    /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(id) &&
+    id.length <= 168 &&
+    (cloneFormat ? id === 'clone' : id !== 'clone');
+  const duplicate = create && existingIds.includes('personal/' + id);
   async function open(): Promise<void> {
     setError('');
+    setDiscard(false);
     setBusy(true);
     setDocumentData(undefined);
+    setText('');
+    setActiveLine(0);
+    setId('');
     dialog.current?.showModal();
     try {
-      const doc = await callService<Document>('ReadFormat', entry.id);
-      setId(create ? '' : entry.id);
-      setText(doc.text);
+      const doc = entry
+        ? await callService<Document>('ReadFormat', entry.id)
+        : await callService<Document>('ReadCreativeRules');
+      const content = entry
+        ? doc.text
+        : '# Novo formato\n\n## Objetivo\nDescreva a proposta do formato.\n\n## Cenas\nDefina a quantidade, a ordem, as imagens e a presença de fala.\n';
+      setId(
+        cloneFormat
+          ? 'clone'
+          : create
+            ? ''
+            : (entry?.id.replace(/^personal\//, '') ?? ''),
+      );
+      setText(content);
+      setInitialText(content);
       setDocumentData(doc);
-    } catch (e) {
+    } catch (caught) {
       setError(
-        e instanceof Error ? e.message : 'Não foi possível ler o formato.',
+        caught instanceof Error
+          ? caught.message
+          : 'Não foi possível ler o formato.',
       );
     } finally {
       setBusy(false);
     }
   }
-
+  function close(): void {
+    if (busy) return;
+    if (dirty) setDiscard(true);
+    else dialog.current?.close();
+  }
   async function save(event: React.FormEvent): Promise<void> {
     event.preventDefault();
     event.stopPropagation();
-    if (!documentData || busy) return;
+    if (!documentData || busy || !validId || duplicate) return;
     setBusy(true);
     setError('');
     try {
-      await callService<void>(
-        'SavePersonalFormat',
-        id,
-        text,
-        documentData.hash,
-        create,
-      );
-      await onSaved(id);
+      if (create && entry?.source === 'official') {
+        await callService<void>(
+          'CreatePersonalFormatCopy',
+          id,
+          text,
+          documentData.hash,
+          entry.id,
+        );
+      } else {
+        await callService<void>(
+          'SavePersonalFormat',
+          id,
+          text,
+          documentData.hash,
+          create,
+        );
+      }
+      await onSaved('personal/' + id);
       dialog.current?.close();
-    } catch (e) {
+    } catch (caught) {
       setError(
-        e instanceof Error ? e.message : 'Não foi possível salvar o formato.',
+        caught instanceof Error
+          ? caught.message
+          : 'Não foi possível salvar o formato.',
       );
     } finally {
       setBusy(false);
     }
   }
-
   return (
-    <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
-      <span className="truncate">
-        {create ? 'Oficial' : 'Pessoal'} · {entry.id}
-      </span>
+    <div className="format-editor-trigger">
       <Button
-        size="sm"
-        variant="ghost"
-        disabled={disabled || busy}
+        size={triggerLabel ? 'default' : 'sm'}
+        variant={triggerVariant ?? (triggerLabel ? 'default' : 'ghost')}
+        disabled={disabled || busy || cloneCopyExists}
+        title={
+          cloneCopyExists
+            ? 'Selecione a cópia pessoal na Biblioteca para editá-la.'
+            : undefined
+        }
         onClick={() => void open()}
       >
-        {create ? 'Personalizar' : 'Editar formato'}
+        <Icon name={!entry ? 'plus' : create ? 'copy' : 'edit'} />
+        {cloneCopyExists
+          ? 'Cópia pessoal disponível'
+          : (triggerLabel ?? (create ? 'Personalizar' : 'Editar formato'))}
       </Button>
       {createPortal(
         <dialog
           ref={dialog}
           aria-label="Formato pessoal"
-          className="m-auto w-[min(44rem,92vw)] rounded-xl border border-border bg-card p-5 text-foreground backdrop:bg-black/60"
+          className="format-editor-dialog"
           onCancel={(event) => {
-            if (busy) event.preventDefault();
+            event.preventDefault();
+            close();
           }}
         >
           <form
             onSubmit={(event) => void save(event)}
-            className="flex flex-col gap-4"
+            className="format-editor-form"
+            onKeyDown={(event) => {
+              if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
+                event.preventDefault();
+                event.currentTarget.requestSubmit();
+              }
+            }}
           >
-            <div>
-              <h3 className="text-lg font-bold">
-                {create ? 'Criar formato pessoal' : 'Editar formato pessoal'}
-              </h3>
-              <p className="mt-1 text-sm text-muted-foreground">
-                {create
-                  ? 'A cópia será selecionada neste grupo. O formato oficial permanece disponível.'
-                  : 'A edição vale para os próximos preparos. Pedidos já reservados mantêm a versão anterior.'}
-              </p>
-            </div>
-            {documentData && (
-              <>
+            <header className="format-editor-header">
+              <span className="icon-tile">
+                <Icon name="edit" />
+              </span>
+              <div>
+                <h2>
+                  {create ? 'Personalizar formato' : 'Editar formato pessoal'}
+                </h2>
+                <p>
+                  {entry
+                    ? `${create ? 'Cópia de' : 'Editando'} ${entry.name}`
+                    : 'Criar um formato na biblioteca pessoal'}
+                </p>
+              </div>
+              {dirty && <Badge variant="warning">Alterações não salvas</Badge>}
+              <Button
+                variant="ghost"
+                size="icon"
+                aria-label="Fechar editor"
+                disabled={busy}
+                onClick={close}
+              >
+                <Icon name="close" />
+              </Button>
+            </header>
+            <div className="format-editor-body">
+              <div className="format-editor-main">
                 {create && (
-                  <label className="text-sm font-semibold">
+                  <label className="mb-4 block text-[13px] font-medium">
                     Identificador da cópia
-                    <Input
-                      className="mt-1"
-                      required
-                      value={id}
-                      onChange={(event) => setId(event.target.value)}
-                      disabled={busy}
-                      maxLength={168}
-                      pattern="[a-z][a-z0-9]*(?:-[a-z0-9]+)*"
-                      placeholder="meu-formato"
-                      title="Use letras minúsculas, números e hífens. Comece com uma letra."
-                    />
+                    <span className="editor-identifier">
+                      <Icon name="file" />
+                      <Input
+                        required
+                        value={id}
+                        readOnly={cloneFormat}
+                        onChange={(event) => setId(event.target.value)}
+                        disabled={busy}
+                        maxLength={168}
+                        pattern="[a-z][a-z0-9]*(?:-[a-z0-9]+)*"
+                        placeholder="meu-formato"
+                        title="Use letras minúsculas, números e hífens. Comece com uma letra."
+                      />
+                      <span aria-hidden="true">.md</span>
+                    </span>
                   </label>
                 )}
-                <label className="text-sm font-semibold">
-                  Instruções em Markdown
-                  <Textarea
-                    className="mt-1 h-[40vh] font-mono text-xs font-normal"
-                    required
-                    disabled={busy}
-                    value={text}
-                    onChange={(event) => setText(event.target.value)}
-                  />
-                  <span className="mt-1 block text-xs font-normal text-muted-foreground">
-                    O primeiro título com # define o nome na lista.
-                  </span>
-                </label>
-              </>
-            )}
+                <div className="markdown-editor">
+                  <div
+                    className="editor-gutter"
+                    ref={gutter}
+                    aria-hidden="true"
+                  >
+                    {lines.map((_, index) => (
+                      <div key={index} data-active={activeLine === index}>
+                        {index + 1}
+                      </div>
+                    ))}
+                  </div>
+                  <div className="editor-code">
+                    <pre ref={highlighted} aria-hidden="true">
+                      {lines.map((line, index) => (
+                        <div
+                          key={index}
+                          data-active={activeLine === index}
+                          className={
+                            line.startsWith('# ')
+                              ? 'code-title'
+                              : line.startsWith('#')
+                                ? 'code-heading'
+                                : ''
+                          }
+                        >
+                          {line || ' '}
+                        </div>
+                      ))}
+                    </pre>
+                    <textarea
+                      ref={editor}
+                      aria-label="Instruções em Markdown"
+                      required
+                      disabled={busy || !documentData}
+                      spellCheck={false}
+                      wrap="off"
+                      value={text}
+                      onChange={(event) => setText(event.target.value)}
+                      onSelect={(event) => {
+                        const { value, selectionStart } = event.currentTarget;
+                        setActiveLine(
+                          value.slice(0, selectionStart).split('\n').length - 1,
+                        );
+                      }}
+                      onScroll={(event) => {
+                        if (highlighted.current) {
+                          highlighted.current.scrollTop =
+                            event.currentTarget.scrollTop;
+                          highlighted.current.scrollLeft =
+                            event.currentTarget.scrollLeft;
+                        }
+                        if (gutter.current)
+                          gutter.current.scrollTop =
+                            event.currentTarget.scrollTop;
+                      }}
+                    />
+                  </div>
+                  <footer>
+                    <span>Markdown</span>
+                    <span>{lines.length} linhas · UTF-8</span>
+                  </footer>
+                </div>
+              </div>
+              <aside className="format-editor-aside">
+                <div className="editor-info-card">
+                  <p className="eyebrow">No catálogo</p>
+                  <h3>
+                    <Icon name="edit" />
+                    {title}
+                  </h3>
+                  <div className="mt-3 flex flex-wrap items-center gap-2">
+                    <Badge variant="default">Pessoal</Badge>
+                    <span className="text-xs text-muted-foreground break-all">
+                      {id || 'meu-formato'}
+                    </span>
+                  </div>
+                  <p className="mt-4 border-t pt-3 text-xs leading-relaxed text-muted-foreground">
+                    O primeiro título do documento define o nome exibido no
+                    catálogo.
+                  </p>
+                </div>
+                <div className="editor-info-card">
+                  <p className="eyebrow mb-3">Neste documento</p>
+                  {sections.map((heading) => (
+                    <button
+                      type="button"
+                      key={heading.line}
+                      aria-current={
+                        currentSection?.line === heading.line
+                          ? 'location'
+                          : undefined
+                      }
+                      onClick={() => {
+                        const offset = lines
+                          .slice(0, heading.line)
+                          .reduce((total, line) => total + line.length + 1, 0);
+                        editor.current?.focus();
+                        editor.current?.setSelectionRange(offset, offset);
+                        setActiveLine(heading.line);
+                        if (editor.current)
+                          editor.current.scrollTop = Math.max(
+                            0,
+                            heading.line * 26 - 30,
+                          );
+                      }}
+                      className="editor-outline-item"
+                    >
+                      <span>#</span>
+                      {heading.label}
+                      <small>{heading.line + 1}</small>
+                    </button>
+                  ))}
+                </div>
+                <p
+                  className={`text-xs ${validId && !duplicate ? 'text-success' : 'text-muted-foreground'}`}
+                >
+                  {duplicate
+                    ? 'Esse identificador já existe. Escolha outro.'
+                    : validId
+                      ? 'Identificador disponível no catálogo atual.'
+                      : 'Defina um identificador para o formato pessoal.'}
+                </p>
+                <p className="text-xs leading-relaxed text-muted-foreground">
+                  {entry
+                    ? 'A cópia fica selecionada no grupo atual. Pedidos já reservados mantêm a versão anterior.'
+                    : 'O formato ficará disponível para os próximos pedidos.'}
+                </p>
+              </aside>
+            </div>
             {error && (
-              <p role="alert" className="text-sm text-destructive">
+              <p role="alert" className="notice error mx-6">
                 {error}
               </p>
             )}
-            <div className="flex justify-end gap-2">
-              <Button
-                variant="outline"
-                disabled={busy}
-                onClick={() => dialog.current?.close()}
+            {discard && (
+              <div
+                role="alertdialog"
+                aria-label="Descartar alterações"
+                className="notice warning mx-6 flex flex-wrap items-center gap-3"
               >
+                <span>Descartar as alterações deste formato?</span>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={() => setDiscard(false)}
+                >
+                  Continuar editando
+                </Button>
+                <Button
+                  size="sm"
+                  variant="destructive"
+                  onClick={() => {
+                    setDiscard(false);
+                    dialog.current?.close();
+                  }}
+                >
+                  Descartar alterações
+                </Button>
+              </div>
+            )}
+            <footer className="format-editor-footer">
+              <p>
+                {create
+                  ? 'O formato oficial permanece intacto.'
+                  : 'As capturas dos pedidos permanecem intactas.'}
+              </p>
+              <span className="text-xs text-muted-foreground">
+                Ctrl + Enter
+              </span>
+              <Button variant="outline" disabled={busy} onClick={close}>
                 Cancelar
               </Button>
               <Button
                 type="submit"
-                disabled={busy || !documentData || !text.trim()}
+                disabled={
+                  busy || !documentData || !text.trim() || !validId || duplicate
+                }
               >
+                <Icon name="check" />
                 {busy
                   ? 'Aguarde…'
                   : create
                     ? 'Salvar cópia'
                     : 'Salvar alterações'}
               </Button>
-            </div>
+            </footer>
           </form>
         </dialog>,
         document.body,
