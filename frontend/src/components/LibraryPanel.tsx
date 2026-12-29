@@ -10,6 +10,7 @@ import { ScreenHeader } from './ScreenHeader';
 import { MarkdownPreview } from './MarkdownPreview';
 import { FormatEditor } from './FormatEditor';
 import { GeneralRulesEditor } from './GeneralRulesEditor';
+import { RulesPackageManager } from './RulesPackageManager';
 import { Icon } from './icons';
 import { Badge } from './ui/badge';
 import { Button } from './ui/button';
@@ -107,6 +108,7 @@ export function LibraryPanel({
           onSaved={saved}
           triggerLabel="Novo formato"
         />
+        <RulesPackageManager refresh={refresh} onNotice={onNotice} />
         <details className="library-maintenance">
           <summary
             aria-label="Opções da biblioteca"
