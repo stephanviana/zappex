@@ -3,6 +3,7 @@
 @import './styles/layout-responsive.css';
 @import './styles/orders.css';
 @import './styles/orders-compact.css';
+@import './styles/library.css';
 @import './styles/format-editor.css';
 @import './styles/videos.css';
 @import './styles/queue.css';

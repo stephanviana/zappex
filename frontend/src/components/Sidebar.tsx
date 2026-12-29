@@ -18,7 +18,7 @@ const groups: {
   },
   {
     label: 'Recursos',
-    pages: [],
+    pages: [{ id: 'library', label: 'Biblioteca', icon: 'book' }],
   },
   {
     label: 'Sistema',

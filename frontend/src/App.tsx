@@ -16,6 +16,7 @@ import { ScreenHeader } from './components/ScreenHeader';
 import { Icon } from './components/icons';
 import { ConnectionsPanel } from './components/ConnectionsPanel';
 import { VideosPanel } from './components/VideosPanel';
+import { LibraryPanel } from './components/LibraryPanel';
 import { QueuePanel } from './components/QueuePanel';
 import { OrderForm } from './components/OrderForm';
 import { OrdersList } from './components/OrdersList';
@@ -241,6 +242,16 @@ export default function App(): React.JSX.Element {
             onError={setError}
             onNotice={setNotice}
             onVideos={() => setPage('videos')}
+          />
+        )}
+        {page === 'library' && (
+          <LibraryPanel
+            formats={formats}
+            status={libraryStatus}
+            loading={formatsLoading}
+            refresh={refreshFormats}
+            onError={setError}
+            onNotice={setNotice}
           />
         )}
         {page === 'connections' && (
