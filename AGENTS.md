@@ -92,6 +92,18 @@ Valide incrementalmente os componentes alterados, depois integrações e fluxos
 críticos. Testes sintéticos não comprovam login Google ou qualidade criativa.
 Não criar commits nem enviar alterações sem solicitação do usuário.
 
+Quando os commits forem autorizados, cada commit deve conter uma única mudança
+funcional ou estrutural independente, com os testes e a documentação dessa
+mudança. Não agrupar mudanças apenas por tema, tela, camada ou sessão de trabalho.
+Por exemplo, módulo Go, variáveis de ambiente, armazenamento, nomes do MCP e
+identidade visual são mudanças separadas; navegação, preferências, notificações
+e guia inicial também. Use staging parcial quando um arquivo misturar mudanças.
+Cada commit deve ter um objetivo verificável e poder ser revertido sem retirar
+outras funcionalidades independentes. Mantenha juntos os ajustes inseparáveis
+necessários para compilar e validar a mudança; não fragmente apenas para aumentar
+a quantidade de commits. Antes de gravar, revise o diff do índice e valide o
+conteúdo que será commitado. Não apresente um grupo temático como commit atômico.
+
 Não apagar dados, materiais, capturas, perfis, tentativas ou downloads nem
 criar backups sem autorização específica. Não alterar configurações globais.
 Não instalar ferramentas globais. Não gerar executáveis de distribuição sem
