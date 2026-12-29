@@ -22,7 +22,10 @@ const groups: {
   },
   {
     label: 'Sistema',
-    pages: [{ id: 'connections', label: 'Conexões', icon: 'plug' }],
+    pages: [
+      { id: 'connections', label: 'Conexões', icon: 'plug' },
+      { id: 'settings', label: 'Configurações', icon: 'settings' },
+    ],
   },
 ];
 export function Sidebar({
@@ -64,30 +67,28 @@ export function Sidebar({
         </button>
       </div>
       <nav aria-label="Navegação principal" className="nav-groups">
-        {groups
-          .filter((group) => group.pages.length > 0)
-          .map((group) => (
-            <div className="nav-group" key={group.label}>
-              <h2>{group.label}</h2>
-              {group.pages.map((item) => (
-                <button
-                  type="button"
-                  key={item.id}
-                  className="nav-link"
-                  title={item.label}
-                  aria-label={item.label}
-                  aria-current={page === item.id ? 'page' : undefined}
-                  onClick={() => navigate(item.id)}
-                >
-                  <Icon name={item.icon} />
-                  <span className="nav-label">{item.label}</span>
-                  {item.id === 'queue' && pending > 0 && (
-                    <span className="nav-count attention">{pending}</span>
-                  )}
-                </button>
-              ))}
-            </div>
-          ))}
+        {groups.map((group) => (
+          <div className="nav-group" key={group.label}>
+            <h2>{group.label}</h2>
+            {group.pages.map((item) => (
+              <button
+                type="button"
+                key={item.id}
+                className="nav-link"
+                title={item.label}
+                aria-label={item.label}
+                aria-current={page === item.id ? 'page' : undefined}
+                onClick={() => navigate(item.id)}
+              >
+                <Icon name={item.icon} />
+                <span className="nav-label">{item.label}</span>
+                {item.id === 'queue' && pending > 0 && (
+                  <span className="nav-count attention">{pending}</span>
+                )}
+              </button>
+            ))}
+          </div>
+        ))}
       </nav>
       <div className="sidebar-monitor">
         <button

@@ -11,6 +11,7 @@ import {
   type OrderSnapshot,
 } from './lib/backend';
 import { useConnections } from './lib/useConnections';
+import { usePreferences } from './lib/preferences';
 import { Sidebar, type Page } from './components/Sidebar';
 import { ScreenHeader } from './components/ScreenHeader';
 import { Icon } from './components/icons';
@@ -18,6 +19,7 @@ import { ConnectionsPanel } from './components/ConnectionsPanel';
 import { VideosPanel } from './components/VideosPanel';
 import { LibraryPanel } from './components/LibraryPanel';
 import { QueuePanel } from './components/QueuePanel';
+import { SettingsPanel } from './components/SettingsPanel';
 import { OrderForm } from './components/OrderForm';
 import { OrdersList } from './components/OrdersList';
 import { Button } from './components/ui/button';
@@ -35,10 +37,7 @@ export default function App(): React.JSX.Element {
   const [formatsLoading, setFormatsLoading] = React.useState(false);
   const [showSaved, setShowSaved] = React.useState(false);
   const [toolbar, setToolbar] = React.useState<HTMLDivElement | null>(null);
-  const [preferences, savePreferences] = React.useState({
-    density: 'comfortable' as const,
-    collapsed: false,
-  });
+  const [preferences, savePreferences] = usePreferences();
   const connections = useConnections(setError);
   React.useEffect(() => {
     if (!notice) return;
@@ -132,6 +131,10 @@ export default function App(): React.JSX.Element {
     }
   }
   const refreshConnections = async (): Promise<void> => connections.refresh();
+  const connected =
+    connections.status?.clients.some(
+      (client) => client.connected && !client.revokedAt,
+    ) ?? false;
   return (
     <div
       className="app-shell"
@@ -259,6 +262,18 @@ export default function App(): React.JSX.Element {
             onRefreshLibrary={refreshFormats}
             onError={setError}
             onNotice={setNotice}
+          />
+        )}
+        {page === 'settings' && (
+          <SettingsPanel
+            preferences={preferences}
+            savePreferences={savePreferences}
+            environment={env}
+            formats={formats}
+            connected={connected}
+            onError={setError}
+            onNotice={setNotice}
+            onLibrary={() => setPage('library')}
           />
         )}
       </main>

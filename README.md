@@ -47,6 +47,13 @@ personalizar formatos da biblioteca Markdown externa. O backend Go possui SQLite
 preparações, pareamento P-256, HTTP/WS local,
 fila persistente, revisão de takes e recuperação autorizada de downloads.
 
+Produtos do rascunho usam abas e mantêm materiais e seleções ao navegar.
+Em janelas compactas, o menu usa ícones e o cabeçalho alterna entre o cadastro
+e os pedidos salvos. Configurações salva densidade, recolhimento do menu e
+avisos no armazenamento local da interface. Os caminhos exibidos refletem o
+ambiente do aplicativo; o caminho do Chrome continua usando a configuração
+existente. Veja os detalhes da [interface B2](docs/interface-b2.md).
+
 No Windows, a janela abre centralizada na área útil do monitor principal.
 O tamanho inicial de até 1280 × 850 é reduzido conforme a resolução e a escala
 do Windows, com margem para manter a barra de título e os controles visíveis.

@@ -7,6 +7,7 @@
 @import './styles/format-editor.css';
 @import './styles/videos.css';
 @import './styles/queue.css';
+@import './styles/settings.css';
 
 @theme inline {
   --color-background: var(--background);
