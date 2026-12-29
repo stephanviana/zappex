@@ -4,7 +4,6 @@ import { CLONE_VIDEO_ACCEPT, type DraftProduct } from '../lib/order-draft';
 import type { OrderDraftController } from './useOrderDraft';
 import { Icon } from './icons';
 import { Button } from './ui/button';
-
 export function CloneVideoPicker({
   product,
   draft,
@@ -14,65 +13,67 @@ export function CloneVideoPicker({
 }): React.JSX.Element {
   const video = product.additional.find((selection) => selection.isVideo);
   return (
-    <div className="rounded-lg border border-border bg-card/80 p-3">
-      <span className="block text-sm font-semibold">Vídeo para clonagem</span>
-      <p className="mt-1 text-xs text-muted-foreground">
-        Um vídeo de referência para os formatos de clonagem deste produto. A
-        imagem principal continua sendo a referência do produto no Flow.
-      </p>
-      <label className="mt-2 flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-[#7796a9] bg-surface-inset/70 p-3 hover:border-primary hover:bg-accent focus-within:ring-2 focus-within:ring-ring">
-        <Icon name="video" className="h-6 w-6 text-muted-foreground" />
-        <span className="min-w-0 flex-1">
-          <strong className="block text-xs font-semibold">
-            {video ? 'Trocar vídeo MP4' : 'Selecionar vídeo MP4'}
-          </strong>
-          <span className="block text-xs text-muted-foreground">
-            MP4 · até {VIDEO_MATERIAL_LIMIT / 1024 / 1024} MB
-          </span>
+    <div className="clone-picker" data-has-video={Boolean(video)}>
+      <div className="clone-file-row flex flex-wrap items-center gap-2">
+        <Icon name="video" className="h-4 w-4 text-[var(--link)]" />
+        <span
+          className="min-w-0 max-w-[50%] truncate text-[13px]"
+          title={video?.file.name}
+        >
+          {video?.file.name ?? 'Vídeo para clonagem'}
         </span>
-        <input
-          type="file"
-          className="sr-only"
-          accept={CLONE_VIDEO_ACCEPT}
-          disabled={draft.submitting}
-          aria-label="Vídeo MP4 para clonagem"
-          onChange={(event) => {
-            draft.selectCloneVideo(product.id, event.target.files);
-            event.currentTarget.value = '';
-          }}
-        />
-      </label>
-      {video ? (
-        <div className="mt-2 text-xs">
-          <div className="flex items-center justify-between gap-2">
-            <span className="min-w-0 flex-1 truncate text-muted-foreground">
-              {video.file.name} · {(video.file.size / 1024 / 1024).toFixed(2)}{' '}
-              MB
-            </span>
-            <Button
-              size="sm"
-              variant="secondary"
-              disabled={draft.submitting}
-              aria-label="Remover vídeo de clonagem"
-              onClick={() => draft.removeMaterial(product.id, video.key)}
-            >
-              Remover
-            </Button>
-          </div>
-          {video.previewUrl && (
-            <video
-              src={video.previewUrl}
-              controls
-              preload="metadata"
-              playsInline
-              aria-label={`Prévia de ${video.file.name}`}
-              className="mt-2 max-h-48 w-full rounded-md border bg-surface-inset"
-            />
-          )}
-        </div>
-      ) : (
+        {video && (
+          <span className="text-xs text-muted-foreground">
+            {(video.file.size / 1048576).toFixed(2)} MB
+          </span>
+        )}
+        <label className="ml-auto flex cursor-pointer items-center gap-2 text-xs font-semibold text-[var(--link)]">
+          {video ? 'Trocar MP4' : 'Selecionar MP4'}
+          <Icon name="refresh" className="h-3.5 w-3.5" />
+          <input
+            type="file"
+            className="sr-only"
+            accept={CLONE_VIDEO_ACCEPT}
+            disabled={draft.submitting}
+            aria-label="Vídeo MP4 para clonagem"
+            onChange={(event) => {
+              draft.selectCloneVideo(product.id, event.target.files);
+              event.currentTarget.value = '';
+            }}
+          />
+        </label>
+        {video && (
+          <Button
+            size="icon"
+            variant="ghost"
+            className="clone-remove h-5 w-5 text-muted-foreground"
+            disabled={draft.submitting}
+            aria-label="Remover vídeo de clonagem"
+            onClick={() => draft.removeMaterial(product.id, video.key)}
+          >
+            <Icon name="close" />
+          </Button>
+        )}
+      </div>
+      {video?.previewUrl && (
+        <details className="clone-preview text-xs text-muted-foreground">
+          <summary aria-label="Prévia do MP4" title="Prévia do MP4">
+            <Icon name="play" className="h-3.5 w-3.5" />
+          </summary>
+          <video
+            src={video.previewUrl}
+            controls
+            preload="metadata"
+            playsInline
+            aria-label={`Prévia de ${video.file.name}`}
+            className="mt-2 max-h-48 w-full rounded-md border bg-surface-inset"
+          />
+        </details>
+      )}
+      {!video && (
         <p className="mt-2 text-xs text-warning">
-          Selecione um MP4 para salvar a clonagem.
+          Selecione um MP4 de até {VIDEO_MATERIAL_LIMIT / 1048576} MB. Uma
+          referência para todos os grupos de clonagem do produto.
         </p>
       )}
     </div>

@@ -1,9 +1,8 @@
 import * as React from 'react';
 import { ORDER_GROUP_LIMIT, type ModelOption } from '../lib/backend';
 import { type DraftProduct, createDraftGroup } from '../lib/order-draft';
-import { type OrderDraftController } from './useOrderDraft';
+import type { OrderDraftController } from './useOrderDraft';
 import { Icon } from './icons';
-import { Badge } from './ui/badge';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Select } from './ui/select';
@@ -23,20 +22,30 @@ export function ProductFormats({
     firstStandardId,
     standardFormats,
     hasCloneFormat,
+    cloneFormats,
     updateProduct,
     switchGroupMode,
   } = draft;
-  const videos = product.additional.filter((selection) => selection.isVideo);
+  const [editingGroupId, setEditingGroupId] = React.useState('');
+  const editingGroup =
+    product.groups.find(
+      (group) => group.id === editingGroupId && group.mode === 'standard',
+    ) ?? product.groups.find((group) => group.mode === 'standard');
+  const editingFormat = standardFormats.find(
+    (entry) =>
+      entry.id === editingGroup?.format ||
+      entry.legacyId === editingGroup?.format,
+  );
+  const variations = product.groups.reduce(
+    (total, group) => total + group.count,
+    0,
+  );
   return (
-    <div className="border-t pt-4">
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h4 className="text-sm font-bold">Criação dos vídeos</h4>
-          <p className="text-xs text-muted-foreground">
-            As cenas e a fala seguem as instruções do formato. O total de takes
-            será definido no preparo.
-          </p>
-        </div>
+    <div className="product-formats">
+      <header className="flex flex-wrap items-center justify-between gap-2">
+        <h3 className="text-[17px] font-bold tracking-tight">
+          Formatos e variações
+        </h3>
         <Button
           size="sm"
           variant="ghost"
@@ -51,136 +60,131 @@ export function ProductFormats({
           <Icon name="plus" />
           Adicionar formato
         </Button>
-      </div>
-
-      {product.groups.some((group) => group.mode === 'clone') && (
-        <div className="mb-3">
-          <CloneVideoPicker product={product} draft={draft} />
-        </div>
-      )}
-
-      <div className="space-y-3">
+      </header>
+      <div className="mt-2 space-y-2.5">
         {product.groups.map((group) => {
           const selected = standardFormats.find(
-            (entry) => entry.id === group.format,
+            (entry) =>
+              entry.id === group.format || entry.legacyId === group.format,
           );
-          const selectFormat = (format: string): void =>
+          const selectedClone = cloneFormats.find(
+            (entry) =>
+              entry.id === group.format || entry.legacyId === group.format,
+          );
+          const update = (change: Partial<typeof group>): void =>
             updateProduct(product.id, (item) => ({
               ...item,
-              groups: item.groups.map((g) =>
-                g.id === group.id ? { ...g, format } : g,
+              groups: item.groups.map((entry) =>
+                entry.id === group.id ? { ...entry, ...change } : entry,
               ),
             }));
           return (
             <div
               key={group.id}
-              className="rounded-lg border border-border bg-card/80 p-3 space-y-3"
+              className="format-group"
+              onFocusCapture={() => setEditingGroupId(group.id)}
+              onClick={() => setEditingGroupId(group.id)}
             >
-              <div className="grid gap-2 sm:grid-cols-2">
-                <label
-                  className={`flex cursor-pointer items-center gap-3 rounded-lg border px-3 py-2 text-xs font-semibold ${
-                    group.mode === 'standard'
-                      ? 'border-primary bg-[#154c44]/60'
-                      : 'border-[#3e5461] bg-surface-raised/60'
-                  }`}
+              <div className="format-group-controls">
+                <div
+                  className="mode-selector"
+                  role="group"
+                  aria-label="Tipo do formato"
                 >
-                  <input
-                    type="radio"
-                    name={`mode-${group.id}`}
-                    checked={group.mode === 'standard'}
-                    disabled={submitting}
-                    onChange={() =>
-                      switchGroupMode(product.id, group.id, 'standard')
-                    }
-                  />
-                  <span>Formatos padrão</span>
-                </label>
-                <label
-                  className={`flex cursor-pointer items-center gap-3 rounded-lg border px-3 py-2 text-xs font-semibold ${
-                    group.mode === 'clone'
-                      ? 'border-primary bg-[#154c44]/60'
-                      : 'border-[#3e5461] bg-surface-raised/60'
-                  }`}
-                >
-                  <input
-                    type="radio"
-                    name={`mode-${group.id}`}
-                    checked={group.mode === 'clone'}
-                    disabled={submitting || !hasCloneFormat}
-                    onChange={() =>
-                      switchGroupMode(product.id, group.id, 'clone')
-                    }
-                  />
-                  <span>Clonar vídeo</span>
-                </label>
-              </div>
-
-              <div className="grid gap-3 sm:grid-cols-[1fr_110px_auto] sm:items-end">
+                  {(['standard', 'clone'] as const).map((mode) => (
+                    <label key={mode} data-selected={group.mode === mode}>
+                      <input
+                        className="absolute inset-0 m-0 h-full w-full cursor-pointer opacity-0 disabled:cursor-not-allowed"
+                        type="radio"
+                        name={`mode-${group.id}`}
+                        aria-label={
+                          mode === 'standard'
+                            ? 'Formatos padrão'
+                            : 'Clonar vídeo'
+                        }
+                        checked={group.mode === mode}
+                        disabled={
+                          submitting || (mode === 'clone' && !hasCloneFormat)
+                        }
+                        onChange={() =>
+                          switchGroupMode(product.id, group.id, mode)
+                        }
+                      />
+                      <span>
+                        {mode === 'standard' ? 'Padrão' : 'Clonar vídeo'}
+                      </span>
+                    </label>
+                  ))}
+                </div>
                 {group.mode === 'standard' ? (
-                  <label className="block text-xs font-semibold">
-                    Formato
-                    <Select
-                      className="mt-1"
-                      aria-label="Formato"
-                      disabled={submitting}
-                      value={group.format}
-                      onChange={(event) => selectFormat(event.target.value)}
-                    >
-                      {!selected && group.format && (
-                        <option disabled value={group.format}>
-                          Indisponível · {group.format}
-                        </option>
-                      )}
-                      {standardFormats.length === 0 && (
-                        <option value="">Nenhum formato disponível</option>
-                      )}
-                      {(['personal', 'official'] as const).map((source) => {
-                        const choices = standardFormats.filter(
-                          (entry) => entry.source === source,
-                        );
-                        return (
-                          choices.length > 0 && (
-                            <optgroup
-                              key={source}
-                              label={
-                                source === 'personal' ? 'Pessoais' : 'Oficiais'
-                              }
-                            >
-                              {choices.map((entry) => (
-                                <option key={entry.id} value={entry.id}>
-                                  {entry.name}
-                                  {standardFormats.some(
-                                    (other) =>
-                                      other.id !== entry.id &&
-                                      other.name === entry.name,
-                                  )
-                                    ? ' · ' + entry.id
-                                    : ''}
-                                </option>
-                              ))}
-                            </optgroup>
-                          )
-                        );
-                      })}
-                    </Select>
-                  </label>
+                  <Select
+                    aria-label="Formato"
+                    disabled={submitting}
+                    value={selected?.id ?? group.format}
+                    onChange={(event) => update({ format: event.target.value })}
+                  >
+                    {!selected && (
+                      <option value={group.format} disabled>
+                        {group.format
+                          ? `Indisponível · ${group.format}`
+                          : 'Nenhum formato disponível'}
+                      </option>
+                    )}
+                    {(['personal', 'official'] as const).map((source) => (
+                      <optgroup
+                        key={source}
+                        label={source === 'personal' ? 'Pessoais' : 'Oficiais'}
+                      >
+                        {standardFormats
+                          .filter((entry) => entry.source === source)
+                          .map((entry) => (
+                            <option key={entry.id} value={entry.id}>
+                              {entry.name}
+                              {standardFormats.some(
+                                (other) =>
+                                  other.id !== entry.id &&
+                                  other.name === entry.name,
+                              )
+                                ? ` · ${entry.id}`
+                                : ''}
+                            </option>
+                          ))}
+                      </optgroup>
+                    ))}
+                  </Select>
                 ) : (
-                  <label className="block text-xs font-semibold">
-                    Modo de clonagem
+                  <div className="clone-rule-fields">
+                    {(cloneFormats.length > 1 || !selectedClone) && (
+                      <Select
+                        aria-label="Instruções de clonagem"
+                        disabled={submitting}
+                        value={selectedClone?.id ?? group.format}
+                        onChange={(event) =>
+                          update({ format: event.target.value })
+                        }
+                      >
+                        {!selectedClone && (
+                          <option value={group.format} disabled>
+                            Indisponível · {group.format}
+                          </option>
+                        )}
+                        {cloneFormats.map((entry) => (
+                          <option key={entry.id} value={entry.id}>
+                            {entry.name} ·{' '}
+                            {entry.source === 'official'
+                              ? 'Oficial'
+                              : 'Pessoal'}
+                          </option>
+                        ))}
+                      </Select>
+                    )}
                     <Select
-                      className="mt-1"
                       aria-label="Modo de clonagem"
                       disabled={submitting}
                       value={group.cloneMode}
-                      onChange={(event) => {
-                        const cloneMode = event.target.value;
-                        updateProduct(product.id, (item) => ({
-                          ...item,
-                          groups: item.groups.map((g) =>
-                            g.id === group.id ? { ...g, cloneMode } : g,
-                          ),
-                        }));
-                      }}
+                      onChange={(event) =>
+                        update({ cloneMode: event.target.value })
+                      }
                     >
                       {cloneModes.map((mode) => (
                         <option key={mode.id} value={mode.id}>
@@ -188,75 +192,97 @@ export function ProductFormats({
                         </option>
                       ))}
                     </Select>
-                  </label>
+                  </div>
                 )}
-
-                <label className="block text-xs font-semibold">
-                  Variações
+                <div className="count-stepper">
+                  <button
+                    type="button"
+                    aria-label="Diminuir variações"
+                    disabled={submitting || group.count <= 1}
+                    onClick={() =>
+                      update({ count: Math.max(1, group.count - 1) })
+                    }
+                  >
+                    <Icon name="minus" />
+                  </button>
                   <Input
-                    className="mt-1"
                     type="number"
+                    aria-label="Variações"
                     min={1}
                     max={20}
                     required
                     disabled={submitting}
                     value={group.count}
-                    onChange={(event) => {
-                      const count = Number(event.target.value);
-                      updateProduct(product.id, (item) => ({
-                        ...item,
-                        groups: item.groups.map((g) =>
-                          g.id === group.id ? { ...g, count } : g,
-                        ),
-                      }));
-                    }}
+                    onChange={(event) =>
+                      update({ count: Number(event.target.value) })
+                    }
                   />
-                </label>
-
+                  <button
+                    type="button"
+                    aria-label="Aumentar variações"
+                    disabled={submitting || group.count >= 20}
+                    onClick={() =>
+                      update({ count: Math.min(20, group.count + 1) })
+                    }
+                  >
+                    <Icon name="plus" />
+                  </button>
+                </div>
                 <Button
-                  variant="secondary"
+                  variant="ghost"
                   size="icon"
+                  className="text-muted-foreground"
                   disabled={submitting || product.groups.length <= 1}
                   aria-label="Remover formato"
                   onClick={() =>
                     updateProduct(product.id, (item) => ({
                       ...item,
-                      groups: item.groups.filter((g) => g.id !== group.id),
+                      groups: item.groups.filter(
+                        (entry) => entry.id !== group.id,
+                      ),
                     }))
                   }
                 >
                   <Icon name="trash" />
                 </Button>
               </div>
-
-              {group.mode === 'standard' && selected && (
-                <FormatEditor
-                  key={selected.id}
-                  entry={selected}
-                  disabled={submitting}
-                  onSaved={async (id) => {
-                    await draft.onRefreshFormats();
-                    selectFormat(id);
-                  }}
-                />
-              )}
-              {group.mode === 'clone' && (
-                <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                  <Badge>
-                    {videos.length === 1
-                      ? `Vídeo: ${videos[0].file.name}`
-                      : 'Selecione o MP4 de clonagem'}
-                  </Badge>
-                  <span>
-                    {group.cloneMode === 'preserve-copy'
-                      ? 'Preserva falas originais; varia cenário e avatar.'
-                      : 'Adapta a estrutura do vídeo para nova copy do produto.'}
-                  </span>
-                </div>
-              )}
             </div>
           );
         })}
+      </div>
+      {product.groups.some((group) => group.mode === 'clone') && (
+        <CloneVideoPicker product={product} draft={draft} />
+      )}
+      <div className="format-summary">
+        <p className="text-[13px] text-muted-foreground">
+          {variations} {variations === 1 ? 'variação' : 'variações'} neste
+          produto · Takes definidos no preparo.
+        </p>
+        {editingFormat && editingGroup && (
+          <FormatEditor
+            key={editingFormat.id}
+            entry={editingFormat}
+            existingIds={standardFormats.map((entry) => entry.id)}
+            disabled={submitting}
+            triggerLabel={
+              editingFormat.source === 'official'
+                ? 'Personalizar formato'
+                : 'Editar formato'
+            }
+            triggerVariant="ghost"
+            onSaved={async (id) => {
+              await draft.onRefreshFormats();
+              updateProduct(product.id, (item) => ({
+                ...item,
+                groups: item.groups.map((group) =>
+                  group.id === editingGroup.id
+                    ? { ...group, format: id }
+                    : group,
+                ),
+              }));
+            }}
+          />
+        )}
       </div>
     </div>
   );

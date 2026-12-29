@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { createPortal } from 'react-dom';
 import {
   callService,
   FALLBACK_CLONE_MODES,
@@ -23,12 +24,12 @@ export interface OrderFormProps {
   imageModels?: ModelOption[];
   videoModels?: ModelOption[];
   cloneModes?: ModelOption[];
+  toolbar: HTMLElement | null;
   onRefreshFormats: () => Promise<void>;
   onCreated: (order: OrderSummary) => Promise<void>;
   onError: (message: string) => void;
   onNotice: (message: string) => void;
 }
-
 export function OrderForm({
   formats,
   libraryStatus,
@@ -36,6 +37,7 @@ export function OrderForm({
   imageModels = FALLBACK_IMAGE_MODELS,
   videoModels = FALLBACK_VIDEO_MODELS,
   cloneModes = FALLBACK_CLONE_MODES,
+  toolbar,
   onRefreshFormats,
   onCreated,
   onError,
@@ -48,23 +50,22 @@ export function OrderForm({
     onNotice,
     onRefreshFormats,
   });
-  const {
-    orderName,
-    setOrderName,
-    imageModel,
-    setImageModel,
-    videoModel,
-    setVideoModel,
-    products,
-    submitting,
-    addProduct,
-    handleSubmit,
-  } = draft;
+  const [activeId, setActiveId] = React.useState('');
   const [models, setModels] = React.useState<{
     imageModels: ModelOption[];
     videoModels: ModelOption[];
   }>();
   const [modelsLoading, setModelsLoading] = React.useState(false);
+  const activeProduct =
+    draft.products.find((product) => product.id === activeId) ??
+    draft.products[0];
+  const imageOptions = models?.imageModels ?? imageModels;
+  const videoOptions = models?.videoModels ?? videoModels;
+  const variations = draft.products.reduce(
+    (total, product) =>
+      total + product.groups.reduce((sum, group) => sum + group.count, 0),
+    0,
+  );
   async function refreshModels(): Promise<void> {
     setModelsLoading(true);
     onError('');
@@ -81,86 +82,101 @@ export function OrderForm({
       setModelsLoading(false);
     }
   }
-  const imageOptions = models?.imageModels ?? imageModels;
-  const videoOptions = models?.videoModels ?? videoModels;
+  const unavailable =
+    draft.submitting ||
+    formatsLoading ||
+    !libraryStatus?.configured ||
+    formats.length === 0 ||
+    draft.products.some((product) =>
+      product.groups.some(
+        (group) =>
+          !formats.some(
+            (entry) =>
+              entry.id === group.format || entry.legacyId === group.format,
+          ),
+      ),
+    ) ||
+    (models !== undefined &&
+      (!imageOptions.some((option) => option.id === draft.imageModel) ||
+        !videoOptions.some((option) => option.id === draft.videoModel)));
   return (
-    <Card aria-label="Cadastro de pedido" className="order-panel p-5 md:p-6">
-      <div className="mb-4 flex shrink-0 flex-wrap items-start justify-between gap-3">
-        <div>
-          <h2 className="text-xl font-bold tracking-tight">Novo pedido</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Reúna produtos, referências e formatos para a próxima produção.
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <Button
-            variant="secondary"
-            size="sm"
-            disabled={modelsLoading || submitting}
-            onClick={() => void refreshModels()}
-          >
-            Atualizar modelos
-          </Button>
-          <Button
-            variant="secondary"
-            size="sm"
-            disabled={formatsLoading || submitting}
-            onClick={() => void onRefreshFormats()}
-          >
-            <Icon name="refresh" />
-            Atualizar formatos
-          </Button>
-        </div>
+    <Card aria-label="Cadastro de pedido" className="order-panel order-editor">
+      {toolbar &&
+        createPortal(
+          <>
+            <Button
+              variant="secondary"
+              size="sm"
+              disabled={modelsLoading || draft.submitting}
+              onClick={() => void refreshModels()}
+            >
+              <Icon name="refresh" />
+              Atualizar modelos
+            </Button>
+            <Button
+              variant="secondary"
+              size="sm"
+              disabled={formatsLoading || draft.submitting}
+              onClick={() => void onRefreshFormats()}
+            >
+              <Icon name="book" />
+              Atualizar formatos
+            </Button>
+          </>,
+          toolbar,
+        )}
+      <div className="order-editor-heading">
+        <h2>Novo pedido</h2>
+        <span className="text-xs text-muted-foreground">
+          {draft.draftStorageFailed
+            ? 'Rascunho sem salvamento automático'
+            : draft.draftSaved
+              ? 'Rascunho salvo neste dispositivo'
+              : 'Guardando rascunho…'}
+        </span>
       </div>
-
       {libraryStatus && !libraryStatus.configured && (
-        <div
-          role="status"
-          className="mb-4 flex shrink-0 flex-wrap items-center justify-between gap-3 rounded-lg border border-[#6d5924] bg-[#2e2611]/60 p-3 text-xs text-warning"
-        >
-          <span className="min-w-0 flex-1">
-            {libraryStatus.problem ??
-              'Biblioteca criativa ainda não configurada.'}
-          </span>
-          <span>
-            Confira o pacote Creative Rules ou adicione a base e os formatos na
-            pasta pessoal. Depois clique em Atualizar formatos.
-          </span>
-        </div>
+        <p role="status" className="notice warning mb-3">
+          {libraryStatus.problem ??
+            'Biblioteca criativa ainda não configurada.'}{' '}
+          Confira o pacote Creative Rules ou adicione a base e os formatos na
+          pasta pessoal.
+        </p>
       )}
-
       <form
-        onSubmit={(event) => void handleSubmit(event)}
+        id="new-order"
+        onSubmit={(event) => void draft.handleSubmit(event)}
         aria-label="Conteúdo do cadastro"
         tabIndex={0}
-        className="order-panel-scroll space-y-4 pr-2"
+        className="order-panel-scroll"
       >
-        <div className="grid gap-4 sm:grid-cols-2">
-          <label className="block text-sm font-semibold sm:col-span-2">
+        <div className="order-model-fields">
+          <label>
             Nome do pedido
             <Input
               className="mt-1.5"
               required
               maxLength={120}
-              disabled={submitting}
-              value={orderName}
-              onChange={(event) => setOrderName(event.target.value)}
-              placeholder="Campanha novembro"
+              disabled={draft.submitting}
+              value={draft.orderName}
+              onChange={(event) => draft.setOrderName(event.target.value)}
+              placeholder="Ex.: Campanha Verão"
             />
           </label>
-
-          <label className="block text-sm font-semibold">
-            Modelo de imagem no Flow
+          <label>
+            Imagem
             <Select
               className="mt-1.5"
               aria-label="Modelo de imagem no Flow"
-              disabled={submitting}
-              value={imageModel}
-              onChange={(event) => setImageModel(event.target.value)}
+              disabled={draft.submitting}
+              value={draft.imageModel}
+              onChange={(event) => draft.setImageModel(event.target.value)}
             >
-              {!imageOptions.some((option) => option.id === imageModel) && (
-                <option value={imageModel} disabled>
-                  Modelo selecionado indisponível
+              {!imageOptions.some(
+                (option) => option.id === draft.imageModel,
+              ) && (
+                <option value={draft.imageModel} disabled>
+                  Modelo indisponível
                 </option>
               )}
               {imageOptions.map((model) => (
@@ -170,19 +186,20 @@ export function OrderForm({
               ))}
             </Select>
           </label>
-
-          <label className="block text-sm font-semibold">
-            Modelo de vídeo no Flow
+          <label>
+            Vídeo
             <Select
               className="mt-1.5"
               aria-label="Modelo de vídeo no Flow"
-              disabled={submitting}
-              value={videoModel}
-              onChange={(event) => setVideoModel(event.target.value)}
+              disabled={draft.submitting}
+              value={draft.videoModel}
+              onChange={(event) => draft.setVideoModel(event.target.value)}
             >
-              {!videoOptions.some((option) => option.id === videoModel) && (
-                <option value={videoModel} disabled>
-                  Modelo selecionado indisponível
+              {!videoOptions.some(
+                (option) => option.id === draft.videoModel,
+              ) && (
+                <option value={draft.videoModel} disabled>
+                  Modelo indisponível
                 </option>
               )}
               {videoOptions.map((model) => (
@@ -193,66 +210,89 @@ export function OrderForm({
             </Select>
           </label>
         </div>
-
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t pt-4">
-          <div className="flex items-center gap-3">
-            <h3 className="text-base font-bold">Produtos</h3>
-            <span className="text-xs text-muted-foreground">
-              {products.length} {products.length === 1 ? 'produto' : 'produtos'}
-            </span>
-          </div>
+        <div
+          className="product-tabs"
+          role="tablist"
+          aria-label="Produtos do pedido"
+        >
+          {draft.products.map((product, index) => (
+            <button
+              key={product.id}
+              role="tab"
+              type="button"
+              aria-selected={product.id === activeProduct?.id}
+              aria-controls={`product-${product.id}`}
+              id={`tab-${product.id}`}
+              onClick={() => setActiveId(product.id)}
+              onKeyDown={(event) => {
+                if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft')
+                  return;
+                event.preventDefault();
+                const next =
+                  draft.products[
+                    (index +
+                      (event.key === 'ArrowRight' ? 1 : -1) +
+                      draft.products.length) %
+                      draft.products.length
+                  ];
+                setActiveId(next.id);
+                document.getElementById(`tab-${next.id}`)?.focus();
+              }}
+              tabIndex={product.id === activeProduct?.id ? 0 : -1}
+            >
+              {String(index + 1).padStart(2, '0')}
+              <span>{product.name.trim() || `Produto ${index + 1}`}</span>
+            </button>
+          ))}
           <Button
-            variant="secondary"
+            variant="ghost"
             size="sm"
-            disabled={submitting || products.length >= 30}
-            onClick={addProduct}
+            disabled={draft.submitting || draft.products.length >= 30}
+            aria-label="Adicionar produto"
+            onClick={() => {
+              setActiveId(draft.addProduct() ?? '');
+            }}
           >
             <Icon name="plus" />
-            Adicionar produto
+            Produto
           </Button>
+          {draft.products.length > 1 && activeProduct && (
+            <Button
+              variant="ghost"
+              size="icon"
+              className="ml-auto text-muted-foreground"
+              disabled={draft.submitting}
+              onClick={() => draft.removeProduct(activeProduct.id)}
+              aria-label="Remover produto"
+              title={`Remover produto ${draft.products.indexOf(activeProduct) + 1}`}
+            >
+              <Icon name="trash" />
+            </Button>
+          )}
         </div>
-
-        <div className="space-y-4">
-          {products.map((product, productIndex) => (
-            <ProductDraft
-              key={product.id}
-              product={product}
-              productIndex={productIndex}
-              draft={draft}
-              cloneModes={cloneModes}
-            />
-          ))}
-        </div>
-
-        <footer className="flex flex-wrap items-center justify-between gap-4 border-t pt-4">
-          <p className="text-xs leading-relaxed text-muted-foreground">
-            O pedido será salvo para o agente preparar pelo MCP. A execução no
-            Flow continua exigindo autorização no chat.
-          </p>
-          <Button
-            type="submit"
-            disabled={
-              submitting ||
-              formatsLoading ||
-              !libraryStatus?.configured ||
-              formats.length === 0 ||
-              products.some((product) =>
-                product.groups.some(
-                  (group) =>
-                    !formats.some((entry) => entry.id === group.format),
-                ),
-              ) ||
-              (models !== undefined &&
-                (!imageOptions.some((option) => option.id === imageModel) ||
-                  !videoOptions.some((option) => option.id === videoModel)))
-            }
-            className="w-full sm:w-auto sm:min-w-44"
-          >
-            <Icon name="check" />
-            {submitting ? 'Salvando pedido…' : 'Salvar pedido'}
-          </Button>
-        </footer>
+        {activeProduct && (
+          <ProductDraft
+            product={activeProduct}
+            draft={draft}
+            cloneModes={cloneModes}
+          />
+        )}
       </form>
+      <footer className="order-editor-footer">
+        <div>
+          <strong>
+            {draft.products.length}{' '}
+            {draft.products.length === 1 ? 'produto' : 'produtos'}{' '}
+            <span>·</span> {variations}{' '}
+            {variations === 1 ? 'variação' : 'variações'}
+          </strong>
+          <p>O preparo e a execução são solicitados no chat.</p>
+        </div>
+        <Button type="submit" form="new-order" disabled={unavailable}>
+          <Icon name="check" />
+          {draft.submitting ? 'Salvando pedido…' : 'Salvar pedido'}
+        </Button>
+      </footer>
     </Card>
   );
 }

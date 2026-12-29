@@ -112,9 +112,11 @@ export function useOrderDraft({
     );
   }
 
-  function addProduct(): void {
-    if (products.length >= 30) return;
-    setProducts((current) => [...current, createDraftProduct(firstStandardId)]);
+  function addProduct(): string | null {
+    if (products.length >= 30) return null;
+    const product = createDraftProduct(firstStandardId);
+    setProducts((current) => [...current, product]);
+    return product.id;
   }
 
   function removeProduct(productId: string): void {
@@ -372,6 +374,7 @@ export function useOrderDraft({
         `Pedido ${created.number} salvo. Peça ao agente: “Prepare o pedido ${created.number}”.`,
       );
     } catch (error) {
+      onNotice('');
       onError(
         error instanceof Error ? error.message : 'Não foi possível salvar.',
       );
@@ -426,7 +429,7 @@ export interface OrderDraftController {
     id: string,
     update: (product: DraftProduct) => DraftProduct,
   ) => void;
-  addProduct: () => void;
+  addProduct: () => string | null;
   removeProduct: (id: string) => void;
   addMaterials: (id: string, files: FileList | null) => void;
   removeMaterial: (id: string, key: string) => void;

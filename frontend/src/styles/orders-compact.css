@@ -1,0 +1,48 @@
+/* The B2 compact frame uses the full width of the order editor. */
+@media (min-width: 761px) and (max-width: 1279px) {
+  .order-editor {
+    padding: 15px;
+  }
+  .order-model-fields {
+    grid-template-columns: minmax(0, 2.7fr) minmax(0, 1fr) minmax(0, 0.9fr);
+    padding-bottom: 9px;
+  }
+
+  .product-tabs {
+    padding: 9px 0;
+  }
+  .product-fields {
+    grid-template-columns: minmax(0, 1.8fr) minmax(200px, 1fr);
+  }
+  .product-fields textarea {
+    min-height: 84px;
+    height: 84px;
+  }
+  .product-materials {
+    gap: 6px;
+  }
+  .product-materials > div:first-child {
+    line-height: 16px;
+  }
+  .material-dropzone {
+    min-height: 32px;
+    padding-block: 5px;
+  }
+  .product-formats {
+    margin-top: 9px;
+    padding-top: 9px;
+  }
+  .product-formats > header [data-slot='button'] {
+    height: 26px;
+  }
+  .clone-picker {
+    margin-top: 8px;
+  }
+  .format-summary {
+    margin-top: 5px;
+  }
+  .order-editor-footer {
+    padding-top: 9px;
+    margin-top: 12px;
+  }
+}

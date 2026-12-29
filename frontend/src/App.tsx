@@ -32,6 +32,7 @@ export default function App(): React.JSX.Element {
   const [busy, setBusy] = React.useState(false);
   const [formatsLoading, setFormatsLoading] = React.useState(false);
   const [showSaved, setShowSaved] = React.useState(false);
+  const [toolbar, setToolbar] = React.useState<HTMLDivElement | null>(null);
   const [preferences, savePreferences] = React.useState({
     density: 'comfortable' as const,
     collapsed: false,
@@ -180,6 +181,10 @@ export default function App(): React.JSX.Element {
               </Badge>
             }
           >
+            <div
+              className="flex flex-wrap justify-end gap-2"
+              ref={setToolbar}
+            />
             <Button
               variant="outline"
               className="orders-toggle"
@@ -194,6 +199,7 @@ export default function App(): React.JSX.Element {
           <div className="page-content">
             <div className="orders-grid" data-show-saved={showSaved}>
               <OrderForm
+                toolbar={toolbar}
                 formats={formats}
                 libraryStatus={libraryStatus}
                 formatsLoading={formatsLoading}
