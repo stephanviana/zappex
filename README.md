@@ -260,6 +260,10 @@ Arquivos de formato inválidos são indicados na Biblioteca e isolados do
 catálogo. Formatos válidos continuam disponíveis. A preparação ainda recusa
 qualquer formato selecionado que esteja ausente ou vazio.
 
+O relatório de conexões usa uma lista explícita de campos e omite códigos de
+pareamento, identificadores de clientes e conteúdos de tarefas.
+`node --test scripts/test-diagnostics.mjs` verifica esse relatório.
+
 ## Limite da validação
 
 Os testes sintéticos verificam os contratos implementados. A aceitação do login,

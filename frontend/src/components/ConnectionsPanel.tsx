@@ -2,6 +2,7 @@ import type * as React from 'react';
 import type { ConnectionOverview } from '../lib/backend';
 import type { DiagnosticAction } from '../lib/environment-diagnostics';
 import { DiagnosticsDialog } from './DiagnosticsDialog';
+import { connectionDiagnostics } from '../lib/diagnostics';
 import { McpAgentsPanel } from './McpAgentsPanel';
 import { BrowserPanel } from './BrowserPanel';
 import { AuthorizedClients } from './AuthorizedClients';
@@ -33,6 +34,16 @@ export function ConnectionsPanel({
   const connected =
     status?.clients.some((client) => client.connected && !client.revokedAt) ??
     false;
+  async function copyDiagnostics(): Promise<void> {
+    try {
+      await navigator.clipboard.writeText(
+        connectionDiagnostics(status, checkedAt),
+      );
+      onNotice('Diagnóstico copiado.');
+    } catch {
+      onError('Não foi possível copiar o diagnóstico.');
+    }
+  }
   return (
     <section className="screen" aria-label="Conexões">
       <ScreenHeader title="Conexões">
@@ -111,6 +122,10 @@ export function ConnectionsPanel({
             </p>
           </div>
           <div className="mt-auto pt-6 flex flex-wrap items-center justify-between gap-3">
+            <Button variant="outline" onClick={() => void copyDiagnostics()}>
+              <Icon name="copy" />
+              Copiar diagnóstico
+            </Button>
             <button type="button" className="link-button" onClick={onQueue}>
               Ver fila <Icon name="chevron" />
             </button>
