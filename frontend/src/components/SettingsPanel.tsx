@@ -295,6 +295,17 @@ export function SettingsPanel({
               })
             }
           />
+          <Toggle
+            label="Pedido concluído"
+            description="Avise quando todos os vídeos do pedido forem confirmados."
+            checked={draft.completionNotifications}
+            change={() =>
+              setDraft({
+                ...draft,
+                completionNotifications: !draft.completionNotifications,
+              })
+            }
+          />
         </Card>
         <Card className="settings-card">
           <header className="panel-heading">

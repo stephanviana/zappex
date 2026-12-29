@@ -3,11 +3,13 @@ export interface Preferences {
   density: 'comfortable' | 'compact';
   collapsed: boolean;
   reviewNotifications: boolean;
+  completionNotifications: boolean;
 }
 const defaults: Preferences = {
   density: 'comfortable',
   collapsed: false,
   reviewNotifications: true,
+  completionNotifications: true,
 };
 const key = 'zappex.interface.v1';
 function load(): Preferences {
@@ -33,6 +35,11 @@ function load(): Preferences {
         typeof value.reviewNotifications === 'boolean'
           ? value.reviewNotifications
           : defaults.reviewNotifications,
+      completionNotifications:
+        'completionNotifications' in value &&
+        typeof value.completionNotifications === 'boolean'
+          ? value.completionNotifications
+          : defaults.completionNotifications,
     };
   } catch {
     return defaults;

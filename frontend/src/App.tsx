@@ -53,6 +53,7 @@ export default function App(): React.JSX.Element {
   const [preferences, savePreferences] = usePreferences();
   const connections = useConnections(setError);
   const previousReviews = React.useRef<Set<string> | null>(null);
+  const previousCompleted = React.useRef<Set<string> | null>(null);
   React.useEffect(() => {
     if (!notice) return;
     const timer = window.setTimeout(() => setNotice(''), 8000);
@@ -125,6 +126,24 @@ export default function App(): React.JSX.Element {
     }
     previousReviews.current = pending;
   }, [connections.status, preferences.reviewNotifications]);
+  React.useEffect(() => {
+    if (!snapshot) return;
+    const completed = new Set(
+      snapshot.orders
+        .filter((order) => order.state === 'completed')
+        .map((order) => order.id),
+    );
+    if (
+      preferences.completionNotifications &&
+      previousCompleted.current &&
+      [...completed].some((id) => !previousCompleted.current?.has(id))
+    ) {
+      setNotice(
+        'Pedido concluído. Confira os arquivos confirmados em Vídeos gerados.',
+      );
+    }
+    previousCompleted.current = completed;
+  }, [snapshot, preferences.completionNotifications]);
   async function handleClear(ids: string[]): Promise<void> {
     if (!ids.length) return;
     setBusy(true);
