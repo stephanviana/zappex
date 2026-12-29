@@ -65,16 +65,18 @@ export function McpAgentsPanel({
     }
   }
   return (
-    <section className="mb-4 space-y-4" aria-label="Agentes MCP">
-      <div>
-        <h2 className="flex items-center gap-2 text-lg font-semibold">
+    <section className="space-y-5" aria-label="Agentes MCP">
+      <header className="connection-card-header">
+        <span className="icon-tile">
           <Icon name="terminal" />
-          Agentes MCP
-        </h2>
-        <p className="text-sm text-muted-foreground">
-          Conecte o agente que prepara e acompanha seus pedidos.
-        </p>
-      </div>
+        </span>
+        <div className="section-heading">
+          <div>
+            <h2>Agentes MCP</h2>
+            <p>Quem está conectado ao Zappex</p>
+          </div>
+        </div>
+      </header>
       {agents.length ? (
         agents.map((agent) => (
           <div
@@ -93,7 +95,7 @@ export function McpAgentsPanel({
           </div>
         ))
       ) : (
-        <p className="rounded-lg border border-border p-3 text-sm text-muted-foreground">
+        <p className="agent-empty">
           Nenhum agente conectado. Abra seu agente com o MCP do Zappex
           configurado.
         </p>
@@ -103,6 +105,7 @@ export function McpAgentsPanel({
         size="sm"
         onClick={() => dialog.current?.showModal()}
       >
+        <Icon name="plus" />
         Conectar outro agente
       </Button>
       <dialog
@@ -175,9 +178,9 @@ export function McpAgentsPanel({
           {setup && (
             <div className="space-y-3 text-sm">
               <p>
-                Adicione o servidor zappex nas configurações MCP do seu
-                agente. Se ele solicitar campos separados, use o comando, os
-                argumentos e as variáveis de ambiente abaixo.
+                Adicione o servidor zappex nas configurações MCP do seu agente.
+                Se ele solicitar campos separados, use o comando, os argumentos
+                e as variáveis de ambiente abaixo.
               </p>
               <pre
                 tabIndex={0}

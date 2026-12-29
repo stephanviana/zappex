@@ -259,9 +259,13 @@ export default function App(): React.JSX.Element {
         )}
         {page === 'connections' && (
           <ConnectionsPanel
-            onRefreshLibrary={refreshFormats}
+            status={connections.status}
+            loading={connections.loading}
+            checkedAt={connections.checkedAt}
+            refresh={refreshConnections}
             onError={setError}
             onNotice={setNotice}
+            onQueue={() => setPage('queue')}
           />
         )}
         {page === 'settings' && (

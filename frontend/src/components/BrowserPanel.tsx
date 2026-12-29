@@ -3,39 +3,48 @@ import { callService } from '../lib/backend';
 import { Button } from './ui/button';
 import { BrowserProfiles } from './BrowserProfiles';
 import { Card } from './ui/card';
-
+import { Badge } from './ui/badge';
+import { Icon } from './icons';
 interface Overview {
   session: { state: string; projectId?: string };
   worker: { running: boolean; clientId?: string; error?: string };
 }
-interface BrowserPanelProps {
-  onError: (message: string) => void;
-  onNotice: (message: string) => void;
-}
-
+const sessions: Record<string, string> = {
+  ready: 'Autenticada',
+  busy: 'Em atividade',
+  'browser-closed': 'Chrome fechado',
+  'manual-login': 'Login em andamento',
+  'signed-out': 'Login necessário',
+  disconnected: 'Desconectada',
+};
 export function BrowserPanel({
   onError,
   onNotice,
-}: BrowserPanelProps): React.JSX.Element {
+  connected,
+  refresh,
+}: {
+  onError: (message: string) => void;
+  onNotice: (message: string) => void;
+  connected: boolean;
+  refresh: () => Promise<void>;
+}): React.JSX.Element {
   const [overview, setOverview] = React.useState<Overview>();
   const [busy, setBusy] = React.useState(false);
   async function perform(action: string): Promise<void> {
     setBusy(true);
     onError('');
     try {
-      if (action === 'BrowserPair') {
-        const receipt = await callService<{ code: string }>('BrowserPair');
-        onNotice(
-          `Código de pareamento ${receipt.code}. Confirme a solicitação na seção de conexões.`,
-        );
-      } else if (action === 'BrowserLogin') {
-        await callService('BrowserLogin');
+      if (action === 'BrowserLogin') {
+        await callService(action);
         onNotice(
           'Conclua o login no Chrome e feche a janela antes de conectar.',
         );
-      } else {
-        setOverview(await callService<Overview>(action));
-      }
+      } else if (action === 'BrowserStopWorker') {
+        await callService(action);
+        setOverview(undefined);
+        onNotice('Executor desconectado. A pausa foi preservada.');
+      } else setOverview(await callService<Overview>(action));
+      await refresh();
     } catch (error) {
       onError(
         error instanceof Error
@@ -47,23 +56,58 @@ export function BrowserPanel({
     }
   }
   return (
-    <Card className="mb-6 p-5">
-      <h2 className="text-lg font-semibold">Google Flow</h2>
-      <p className="my-3 text-sm text-muted-foreground">
-        Chrome dedicado e executor local. O pareamento exige confirmação e a
-        conexão preserva a pausa da fila.
-      </p>
-      <BrowserProfiles onError={onError} onNotice={onNotice} />
-      <div className="flex flex-wrap gap-2">
+    <Card className="connection-card">
+      <header className="connection-card-header">
+        <span className="icon-tile">
+          <Icon name="globe" />
+        </span>
+        <div className="section-heading">
+          <div>
+            <h2>Google Flow</h2>
+            <p>Perfil dedicado do Chrome</p>
+          </div>
+        </div>
+        <Badge variant={connected ? 'success' : 'secondary'}>
+          {connected ? 'Conectado' : 'Desconectado'}
+        </Badge>
+      </header>
+      <BrowserProfiles
+        onError={onError}
+        onNotice={onNotice}
+        connected={connected}
+      />
+      <div className="browser-state-grid">
+        <div>
+          <p>Sessão do Flow</p>
+          <strong>
+            {overview
+              ? (sessions[overview.session.state] ?? overview.session.state)
+              : 'Não consultada'}
+          </strong>
+        </div>
+        <div>
+          <p>Executor</p>
+          <strong className={connected ? 'text-success' : ''}>
+            {connected ? 'Ativo' : 'Desconectado'}
+          </strong>
+        </div>
+      </div>
+      {overview?.worker.error && (
+        <p role="status" className="notice warning mt-3">
+          {overview.worker.error}
+        </p>
+      )}
+      <div className="mt-auto flex flex-wrap gap-2 pt-6">
         <Button
           disabled={busy}
           variant="outline"
           onClick={() => void perform('BrowserStatus')}
         >
+          <Icon name="refresh" />
           Consultar sessão
         </Button>
         <Button
-          disabled={busy}
+          disabled={busy || connected}
           variant="outline"
           onClick={() => void perform('BrowserLogin')}
         >
@@ -71,22 +115,17 @@ export function BrowserPanel({
         </Button>
         <Button
           disabled={busy}
-          variant="outline"
-          onClick={() => void perform('BrowserPair')}
+          variant={connected ? 'destructive' : 'default'}
+          className="ml-auto"
+          aria-label={connected ? 'Desconectar executor' : 'Conectar Flow'}
+          onClick={() =>
+            void perform(connected ? 'BrowserStopWorker' : 'BrowserConnect')
+          }
         >
-          Solicitar pareamento
-        </Button>
-        <Button disabled={busy} onClick={() => void perform('BrowserConnect')}>
-          Conectar Flow
+          <Icon name="plug" />
+          {connected ? 'Desconectar' : 'Conectar Flow'}
         </Button>
       </div>
-      {overview && (
-        <p role="status" className="mt-3 text-sm">
-          Sessão {overview.session.state} · Executor{' '}
-          {overview.worker.running ? 'conectado' : 'desconectado'}
-          {overview.worker.error ? ` · ${overview.worker.error}` : ''}
-        </p>
-      )}
     </Card>
   );
 }

@@ -1,0 +1,117 @@
+.connections-grid,
+.settings-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+  grid-template-rows: minmax(min-content, 1.2fr) minmax(min-content, 1fr);
+  gap: 20px;
+  align-content: stretch;
+}
+.connection-card {
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+  min-height: 320px;
+}
+.connection-card-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 24px;
+}
+.connection-card-header > [data-slot='badge'] {
+  margin-left: auto;
+}
+.browser-state-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.browser-state-grid > div {
+  padding: 14px;
+  background: var(--surface-inset);
+  border-radius: 9px;
+}
+.browser-state-grid p {
+  font-size: 12px;
+  color: var(--muted-foreground);
+  margin-bottom: 6px;
+}
+.browser-state-grid strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+.client-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 13px;
+}
+.client-row .icon-tile {
+  background: var(--surface-raised);
+  color: var(--muted-foreground);
+}
+.connection-facts {
+  font-size: 12px;
+  padding: 14px 0;
+}
+.connection-facts > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 12px 0;
+}
+.connection-facts dt {
+  color: var(--muted-foreground);
+}
+.connection-facts dd {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.mcp-card > section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.mcp-card > section > button {
+  align-self: flex-start;
+  margin-top: auto;
+  margin-bottom: 0;
+}
+.mcp-card .agent-empty {
+  flex: 1;
+  display: grid;
+  align-content: center;
+  padding: 40px 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted-foreground);
+}
+@media (max-width: 1000px) {
+  .connections-grid,
+  .settings-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+  }
+}
+@media (max-width: 760px) {
+  .connection-card {
+    padding: 16px;
+    min-height: 0;
+  }
+  .connection-card-header {
+    gap: 10px;
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+  }
+  .connection-card-header > [data-slot='badge'] {
+    margin-left: 0;
+  }
+  .browser-state-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

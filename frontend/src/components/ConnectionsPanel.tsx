@@ -1,358 +1,117 @@
+import type * as React from 'react';
+import type { ConnectionOverview } from '../lib/backend';
 import { McpAgentsPanel } from './McpAgentsPanel';
-import { QueueReview } from './QueueReview';
 import { BrowserPanel } from './BrowserPanel';
-import * as React from 'react';
-import {
-  approvePairing,
-  cancelPairing,
-  getConnectionStatus,
-  revokeClient,
-  seedCreativeRules,
-  type ConnectionOverview,
-  type QueueTaskSummary,
-} from '../lib/backend';
+import { AuthorizedClients } from './AuthorizedClients';
+import { ScreenHeader } from './ScreenHeader';
 import { Icon } from './icons';
 import { Badge } from './ui/badge';
 import { Button } from './ui/button';
 import { Card } from './ui/card';
-import { Input } from './ui/input';
-
-interface ConnectionsPanelProps {
-  onRefreshLibrary: () => Promise<void>;
-  onError: (msg: string) => void;
-  onNotice: (msg: string) => void;
+interface Props {
+  status: ConnectionOverview | null;
+  loading: boolean;
+  checkedAt: number | null;
+  refresh: () => Promise<void>;
+  onError: (message: string) => void;
+  onNotice: (message: string) => void;
+  onQueue: () => void;
 }
-
 export function ConnectionsPanel({
-  onRefreshLibrary,
+  status,
+  loading,
+  checkedAt,
+  refresh,
   onError,
   onNotice,
-}: ConnectionsPanelProps): React.JSX.Element {
-  const [status, setStatus] = React.useState<ConnectionOverview | null>(null);
-  const [loading, setLoading] = React.useState(false);
-  const [codes, setCodes] = React.useState<Record<string, string>>({});
-  const load = React.useCallback(
-    async (quiet = false): Promise<void> => {
-      setLoading(true);
-      try {
-        const next = await getConnectionStatus();
-        setStatus(next);
-        if (!quiet) onError('');
-      } catch (err) {
-        setStatus(null);
-        if (!quiet)
-          onError(
-            err instanceof Error ? err.message : 'Falha ao consultar conexões.',
-          );
-      } finally {
-        setLoading(false);
-      }
-    },
-    [onError],
-  );
-
-  React.useEffect(() => {
-    void load();
-    const timer = window.setInterval(() => void load(true), 10000);
-    return (): void => window.clearInterval(timer);
-  }, [load]);
-
-  const handleApprove = async (requestId: string): Promise<void> => {
-    const code = (codes[requestId] ?? '').trim();
-    if (!code) {
-      onError('Informe o código de 6 dígitos mostrado no executor.');
-      return;
-    }
-    try {
-      onError('');
-      await approvePairing(requestId, code);
-      onNotice('Executor pareado e autorizado.');
-      await load();
-    } catch (err) {
-      onError(
-        err instanceof Error ? err.message : 'Código incorreto ou expirado.',
-      );
-    }
-  };
-
-  const handleCancelPairing = async (requestId: string): Promise<void> => {
-    try {
-      onError('');
-      await cancelPairing(requestId);
-      onNotice('Solicitação cancelada.');
-      await load();
-    } catch (err) {
-      onError(
-        err instanceof Error ? err.message : 'Erro ao cancelar pareamento.',
-      );
-    }
-  };
-
-  const handleRevoke = async (clientId: string): Promise<void> => {
-    try {
-      onError('');
-      await revokeClient(clientId);
-      onNotice('Acesso do cliente revogado.');
-      await load();
-    } catch (err) {
-      onError(err instanceof Error ? err.message : 'Erro ao revogar cliente.');
-    }
-  };
-
-  const handleSeedRules = async (): Promise<void> => {
-    try {
-      onError('');
-      await seedCreativeRules();
-      await onRefreshLibrary();
-      onNotice('Regras criativas iniciais gravadas com sucesso.');
-    } catch (err) {
-      onError(
-        err instanceof Error
-          ? err.message
-          : 'A biblioteca atual foi preservada.',
-      );
-    }
-  };
-
-  const queue = status?.queue;
-  const lastAttempt = queue?.tasks.reduce<QueueTaskSummary | undefined>(
-    (last, task) => {
-      if (task.state === 'queued' || task.state === 'cancelled') return last;
-      return !last || task.updatedAt >= last.updatedAt ? task : last;
-    },
-    undefined,
-  );
-  const activityWarning =
-    queue?.operatorPaused &&
-    lastAttempt?.lastError?.code === 'flow_unusual_activity' &&
-    lastAttempt;
-  const activeClientId = status?.activeClientId ?? '';
-
+  onQueue,
+}: Props): React.JSX.Element {
+  const connected =
+    status?.clients.some((client) => client.connected && !client.revokedAt) ??
+    false;
   return (
-    <div>
-      <BrowserPanel onError={onError} onNotice={onNotice} />
-      <div className="grid gap-6 lg:grid-cols-2">
-        <Card className="min-w-0 p-5">
-          <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
-            <div className="min-w-0">
-              <h2 className="flex items-center gap-2 text-lg font-semibold">
-                <Icon name="plug" />
-                Conexões e fila local
-              </h2>
-              <p className="text-sm text-muted-foreground whitespace-normal">
-                Pareamento do executor Zappex, controle da fila e API local.
-              </p>
-            </div>
-            <Button
-              size="sm"
-              variant="outline"
-              disabled={loading}
-              onClick={() => void load()}
-            >
-              <Icon name="refresh" />
-              Atualizar
-            </Button>
-          </div>
-          <div className="space-y-4">
-            <div className="flex flex-wrap items-center gap-2 rounded-lg border border-border bg-muted/40 p-3 text-sm">
-              <Badge variant={status?.apiListening ? 'default' : 'secondary'}>
-                {status?.apiListening ? 'API ativa' : 'API inativa'}
-              </Badge>
-              <span className="min-w-0 break-all font-mono text-xs text-muted-foreground">
-                {status?.apiBaseUrl || status?.apiError || '127.0.0.1:4319'}
-              </span>
-            </div>
-
-            {queue && activeClientId && (
-              <div className="space-y-3 rounded-lg border border-border p-3">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <Badge variant={queue.running ? 'default' : 'secondary'}>
-                      {queue.running ? 'Fila em execução' : 'Fila pausada'}
-                    </Badge>
-                    {queue.blockedByReview && (
-                      <Badge variant="destructive">Revisão necessária</Badge>
-                    )}
-                  </div>
-                </div>
-                {activityWarning && (
-                  <div
-                    role="alert"
-                    className="rounded-lg border border-warning/40 bg-warning/10 p-3 text-sm"
-                  >
-                    <p className="font-semibold text-warning">
-                      O Flow sinalizou atividade incomum
-                    </p>
-                    <p className="mt-1 break-words">
-                      {activityWarning.product} · {activityWarning.video} ·{' '}
-                      {activityWarning.take}
-                    </p>
-                    <p className="mt-2 text-xs">
-                      Confira a sessão e o resultado no projeto do Flow.{' '}
-                      {activityWarning.state === 'uncertain'
-                        ? 'O envio ainda precisa de revisão. '
-                        : ''}
-                      A fila aguarda sua decisão para retomar.
-                    </p>
-                  </div>
-                )}
-                <div className="grid grid-cols-2 gap-2 text-xs text-muted-foreground sm:grid-cols-4">
-                  <span>Na fila: {queue.counts.queued ?? 0}</span>
-                  <span>
-                    Ativos:{' '}
-                    {(queue.counts.dispatching ?? 0) +
-                      (queue.counts.submitted ?? 0) +
-                      (queue.counts.generating ?? 0) +
-                      (queue.counts.download_pending ?? 0)}
-                  </span>
-                  <span>Concluídos: {queue.counts.completed ?? 0}</span>
-                  <span>
-                    Incertos/Falhas:{' '}
-                    {(queue.counts.uncertain ?? 0) + (queue.counts.failed ?? 0)}
-                  </span>
-                </div>
-                <QueueReview
-                  clientId={activeClientId}
-                  queue={queue}
-                  reload={load}
-                  onNotice={onNotice}
-                  onError={onError}
-                />
-              </div>
-            )}
-
-            <div className="space-y-2">
-              <h2 className="text-sm font-medium">
-                Solicitações de pareamento
-              </h2>
-              {!status?.pairingRequests.length ? (
-                <p className="text-sm text-muted-foreground">
-                  Nenhuma solicitação pendente no momento.
-                </p>
-              ) : (
-                status.pairingRequests.map((req) => (
-                  <div
-                    key={req.id}
-                    className="space-y-2 rounded-lg border border-border p-3"
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                      <span className="font-mono font-medium">
-                        {req.extensionId}
-                      </span>
-                      <span className="font-mono text-muted-foreground">
-                        {req.fingerprint.slice(0, 12)}
-                      </span>
-                    </div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <Input
-                        value={codes[req.id] ?? ''}
-                        onChange={(e) =>
-                          setCodes((prev) => ({
-                            ...prev,
-                            [req.id]: e.target.value,
-                          }))
-                        }
-                        placeholder="Código 6 dígitos"
-                        aria-label={`Código para ${req.id}`}
-                        className="w-40 font-mono"
-                      />
-                      <Button
-                        size="sm"
-                        onClick={() => void handleApprove(req.id)}
-                      >
-                        Aprovar
-                      </Button>
-                      <Button
-                        size="sm"
-                        variant="ghost"
-                        onClick={() => void handleCancelPairing(req.id)}
-                      >
-                        Cancelar
-                      </Button>
-                    </div>
-                  </div>
-                ))
-              )}
-            </div>
-
-            <div className="space-y-2">
-              <h2 className="text-sm font-medium">Clientes autorizados</h2>
-              {!status?.clients.length ? (
-                <p className="text-sm text-muted-foreground">
-                  Nenhum executor pareado ainda.
-                </p>
-              ) : (
-                status.clients.map((client) => (
-                  <div
-                    key={client.id}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border p-3 text-sm"
-                  >
-                    <div className="min-w-0 space-y-1">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-mono text-xs font-medium">
-                          {client.extensionId}
-                        </span>
-                        <Badge
-                          variant={
-                            client.revokedAt
-                              ? 'secondary'
-                              : client.connected
-                                ? 'success'
-                                : 'default'
-                          }
-                        >
-                          {client.revokedAt
-                            ? 'Revogado'
-                            : client.connected
-                              ? 'Conectado'
-                              : 'Autorizado'}
-                        </Badge>
-                      </div>
-                      <p className="break-all font-mono text-xs text-muted-foreground">
-                        {client.id}
-                      </p>
-                    </div>
-                    {!client.revokedAt && client.authorizedAt && (
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        onClick={() => void handleRevoke(client.id)}
-                      >
-                        Revogar
-                      </Button>
-                    )}
-                  </div>
-                ))
-              )}
-            </div>
-          </div>
-        </Card>
-
-        <Card className="min-w-0 p-5">
+    <section className="screen" aria-label="Conexões">
+      <ScreenHeader title="Conexões">
+        <Button
+          variant="outline"
+          disabled={loading}
+          onClick={() => void refresh()}
+        >
+          <Icon name="refresh" />
+          Atualizar diagnóstico
+        </Button>
+      </ScreenHeader>
+      <div className="page-content connections-grid">
+        <BrowserPanel
+          onError={onError}
+          onNotice={onNotice}
+          connected={connected}
+          refresh={refresh}
+        />
+        <Card className="connection-card mcp-card">
           <McpAgentsPanel
             agents={status?.agents ?? []}
             onError={onError}
             onNotice={onNotice}
           />
-          <div className="space-y-4">
-            <div className="border-t border-border pt-4">
-              <h2 className="mb-2 text-sm font-medium">Biblioteca pessoal</h2>
-              <p className="mb-3 text-xs text-muted-foreground whitespace-normal">
-                Os formatos oficiais já aparecem no cadastro quando o pacote
-                está instalado. Copiar tudo para uma pasta pessoal vazia dá
-                prioridade a essas cópias nas próximas atualizações.
-              </p>
-              <Button
-                size="sm"
-                variant="outline"
-                onClick={() => void handleSeedRules()}
-              >
-                Copiar regras para a pasta pessoal
-              </Button>
+        </Card>
+        <AuthorizedClients
+          status={status}
+          refresh={refresh}
+          onError={onError}
+          onNotice={onNotice}
+        />
+        <Card className="connection-card">
+          <header className="panel-heading">
+            <h2 className="flex items-center gap-2">
+              <Icon name="activity" className="h-5 w-5 text-[var(--link)]" />
+              Serviço local
+            </h2>
+            <Badge variant={status?.apiListening ? 'success' : 'secondary'}>
+              {status?.apiListening ? 'API ativa' : 'API inativa'}
+            </Badge>
+          </header>
+          <dl className="connection-facts">
+            <div>
+              <dt>Endereço</dt>
+              <dd>{status?.apiBaseUrl || 'Indisponível'}</dd>
             </div>
+            <div>
+              <dt>Última consulta</dt>
+              <dd>
+                {checkedAt
+                  ? new Date(checkedAt).toLocaleTimeString('pt-BR', {
+                      hour: '2-digit',
+                      minute: '2-digit',
+                    })
+                  : 'Aguardando'}
+              </dd>
+            </div>
+          </dl>
+          {status?.apiError && (
+            <p className="notice warning mt-4">{status.apiError}</p>
+          )}
+          <div className="mt-6 border-t pt-6">
+            <h3 className="text-sm font-semibold">
+              {status?.queue?.blockedByReview
+                ? 'Há uma pendência para revisar na fila'
+                : status?.queue?.running
+                  ? 'A fila está em execução'
+                  : 'A fila aguarda sua decisão para retomar'}
+            </h3>
+            <p className="mt-2 text-xs text-muted-foreground">
+              {connected
+                ? 'O Flow permanece conectado.'
+                : 'Conecte o executor para operar o Flow.'}
+            </p>
+          </div>
+          <div className="mt-auto pt-6 flex flex-wrap items-center justify-between gap-3">
+            <button type="button" className="link-button" onClick={onQueue}>
+              Ver fila <Icon name="chevron" />
+            </button>
           </div>
         </Card>
       </div>
-    </div>
+    </section>
   );
 }
