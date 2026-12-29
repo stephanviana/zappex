@@ -15,7 +15,7 @@ import {
   type OrderSnapshot,
 } from './lib/backend';
 import { useConnections } from './lib/useConnections';
-import { usePreferences } from './lib/preferences';
+import { playNotification, usePreferences } from './lib/preferences';
 import { Sidebar, type Page } from './components/Sidebar';
 import { ScreenHeader } from './components/ScreenHeader';
 import { Icon } from './components/icons';
@@ -123,9 +123,16 @@ export default function App(): React.JSX.Element {
       setNotice(
         'A fila precisa de atenção. Abra Fila para revisar os recibos antes de retomar.',
       );
+      if (preferences.sound) {
+        try {
+          playNotification();
+        } catch {
+          /* Audio can be unavailable in a WebView. */
+        }
+      }
     }
     previousReviews.current = pending;
-  }, [connections.status, preferences.reviewNotifications]);
+  }, [connections.status, preferences.reviewNotifications, preferences.sound]);
   React.useEffect(() => {
     if (!snapshot) return;
     const completed = new Set(
@@ -141,9 +148,16 @@ export default function App(): React.JSX.Element {
       setNotice(
         'Pedido concluído. Confira os arquivos confirmados em Vídeos gerados.',
       );
+      if (preferences.sound) {
+        try {
+          playNotification();
+        } catch {
+          /* Audio can be unavailable in a WebView. */
+        }
+      }
     }
     previousCompleted.current = completed;
-  }, [snapshot, preferences.completionNotifications]);
+  }, [snapshot, preferences.completionNotifications, preferences.sound]);
   async function handleClear(ids: string[]): Promise<void> {
     if (!ids.length) return;
     setBusy(true);

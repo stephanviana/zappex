@@ -306,6 +306,12 @@ export function SettingsPanel({
               })
             }
           />
+          <Toggle
+            label="Som de notificação"
+            description="Toque um som breve junto com o aviso."
+            checked={draft.sound}
+            change={() => setDraft({ ...draft, sound: !draft.sound })}
+          />
         </Card>
         <Card className="settings-card">
           <header className="panel-heading">

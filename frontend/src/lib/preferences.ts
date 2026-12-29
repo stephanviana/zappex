@@ -4,12 +4,14 @@ export interface Preferences {
   collapsed: boolean;
   reviewNotifications: boolean;
   completionNotifications: boolean;
+  sound: boolean;
 }
 const defaults: Preferences = {
   density: 'comfortable',
   collapsed: false,
   reviewNotifications: true,
   completionNotifications: true,
+  sound: false,
 };
 const key = 'zappex.interface.v1';
 function load(): Preferences {
@@ -40,6 +42,10 @@ function load(): Preferences {
         typeof value.completionNotifications === 'boolean'
           ? value.completionNotifications
           : defaults.completionNotifications,
+      sound:
+        'sound' in value && typeof value.sound === 'boolean'
+          ? value.sound
+          : defaults.sound,
     };
   } catch {
     return defaults;
@@ -52,4 +58,19 @@ export function usePreferences(): [Preferences, (value: Preferences) => void] {
     setPreferences(value);
   }
   return [preferences, save];
+}
+export function playNotification(): void {
+  const context = new AudioContext();
+  const oscillator = context.createOscillator();
+  const gain = context.createGain();
+  oscillator.frequency.value = 660;
+  gain.gain.setValueAtTime(0.04, context.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, context.currentTime + 0.15);
+  oscillator.connect(gain);
+  gain.connect(context.destination);
+  oscillator.start();
+  oscillator.stop(context.currentTime + 0.16);
+  oscillator.onended = (): void => {
+    void context.close();
+  };
 }
