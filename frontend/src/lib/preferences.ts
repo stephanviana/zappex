@@ -16,11 +16,7 @@ const defaults: Preferences = {
 const key = 'zappex.interface.v1';
 function load(): Preferences {
   try {
-    const value: unknown = JSON.parse(
-      localStorage.getItem(key) ??
-        localStorage.getItem('flashflow.interface.v1') ??
-        'null',
-    );
+    const value: unknown = JSON.parse(localStorage.getItem(key) ?? 'null');
     if (!value || typeof value !== 'object') return defaults;
     return {
       ...defaults,

@@ -39,7 +39,7 @@ visuais externas.
   exibido é o padrão de `--mcp`; um cliente pode fornecer seu próprio caminho.
 
 As preferências visuais usam a chave `zappex.interface.v1` do armazenamento
-local da interface, com leitura compatível da chave `flashflow.interface.v1`.
+local da interface. A chave anterior não é lida.
 Não alteram configurações globais.
 Avisos de revisão e conclusão são emitidos quando a aplicação observa novos
 estados; o som breve é opcional. Mensagens transitórias não deslocam os

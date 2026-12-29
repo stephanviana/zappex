@@ -298,8 +298,8 @@ aplicativo e o Chrome dedicado fechados: move a pasta `.flashflow` para
 `.zappex` e renomeia `data/flashflow.sqlite` para `data/zappex.sqlite`, preservando
 materiais, biblioteca, perfis, capturas e históricos. Não sobrescreva uma pasta
 de destino existente, não remova locks e não reescreva entradas históricas.
-As preferências visuais passam a ser gravadas em `zappex.interface.v1`, com
-leitura compatível da chave anterior. Namespaces internos de UUIDs determinísticos
+As preferências visuais usam somente `zappex.interface.v1`.
+Namespaces internos de UUIDs determinísticos
 continuam estáveis para impedir duplicações ao revisar um pedido existente.
 O checkout fica na pasta `zappex`. Os arquivos de identidade visual e os
 scripts de distribuição usam esse nome. O histórico aprovado da B2 permanece

@@ -132,7 +132,8 @@ O módulo Go é zappex, a API anuncia zappex-orders/1 e novos planos usam zappex
 A configuração usa variáveis `ZAPPEX_*`, sem fallback para `FLASHFLOW_*`.
 Os dados padrão ficam em .zappex/data/zappex.sqlite. Migrações de .flashflow exigem autorização
 específica, aplicativo e Chrome dedicados fechados, preservando arquivos e
-registros históricos. Namespaces de UUIDs determinísticos permanecem estáveis.
+registros históricos. As preferências usam somente `zappex.interface.v1`.
+Namespaces de UUIDs determinísticos permanecem estáveis.
 Formatos novos usam IDs official/<id> ou personal/<id>. Pedidos
 antigos preservam seus IDs. Clonagem nova admite official/clone e personal/clone,
 preservando MP4, modo, análise e as regras de preserve-copy.

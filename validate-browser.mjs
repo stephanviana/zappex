@@ -3,6 +3,7 @@ import {
   assertInternalOrderScroll,
 } from './scripts/test-layout.mjs';
 import assert from 'node:assert/strict';
+import { assertPreferencesIdentity } from './scripts/test-preferences-identity.mjs';
 import { dismissInitialGuide } from './scripts/test-onboarding.mjs';
 import {
   assertRedesignScreens,
@@ -105,6 +106,7 @@ CREATE TABLE production_orders(number INTEGER PRIMARY KEY,id TEXT,public_number 
     );
     await page.goto('http://127.0.0.1:4399');
     await dismissInitialGuide(page);
+    await assertPreferencesIdentity(page);
     await page
       .getByRole('heading', { name: 'Pedido compatível', exact: true })
       .waitFor({ timeout: 15000 });
