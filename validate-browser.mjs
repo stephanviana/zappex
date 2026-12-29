@@ -14,7 +14,7 @@ import {
   assertSavedOrderMaterials,
 } from './scripts/test-order-materials.mjs';
 
-const temporary = await mkdtemp(join(tmpdir(), 'flashflow-browser-'));
+const temporary = await mkdtemp(join(tmpdir(), 'zappex-browser-'));
 await mkdir('.cache', { recursive: true });
 
 async function startServer(port, envOverrides) {
@@ -323,7 +323,7 @@ CREATE TABLE production_orders(number INTEGER PRIMARY KEY,id TEXT,public_number 
       .getByText('Os vídeos confirmados aparecerão aqui após a geração.')
       .waitFor();
     const galleryDb = new DatabaseSync(
-      join(writeHome, 'data', 'flashflow.sqlite'),
+      join(writeHome, 'data', 'zappex.sqlite'),
     );
     galleryDb.exec('PRAGMA busy_timeout=5000');
     const galleryClient = '11111111-1111-4111-8111-111111111111';
@@ -405,7 +405,7 @@ CREATE TABLE production_orders(number INTEGER PRIMARY KEY,id TEXT,public_number 
     assert.equal(await page.getByRole('alert').count(), 0);
 
     const reviewDb = new DatabaseSync(
-      join(writeHome, 'data', 'flashflow.sqlite'),
+      join(writeHome, 'data', 'zappex.sqlite'),
     );
     reviewDb.exec('PRAGMA busy_timeout=5000');
     const taskId = '22222222-2222-4222-8222-222222222222';

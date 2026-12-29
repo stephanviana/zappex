@@ -18,7 +18,7 @@ func TestResolvePrecedence(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if resolved.DatabasePath != filepath.Join(root, "data", "flashflow.sqlite") {
+	if resolved.DatabasePath != filepath.Join(root, "data", "zappex.sqlite") {
 		t.Fatalf("unexpected database path %q", resolved.DatabasePath)
 	}
 	if resolved.MaterialsDir != filepath.Join(root, "data", "materials") {

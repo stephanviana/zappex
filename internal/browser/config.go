@@ -53,10 +53,7 @@ func LoadConfig() (Config, error) {
 	if err != nil {
 		return Config{}, Errorf("browser_config_invalid", "Pasta do usuário indisponível: %v", err)
 	}
-	rootDir := strings.TrimSpace(appenv.Get("ZAPPEX_HOME"))
-	if rootDir == "" {
-		rootDir = filepath.Join(home, ".flashflow")
-	}
+	rootDir := appenv.DataHome(home)
 	browserHome := strings.TrimSpace(appenv.Get("ZAPPEX_BROWSER_HOME"))
 	if browserHome == "" {
 		browserHome = filepath.Join(rootDir, "browser")

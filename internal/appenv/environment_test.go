@@ -2,6 +2,7 @@ package appenv
 
 import (
 	"os"
+	"path/filepath"
 	"testing"
 )
 
@@ -23,5 +24,21 @@ func TestEnvironmentPriorityAndLegacyCompatibility(t *testing.T) {
 	t.Setenv(current, "")
 	if value := Get(current); value != "" {
 		t.Fatalf("explicit empty override ignored: %q", value)
+	}
+}
+
+func TestDataHomeDoesNotInitializeFolders(t *testing.T) {
+	t.Setenv("ZAPPEX_HOME", "")
+	home := t.TempDir()
+	want := filepath.Join(home, ".zappex")
+	if got := DataHome(home); got != want {
+		t.Fatalf("default home: %q", got)
+	}
+	if _, err := os.Stat(want); !os.IsNotExist(err) {
+		t.Fatalf("path lookup created data: %v", err)
+	}
+	t.Setenv("ZAPPEX_HOME", filepath.Join(home, "custom"))
+	if got := DataHome(home); got != filepath.Join(home, "custom") {
+		t.Fatalf("configured home: %q", got)
 	}
 }

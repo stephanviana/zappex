@@ -4,6 +4,8 @@ import (
 	"encoding/json"
 	"os"
 	"path/filepath"
+
+	"zappex/internal/appenv"
 )
 
 type Setup struct {
@@ -29,7 +31,7 @@ func ManualSetup(opts Options) (Setup, error) {
 		if err != nil {
 			return Setup{}, err
 		}
-		workspace = filepath.Join(home, ".flashflow", "pedidos")
+		workspace = filepath.Join(appenv.DataHome(home), "pedidos")
 	}
 	workspace, err = filepath.Abs(workspace)
 	if err != nil {

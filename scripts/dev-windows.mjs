@@ -149,12 +149,12 @@ try {
     : await windowsPath(resolve(rulesPackage));
   if (isolated) {
     const nativeRoot = await windowsCommand(
-      `Join-Path $env:TEMP ${windowsLiteral('flashflow-validation-' + randomUUID())}`,
+      `Join-Path $env:TEMP ${windowsLiteral('zappex-validation-' + randomUUID())}`,
     );
     environment = {
       ...environment,
       ZAPPEX_HOME: nativeRoot,
-      DATABASE_PATH: nativeRoot + '\\data\\flashflow.sqlite',
+      DATABASE_PATH: nativeRoot + '\\data\\zappex.sqlite',
       MATERIALS_DIR: nativeRoot + '\\data\\materials',
       ZAPPEX_LIBRARY_DIR: nativeRoot + '\\library',
       ZAPPEX_BROWSER_HOME: nativeRoot + '\\browser',

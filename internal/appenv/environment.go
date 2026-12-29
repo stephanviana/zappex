@@ -3,6 +3,7 @@ package appenv
 
 import (
 	"os"
+	"path/filepath"
 	"strings"
 )
 
@@ -27,4 +28,12 @@ func FromMap(values map[string]string, name string) string {
 		return values["FLASHFLOW_"+suffix]
 	}
 	return ""
+}
+
+// DataHome computes a path without creating or migrating user data.
+func DataHome(userHome string) string {
+	if configured := Get("ZAPPEX_HOME"); configured != "" {
+		return configured
+	}
+	return filepath.Join(userHome, ".zappex")
 }

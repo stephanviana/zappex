@@ -8,7 +8,7 @@ import (
 )
 
 func TestOpenReadWriteInitializesSchemaV20AndWAL(t *testing.T) {
-	path := filepath.Join(t.TempDir(), "nested", "flashflow.sqlite")
+	path := filepath.Join(t.TempDir(), "nested", "zappex.sqlite")
 	database, err := OpenReadWrite(context.Background(), path)
 	if err != nil {
 		t.Fatal(err)

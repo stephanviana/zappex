@@ -1,18 +1,5 @@
-# FlashFlow
-
-Aplicativo Go na raiz, com módulo Go, workspace pnpm, lockfiles,
-scripts e testes próprios. O módulo Go é flashflow.
-Wails 3.1.0, Go 1.27.4, React 19.3.1, TypeScript estrito, Tailwind CSS 4.3.5,
-componentes shadcn/ui locais, Vite 8.4.4 e pnpm 12.15.0. Não instalar CLI global.
-
-O backend Go possui domínio de pedidos/biblioteca, SQLite v20, materiais por hash,
-HTTP/WS em loopback, pareamento P-256, validador, fila persistente e executor
-Chrome via CDP. O MCP está embutido no próprio executável do aplicativo
-(`flashflow.exe --mcp`), expondo o servidor único `flashflow` e ferramentas `flashflow_*`.
-Node é ferramenta de desenvolvimento/teste e não é necessário na execução distribuída.
-
-Dados novos usam `FLASHFLOW_HOME` ou `~/.flashflow`, biblioteca em
-`FLASHFLOW_LIBRARY_DIR` / `LIBRARY_DIR`, navegador em `FLASHFLOW_BROWSER_HOME`.
+Dados novos usam `ZAPPEX_HOME` ou `~/.zappex`, biblioteca em
+`ZAPPEX_LIBRARY_DIR` / `LIBRARY_DIR`, navegador em `ZAPPEX_BROWSER_HOME`.
 Preservar dados, capturas, perfis e downloads. Não migrar instalações antigas,
 criar backups, gerar mídia paga ou retirar locks interrompidos automaticamente.
 Login usa Chrome comum, sem CDP; conectar somente depois de fechar o login.

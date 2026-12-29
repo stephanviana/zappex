@@ -115,7 +115,7 @@ func DownloadClip(
 		return DownloadResult{}, NewExecutionError("download_frame_missing", fmt.Sprintf("Frame principal indisponível para download: %v", err), false, false)
 	}
 
-	stagingDir, err := os.MkdirTemp("", "flashflow-dl-*")
+	stagingDir, err := os.MkdirTemp("", "zappex-dl-*")
 	if err != nil {
 		return DownloadResult{}, err
 	}
@@ -314,7 +314,7 @@ func verifyAndCopyMP4(srcPath, dstPath string, expectedSize int64) (int64, error
 	}
 	var suffix [6]byte
 	_, _ = rand.Read(suffix[:])
-	tmpDst := filepath.Join(filepath.Dir(dstPath), ".flashflow-"+hex.EncodeToString(suffix[:])+".tmp")
+	tmpDst := filepath.Join(filepath.Dir(dstPath), ".zappex-"+hex.EncodeToString(suffix[:])+".tmp")
 	outFile, err := os.OpenFile(tmpDst, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o644)
 	if err != nil {
 		return 0, err

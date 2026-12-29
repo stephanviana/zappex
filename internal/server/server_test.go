@@ -45,7 +45,7 @@ func setupTestServer(t *testing.T) (*Server, string) {
 		Addr: "127.0.0.1:0",
 		Paths: paths.DesktopPaths{
 			RootDir:      tmp,
-			DatabasePath: filepath.Join(tmp, "flashflow.sqlite"),
+			DatabasePath: filepath.Join(tmp, "zappex.sqlite"),
 			MaterialsDir: filepath.Join(tmp, "materials"),
 			LibraryDir:   libDir,
 			DownloadsDir: tmp,

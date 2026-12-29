@@ -133,7 +133,7 @@ func runCLI(ctx context.Context, args []string, stdin io.Reader, stdout, stderr 
 		wsDir = workspace
 	}
 	if wsDir == "" {
-		wsDir = filepath.Join(home, ".flashflow", "pedidos")
+		wsDir = filepath.Join(appenv.DataHome(home), "pedidos")
 	}
 
 	srv, err := mcp.NewFlashFlowServer(apiURL, wsDir)

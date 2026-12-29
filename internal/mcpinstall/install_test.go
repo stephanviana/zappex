@@ -95,7 +95,7 @@ func TestAntigravityAndCodexInstallPreservesExistingAndCreatesBackups(t *testing
 		t.Fatalf("codex install failed: %#v err=%v", codexRes, err)
 	}
 	afterTOML, _ := os.ReadFile(codexCfg)
-	if !strings.Contains(string(afterTOML), "gpt-5") || !strings.Contains(string(afterTOML), "[mcp_servers.custom]") || !strings.Contains(string(afterTOML), "[mcp_servers.flashflow") || !strings.Contains(string(afterTOML), `"--mcp"`) {
+	if !strings.Contains(string(afterTOML), "gpt-5") || !strings.Contains(string(afterTOML), "[mcp_servers.custom]") || !strings.Contains(string(afterTOML), "[mcp_servers.zappex") || !strings.Contains(string(afterTOML), `"--mcp"`) {
 		t.Fatalf("unexpected codex TOML output:\n%s", string(afterTOML))
 	}
 

@@ -123,7 +123,7 @@ export async function assertOrderMaterialPickers(
 }
 
 export function assertSavedOrderMaterials(home) {
-  const database = new DatabaseSync(join(home, 'data', 'flashflow.sqlite'), {
+  const database = new DatabaseSync(join(home, 'data', 'zappex.sqlite'), {
     readOnly: true,
   });
   try {

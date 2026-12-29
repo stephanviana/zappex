@@ -11,6 +11,8 @@ import (
 	"strings"
 
 	"github.com/BurntSushi/toml"
+
+	"zappex/internal/appenv"
 )
 
 // ClientAntigravity targets Google Antigravity IDE MCP configuration.
@@ -142,7 +144,7 @@ func Install(opts Options) (Result, error) {
 		if w, ok := prevEnv["ZAPPEX_AGENT_WORKSPACE"]; ok && w != "" {
 			workspace = w
 		} else {
-			workspace = filepath.Join(home, ".flashflow", "pedidos")
+			workspace = filepath.Join(appenv.DataHome(home), "pedidos")
 		}
 	}
 	absWorkspace, err := filepath.Abs(workspace)

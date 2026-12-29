@@ -47,7 +47,7 @@ func ensureRegularDir(path string) error {
 }
 
 func createBackup(path string, original []byte) (string, error) {
-	backupDir := filepath.Join(filepath.Dir(path), ".flashflow-backups")
+	backupDir := filepath.Join(filepath.Dir(path), ".zappex-backups")
 	if err := ensureRegularDir(backupDir); err != nil {
 		return "", err
 	}
@@ -63,7 +63,7 @@ func atomicReplace(path string, contents, expectedOriginal []byte) error {
 	if err := ensureRegularDir(filepath.Dir(path)); err != nil {
 		return err
 	}
-	tmpPath := filepath.Join(filepath.Dir(path), fmt.Sprintf(".flashflow-install-%s.tmp", randomHex(8)))
+	tmpPath := filepath.Join(filepath.Dir(path), fmt.Sprintf(".zappex-install-%s.tmp", randomHex(8)))
 	if err := os.WriteFile(tmpPath, contents, 0o600); err != nil {
 		return err
 	}

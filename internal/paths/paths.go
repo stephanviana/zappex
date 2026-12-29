@@ -22,10 +22,7 @@ func Resolve() (DesktopPaths, error) {
 	if err != nil {
 		return DesktopPaths{}, fmt.Errorf("pasta do usuário indisponível")
 	}
-	rootDir := appenv.Get("ZAPPEX_HOME")
-	if rootDir == "" {
-		rootDir = filepath.Join(home, ".flashflow")
-	}
+	rootDir := appenv.DataHome(home)
 	rootAbs, err := filepath.Abs(rootDir)
 	if err != nil {
 		return DesktopPaths{}, fmt.Errorf("pasta do aplicativo inválida")
@@ -33,7 +30,7 @@ func Resolve() (DesktopPaths, error) {
 
 	dbPath := os.Getenv("DATABASE_PATH")
 	if dbPath == "" {
-		dbPath = filepath.Join(rootAbs, "data", "flashflow.sqlite")
+		dbPath = filepath.Join(rootAbs, "data", "zappex.sqlite")
 	}
 	dbAbs, err := filepath.Abs(dbPath)
 	if err != nil {

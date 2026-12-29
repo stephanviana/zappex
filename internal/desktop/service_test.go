@@ -24,7 +24,7 @@ func TestServiceUsesDesktopRootAndDatabaseOverride(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if service.DatabasePath() != filepath.Join(root, "data", "flashflow.sqlite") {
+	if service.DatabasePath() != filepath.Join(root, "data", "zappex.sqlite") {
 		t.Fatal("desktop storage changed")
 	}
 	if _, err := service.ListFormats(); err != nil {

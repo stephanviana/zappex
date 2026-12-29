@@ -24,7 +24,7 @@ assert.equal(
   true,
   'Production validation requires --isolated',
 );
-assert.ok(session.environment.ZAPPEX_HOME.includes('flashflow-validation-'));
+assert.ok(session.environment.ZAPPEX_HOME.includes('zappex-validation-'));
 session.environment.ZAPPEX_AGENT_WORKSPACE = join(
   session.environment.ZAPPEX_HOME,
   'workspace',
