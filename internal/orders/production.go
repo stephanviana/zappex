@@ -71,6 +71,7 @@ func (p Production) takes(mat materials.Material) ([]compiledTake, error) {
 		if err != nil {
 			return nil, err
 		}
+		// Preserve deterministic IDs for productions created before the rename.
 		id, err := batches.StableImportID([]string{"flashflow-scene-v1", p.ID, scene.ID})
 		if err != nil {
 			return nil, err

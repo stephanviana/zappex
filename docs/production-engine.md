@@ -1,4 +1,4 @@
-# Motor de produção FlashFlow
+# Motor de produção Zappex
 
 O agente prepara a criação com as Creative Rules externas e envia os prompts
 finais ao motor Go. O aplicativo persiste o plano antes de receber autorização
@@ -11,7 +11,7 @@ prompts completos e não renderiza templates.
 ```mermaid
 flowchart LR
     Rules["Creative Rules externas"] --> Agent["Agente de IA"]
-    Agent -->|"MCP stdio no mesmo executável"| App["FlashFlow Go"]
+    Agent -->|"MCP stdio no mesmo executável"| App["Zappex Go"]
     App --> Plan["Plano imutável"]
     Plan -->|"Autorização explícita"| Queue["Fila persistente"]
     Queue --> Flow["Executor Chrome e RPC de leitura"]
@@ -67,7 +67,8 @@ completo, com exceção da base vazia de uma pasta recém-inicializada. A origem
 
 ## Compatibilidade
 
-O contrato flashflow/1 congela manifestos e referências na publicação. A
+O contrato zappex/1 congela manifestos e referências na publicação. Planos
+históricos flashflow/1 mantêm seus corpos, hashes e identificadores. A
 aprovação verifica o hash e associa cliente, instante e orçamento de execução.
 Publicação com execução grava os dois efeitos na mesma transação.
 Preparações históricas sem manifestos ficam preservadas e não podem ser
@@ -87,7 +88,7 @@ bytes e o hash efetivamente enviados. O diagnóstico inclui esses dados por tent
 Tentativas anteriores à atualização sem captura própria continuam com input ausente.
 O aplicativo não inventa seu conteúdo histórico a partir da entrada atual.
 
-flashflow_prepare_take_revision recebe content com copy, videoPrompt e reason.
+zappex_prepare_take_revision recebe content com copy, videoPrompt e reason.
 O prompt precisa conter a fala exata. O prompt de imagem original e a imagem
 confirmada são preservados. preserve-copy impede alterar a fala capturada.
 A revisão de concluído cria outro take e um destino --revisao, mantendo o MP4 anterior.

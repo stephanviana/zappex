@@ -1,7 +1,7 @@
 package library
 
 const (
-	PreparationContract = "flashflow-orders/1"
+	PreparationContract = "zappex-orders/1"
 	BaseDocument        = "base.md"
 	LibraryDocument     = "biblioteca.md"
 	MetadataFile        = "instrucoes.json"

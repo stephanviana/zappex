@@ -20,7 +20,7 @@ type frozenPlan struct {
 	References [][]batches.ApprovedReference `json:"references"`
 }
 
-const planContract = "flashflow/1"
+const planContract = "zappex/1"
 
 func freeze(pub OrderPublication, commands []batches.DispatchCommand) frozenPlan {
 	pub.Execution = nil
@@ -56,7 +56,7 @@ func approvedCommands(order Summary, raw string, store *library.Store, client st
 	if order.PreparationHash == nil || *order.PreparationHash != hex.EncodeToString(digest[:]) || json.Unmarshal([]byte(raw), &p) != nil {
 		return nil, security.Conflict("Preparação ausente ou divergente do hash registrado.")
 	}
-	if p.Contract == planContract {
+	if p.Contract == planContract || p.Contract == "flashflow/1" {
 		return p.commands(order, client, now)
 	}
 	if p.Contract == "" && len(p.Manifests) > 0 {

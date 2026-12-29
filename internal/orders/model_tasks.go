@@ -51,6 +51,7 @@ func replaceModelTasks(ctx context.Context, tx *sql.Tx, batchID, request, model 
 		if checkpoints > 0 {
 			return 0, security.Conflict("Take com checkpoints não aceita substituição de modelo.")
 		}
+		// This persisted namespace keeps retries idempotent across the rename.
 		key, err := batches.StableImportID([]string{"flashflow-model-v1", t.key, request})
 		if err != nil {
 			return 0, err

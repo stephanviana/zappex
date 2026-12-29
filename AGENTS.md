@@ -28,9 +28,10 @@ O cadastro reúne imagens e documentos em um seletor acumulativo, mantendo uma
 vincula um vídeo aos grupos de clonagem do produto. Trocar o modo preserva os
 materiais do rascunho. Imagens/documentos admitem 8 MB por arquivo; MP4, 64 MB.
 
-Novas produções usam o plano flashflow/1 congelado em orders. Prompts finais
+Novas produções usam o plano zappex/1 congelado em orders. Planos flashflow/1
+continuam legíveis sem reescrever os registros históricos. Prompts finais
 podem vir do agente sem biblioteca instalada. O pacote independente de dados
-fica em creative-rules/ e a instalação opcional usa FLASHFLOW_RULES_PACKAGE.
+fica em creative-rules/ e a instalação opcional usa ZAPPEX_RULES_PACKAGE.
 O MCP oferece contexto, importação local e criação de produção. A aba Vídeos
 mostra metadados e abre a pasta pelo ID registrado, sem carregar mídia.
 Os limites de validação estão em docs/production-engine.md. O MCP atende exclusivamente clientes locais por
