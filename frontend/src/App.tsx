@@ -107,6 +107,8 @@ export default function App(): React.JSX.Element {
       .catch(() => {});
     void refreshOrders();
     void refreshFormats();
+    const timer = window.setInterval(() => void refreshOrders(true), 10000);
+    return (): void => window.clearInterval(timer);
   }, [refreshOrders, refreshFormats]);
   React.useEffect(() => {
     if (!connections.status?.queue) return;
