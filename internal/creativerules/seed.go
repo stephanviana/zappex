@@ -189,7 +189,13 @@ func packageDirectory() (string, error) {
 		candidates = append(candidates, explicit)
 	} else {
 		if executable, err := os.Executable(); err == nil {
-			candidates = append(candidates, filepath.Join(filepath.Dir(executable), "creative-rules"))
+			source, err := BundledPackageSource(filepath.Dir(executable))
+			if err != nil {
+				return "", err
+			}
+			if source != "" {
+				candidates = append(candidates, source)
+			}
 		}
 		for _, relative := range []string{"creative-rules", "../creative-rules", "../../creative-rules"} {
 			if absolute, err := filepath.Abs(relative); err == nil {

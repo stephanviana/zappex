@@ -59,3 +59,9 @@ Markdown, manifesto e checksums, sem compilar o aplicativo desktop. Um destino
 existente é preservado. Esse comando só deve ser executado quando houver pedido
 de gerar o pacote. A manutenção pelo aplicativo continua disponível em
 `zappex --library package --directory PASTA --file DESTINO.zip`.
+
+O instalador distribui um ZIP com versão e hash no nome. O arquivo de seleção
+`creative-rules-package.json` aponta para esse ZIP. Pastas antigas e pacotes
+anteriores permanecem intactos nas atualizações. Remover o aplicativo preserva
+os arquivos dos pacotes e a biblioteca pessoal. O pacote selecionado pelo usuário
+na interface continua tendo prioridade sobre a origem distribuída.

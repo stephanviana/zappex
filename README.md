@@ -66,6 +66,12 @@ escolhido automaticamente.
 
 ### Formatos oficiais e pessoais
 
+O Zappex lê o pacote opcional indicado por `creative-rules-package.json` ao lado
+do executável, uma pasta legada `creative-rules/` ou o caminho de `ZAPPEX_RULES_PACKAGE` (pasta ou ZIP com checksums). Em desenvolvimento,
+`pnpm dev` e `pnpm dev:win` usam o pacote do repositório por padrão. Guarde as
+instruções pessoais em uma pasta separada, definida por `ZAPPEX_LIBRARY_DIR`
+ou `LIBRARY_DIR`. O aplicativo não incorpora formatos ou prompts no executável.
+
 `zappex --library catalog`, `status` e `validate` consultam o conjunto usado
 pelo painel. Com `--directory PASTA`, consultam somente essa pasta. Os comandos
 `init` e `package` trabalham sempre em uma única pasta. Consulte a

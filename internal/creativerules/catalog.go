@@ -21,8 +21,11 @@ func Store(root string) *library.Store {
 			if err != nil {
 				return nil, err
 			}
-			source = filepath.Join(filepath.Dir(executable), "creative-rules")
-			if _, err := os.Stat(filepath.Join(source, library.BaseDocument)); errors.Is(err, os.ErrNotExist) {
+			source, err = BundledPackageSource(filepath.Dir(executable))
+			if err != nil {
+				return nil, err
+			}
+			if source == "" {
 				return nil, nil
 			}
 		}
