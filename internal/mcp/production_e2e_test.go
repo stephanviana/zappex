@@ -35,7 +35,7 @@ func runProductionDownloads(t *testing.T, panel bool, sizes ...int) {
 	if os.Getenv("ZAPPEX_BROWSER_TEST") != "1" {
 		t.Skip("Use pnpm test:production para o teste integrado sintético.")
 	}
-	ctx, cancel := context.WithTimeout(context.Background(), 4*time.Minute)
+	ctx, cancel := context.WithTimeout(context.Background(), 8*time.Minute)
 	defer cancel()
 	root := t.TempDir()
 	browserHome := filepath.Join(root, "browser")

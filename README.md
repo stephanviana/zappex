@@ -164,8 +164,9 @@ O Zappex sorteia uma pausa a cada etapa, dentro das faixas definidas em
 | Início da pausa                          | Próxima etapa                | Pausa   |
 | ---------------------------------------- | ---------------------------- | ------- |
 | Referência enviada, confirmada e anexada | Preparar a geração da imagem | 20–30 s |
+| Imagem gerada ou reutilizada confirmada  | Preparar a geração do vídeo  | 30–45 s |
 
-Quando a imagem é reutilizada, essa pausa é dispensada.
+Quando a imagem é reutilizada, a primeira pausa é dispensada.
 
 ### Formatos com cenas livres
 

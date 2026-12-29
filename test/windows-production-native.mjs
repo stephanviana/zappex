@@ -113,7 +113,7 @@ async function createProduction(mcp, referenceId, scenes, name) {
 }
 
 async function watchProduction(mcp, observer, order, clientId) {
-  const deadline = Date.now() + 240000;
+  const deadline = Date.now() + 8 * 60 * 1000;
   let pauseChecked = false;
   while (Date.now() < deadline) {
     const progress = await observer.tool('zappex_wait_order', {

@@ -106,11 +106,11 @@ func TestNativeTakeInIsolatedChrome(t *testing.T) {
 				command.Flow.Approval.ImageGenerations = 0
 				command.Flow.Output.Filename = "02-Body.mp4"
 			}
-			ctx, cancel := context.WithTimeout(context.Background(), 75*time.Second)
+			ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
 			defer cancel()
 			var last queue.QueueProgressMessage
 			var checkpoints []string
-			var referenceAt time.Time
+			var referenceAt, imageAt time.Time
 			ExecuteTake(ctx, cfg, command, func(value any) error {
 				switch event := value.(type) {
 				case queue.QueueProgressMessage:
@@ -120,10 +120,14 @@ func TestNativeTakeInIsolatedChrome(t *testing.T) {
 					switch event.Stage {
 					case "reference_uploaded":
 						referenceAt = time.Now()
-					case "image_generated":
-						imageAt := time.Now()
+					case "image_generated", "image_reused":
+						imageAt = time.Now()
 						if !reuse && (referenceAt.IsZero() || imageAt.Sub(referenceAt) < 20*time.Second) {
 							t.Error("image generation started too soon after upload")
+						}
+					case "video_submitted":
+						if imageAt.IsZero() || time.Since(imageAt) < 30*time.Second {
+							t.Error("video generation started too soon after frame confirmation")
 						}
 					}
 				}

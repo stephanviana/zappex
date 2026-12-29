@@ -115,7 +115,7 @@ func (t *takeRun) execute(ctx context.Context) error {
 		return err
 	}
 	t.videoPhase = true
-	if err = delayContext(ctx, StageSettle); err != nil {
+	if err = delayContext(ctx, flowtiming.BeforeVideo()); err != nil {
 		return err
 	}
 	return t.generateVideo(ctx, *frame)
