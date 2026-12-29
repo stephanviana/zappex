@@ -34,6 +34,26 @@ VIAddVersionKey "LegalCopyright" "Zappex"
 !insertmacro MUI_UNPAGE_INSTFILES
 !insertmacro MUI_LANGUAGE "PortugueseBR"
 
+; Opening an existing executable for write fails while Windows maps it into a
+; running process. OPEN_EXISTING leaves its contents untouched. Never terminate
+; a process to make installation or removal proceed.
+!macro CheckExecutableAvailable PREFIX
+Function ${PREFIX}CheckExecutableAvailable
+  IfFileExists "$INSTDIR\zappex.exe" 0 available
+  retry:
+  System::Call 'kernel32::CreateFileW(w "$INSTDIR\zappex.exe", i 0x40000000, i 7, p 0, i 3, i 0, p 0)p.r0'
+  StrCmp $0 -1 blocked
+  System::Call 'kernel32::CloseHandle(p r0)'
+  Goto available
+  blocked:
+  MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "Feche o Zappex antes de continuar. O executável está em uso ou sem permissão de escrita. Seus dados serão preservados." IDRETRY retry
+  Abort
+  available:
+FunctionEnd
+!macroend
+!insertmacro CheckExecutableAvailable ""
+!insertmacro CheckExecutableAvailable "un."
+
 Function .onInit
   SetShellVarContext current
   ${IfNot} ${RunningX64}
@@ -45,6 +65,7 @@ FunctionEnd
 Section "Zappex" Application
   SectionIn RO
   SetShellVarContext current
+  Call CheckExecutableAvailable
   SetOutPath "$INSTDIR"
   File "${STAGE}\zappex.exe"
   File "${STAGE}\THIRD_PARTY_NOTICES.md"
@@ -75,6 +96,7 @@ SectionEnd
 
 Section "Uninstall"
   SetShellVarContext current
+  Call un.CheckExecutableAvailable
   Delete "$DESKTOP\Zappex.lnk"
   Delete "$SMPROGRAMS\Zappex\Zappex.lnk"
   RMDir "$SMPROGRAMS\Zappex"

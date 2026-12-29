@@ -46,6 +46,8 @@ assert.equal(
   'Preprocessing generated an executable unexpectedly.',
 );
 const source = await readFile(expanded, 'utf8');
+assert.ok(source.includes('Function CheckExecutableAvailable'));
+assert.ok(source.includes('Function un.CheckExecutableAvailable'));
 assert.ok(source.includes(rules.filename));
 assert.ok(source.includes('SetOverwrite off'));
 assert.ok(!source.includes('Delete "$INSTDIR\\creative-rules\\base.md"'));
